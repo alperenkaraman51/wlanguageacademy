@@ -521,10 +521,15 @@ main { overflow-x: clip; }
 .socials a:hover { background: var(--o); }
 .ftr-bottom { border-top: 1px solid rgba(255,255,255,.1); margin-top: 48px; padding: 20px 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; font-size: 13.5px; }
 
-/* floating whatsapp */
-.wa-float { position: fixed; right: 18px; bottom: 18px; width: 56px; height: 56px; border-radius: 50%; background: #25D366; color: #fff; display: grid; place-items: center; box-shadow: 0 12px 28px -8px rgba(37,211,102,.7); z-index: 90; transition: transform .2s; }
-.wa-float:hover { transform: scale(1.08); }
-.wa-float .ic { width: 28px; height: 28px; }
+/* floating instagram + whatsapp */
+.float-socials { position: fixed; right: 18px; bottom: 18px; z-index: 90; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.ig-float, .wa-float { width: 54px; height: 54px; border-radius: 50%; color: #fff; display: grid; place-items: center; transition: transform .2s ease, box-shadow .2s ease; }
+.ig-float { background: linear-gradient(45deg, #f9ce34 0%, #ee2a7b 52%, #6228d7 100%); box-shadow: 0 12px 26px -8px rgba(238,42,123,.65); }
+.wa-float { background: #25D366; box-shadow: 0 12px 28px -8px rgba(37,211,102,.7); }
+.ig-float:hover, .wa-float:hover { transform: translateY(-2px) scale(1.08); }
+.ig-float .ic { width: 25px; height: 25px; }
+.wa-float .ic { width: 27px; height: 27px; }
+@media (max-width: 480px) { .float-socials { right: 14px; bottom: 14px; gap: 10px; } .ig-float, .wa-float { width: 48px; height: 48px; } .ig-float .ic { width: 22px; height: 22px; } .wa-float .ic { width: 24px; height: 24px; } }
 
 /* reveal */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }

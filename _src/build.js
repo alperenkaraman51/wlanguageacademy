@@ -178,7 +178,10 @@ function footer() {
     </div>
   </div>
 </footer>
-<a class="wa-float" href="https://wa.me/905444737693" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın">${icon('whatsapp')}</a>`;
+<div class="float-socials" aria-label="Hızlı sosyal medya ve iletişim">
+  <a class="ig-float" href="https://www.instagram.com/wlanguageacademy/" target="_blank" rel="noopener" aria-label="Instagram'da takip edin" title="Instagram'da takip edin">${icon('instagram')}</a>
+  <a class="wa-float" href="https://wa.me/905444737693" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın" title="WhatsApp ile yazın">${icon('whatsapp')}</a>
+</div>`;
 }
 
 /* ---------------- Tekrar kullanılan bloklar ---------------- */
