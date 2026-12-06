@@ -201,14 +201,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
 .hero-note { font-size: 14px; color: var(--muted); }
 .hero-note b { color: var(--p); }
-.hero-visual { position: relative; min-height: 360px; display: flex; justify-content: center; align-items: center; padding: 14px 0 22px; }
-.hero-circle { position: relative; width: min(100%, 520px); aspect-ratio: 1 / 1; }
-.hero-circle::before { content: ""; position: absolute; inset: -10px -10px 14px 14px; border-radius: 34px; background: var(--p-soft-2); z-index: 0; }
-.hero-circle::after { content: ""; position: absolute; width: 54%; height: 54%; right: -6%; top: -6%; border-radius: 50%; background: repeating-linear-gradient(-45deg, rgba(242,140,40,.42) 0 6px, transparent 6px 16px); z-index: 0; mask: radial-gradient(circle, #000 62%, transparent 63%); -webkit-mask: radial-gradient(circle, #000 62%, transparent 63%); }
-.hero-circle img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 30px; border: 6px solid #fff; box-shadow: var(--shadow-lg); }
-.float-card { position: absolute; z-index: 3; background: #fff; border-radius: var(--r); box-shadow: var(--shadow); padding: 14px 18px; text-align: center; }
-.float-card.students { left: -6px; bottom: 4px; top: auto; }
-.float-card.cambridge { right: -6px; top: 4px; bottom: auto; display: flex; align-items: center; gap: 10px; text-align: left; }
+.hero-visual { position: relative; min-height: 300px; display: flex; justify-content: center; align-items: center; padding: 16px 0 26px; }
+.hero-circle { position: relative; width: 100%; max-width: 600px; aspect-ratio: 4 / 3; }
+.hero-circle::before { content: ""; position: absolute; inset: -10px -10px 12px 12px; border-radius: 32px; background: var(--p-soft-2); z-index: 0; }
+.hero-circle::after { content: ""; position: absolute; width: 44%; aspect-ratio: 1 / 1; right: -4%; top: -8%; border-radius: 50%; background: repeating-linear-gradient(-45deg, rgba(242,140,40,.42) 0 6px, transparent 6px 16px); z-index: 0; mask: radial-gradient(circle, #000 62%, transparent 63%); -webkit-mask: radial-gradient(circle, #000 62%, transparent 63%); }
+.hero-circle img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 28px; border: 5px solid #fff; box-shadow: var(--shadow-lg); }
+.float-card { position: absolute; z-index: 3; background: #fff; border-radius: var(--r); box-shadow: var(--shadow); padding: 12px 16px; text-align: center; }
+.float-card.students { left: -6px; bottom: 2px; top: auto; }
+.float-card.cambridge { right: -6px; top: 0; bottom: auto; display: flex; align-items: center; gap: 10px; text-align: left; }
 .avatars { display: flex; justify-content: center; margin-bottom: 8px; }
 .avatars span { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #fff; margin-left: -8px; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; font-family: var(--font-head); }
 .avatars span:first-child { margin-left: 0; }
@@ -219,19 +219,19 @@ ul { margin: 0; padding: 0; list-style: none; }
 .float-card.cambridge strong { font-size: 15px; }
 .hero-wave { display: block; width: 100%; height: 60px; margin-top: -1px; }
 @media (min-width: 992px) {
-  .hero { padding-top: 56px; }
-  .hero-grid { grid-template-columns: 1.05fr 1fr; gap: 40px; }
-  .hero-visual { min-height: 520px; }
-  .float-card.students { left: -24px; bottom: 8px; top: auto; }
-  .float-card.cambridge { right: -16px; top: 8px; bottom: auto; }
+  .hero { padding-top: 52px; }
+  .hero-grid { grid-template-columns: .98fr 1.12fr; gap: 36px; }
+  .hero-visual { min-height: 460px; }
+  .float-card.students { left: -18px; bottom: 4px; top: auto; }
+  .float-card.cambridge { right: -12px; top: 2px; bottom: auto; }
 }
 @media (max-width: 520px) {
-  .float-card { padding: 9px 12px; }
-  .float-card.students { top: auto; bottom: 4px; left: 4px; }
-  .float-card.cambridge { right: 4px; bottom: auto; top: 4px; }
-  .float-card strong { font-size: 15px; }
-  .avatars span { width: 26px; height: 26px; font-size: 10px; }
-  .hero-visual { min-height: 320px; }
+  .float-card { padding: 8px 11px; }
+  .float-card.students { top: auto; bottom: 2px; left: 2px; }
+  .float-card.cambridge { right: 2px; bottom: auto; top: 2px; }
+  .float-card strong { font-size: 14px; }
+  .avatars span { width: 24px; height: 24px; font-size: 9.5px; }
+  .hero-visual { min-height: 250px; }
 }
 
 /* ---------- Page hero (iç sayfalar) ---------- */
