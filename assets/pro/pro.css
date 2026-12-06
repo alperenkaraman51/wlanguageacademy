@@ -202,13 +202,13 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero-note { font-size: 14px; color: var(--muted); }
 .hero-note b { color: var(--p); }
 .hero-visual { position: relative; min-height: 360px; display: flex; justify-content: center; align-items: flex-end; }
-.hero-circle { position: relative; width: min(100%, 470px); aspect-ratio: 1 / 1.04; }
+.hero-circle { position: relative; width: min(100%, 510px); aspect-ratio: 1 / 1; }
 .hero-circle::before { content: ""; position: absolute; inset: 6% 2% 0; border-radius: 50% 50% 0 0 / 45% 45% 0 0; background: var(--p-soft-2); }
 .hero-circle::after { content: ""; position: absolute; width: 60%; height: 60%; right: -4%; top: 2%; border-radius: 50%; background: repeating-linear-gradient(-45deg, rgba(242,140,40,.38) 0 6px, transparent 6px 16px); z-index: -0; mask: radial-gradient(circle, #000 60%, transparent 61%); -webkit-mask: radial-gradient(circle, #000 60%, transparent 61%); }
-.hero-circle img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; border-radius: 50% 50% 0 0 / 45% 45% 0 0; -webkit-mask: linear-gradient(#000 88%, transparent); mask: linear-gradient(#000 88%, transparent); }
+.hero-circle img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; border-radius: 42% 42% 0 0 / 36% 36% 0 0; -webkit-mask: linear-gradient(#000 90%, transparent); mask: linear-gradient(#000 90%, transparent); }
 .float-card { position: absolute; z-index: 3; background: #fff; border-radius: var(--r); box-shadow: var(--shadow); padding: 14px 18px; text-align: center; }
-.float-card.students { left: 0; top: 34%; }
-.float-card.cambridge { right: 0; bottom: 14%; display: flex; align-items: center; gap: 10px; text-align: left; }
+.float-card.students { left: 0; bottom: 8%; top: auto; }
+.float-card.cambridge { right: 0; top: 6%; bottom: auto; display: flex; align-items: center; gap: 10px; text-align: left; }
 .avatars { display: flex; justify-content: center; margin-bottom: 8px; }
 .avatars span { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #fff; margin-left: -8px; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; font-family: var(--font-head); }
 .avatars span:first-child { margin-left: 0; }
@@ -221,16 +221,17 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (min-width: 992px) {
   .hero { padding-top: 56px; }
   .hero-grid { grid-template-columns: 1.05fr 1fr; gap: 40px; }
-  .hero-visual { min-height: 540px; }
-  .float-card.students { left: -6%; top: 40%; }
+  .hero-visual { min-height: 520px; }
+  .float-card.students { left: -5%; bottom: 10%; top: auto; }
+  .float-card.cambridge { right: -2%; top: 6%; bottom: auto; }
 }
 @media (max-width: 520px) {
-  .float-card { padding: 10px 12px; }
-  .float-card.students { top: auto; bottom: 8%; left: -2px; }
-  .float-card.cambridge { right: -2px; bottom: auto; top: 10%; }
-  .float-card strong { font-size: 16px; }
-  .avatars span { width: 28px; height: 28px; font-size: 10px; }
-  .hero-visual { min-height: 300px; }
+  .float-card { padding: 9px 12px; }
+  .float-card.students { top: auto; bottom: 4%; left: 0; }
+  .float-card.cambridge { right: 0; bottom: auto; top: 2%; }
+  .float-card strong { font-size: 15px; }
+  .avatars span { width: 26px; height: 26px; font-size: 10px; }
+  .hero-visual { min-height: 320px; }
 }
 
 /* ---------- Page hero (iç sayfalar) ---------- */
