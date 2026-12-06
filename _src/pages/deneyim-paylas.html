@@ -1,0 +1,84 @@
+<!--{"title":"Deneyiminizi Paylaşın | W Language Academy Veli & Öğrenci Görüş Formu","desc":"W Language Academy dil eğitimi, sınav hazırlığı ve yaz kampı deneyimlerinizi birkaç cümleyle paylaşın.","nav":"basarilar","kids":"basarilar.html"}-->
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Anasayfa</a> / <a href="basarilar.html">Başarılar</a> / <b>Deneyiminizi Paylaşın</b></div>
+    <h1>W Language Ailesindeki<br><span class="swash">Deneyiminizi Paylaşın</span></h1>
+    <p>Görüşleriniz hem eğitim kalitemizi geliştirmemize hem de yeni ailelere ışık tutmamıza yardımcı olur. Birkaç cümleyle deneyiminizi bırakabilirsiniz.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width:820px">
+    <div class="form-card reveal">
+      <form data-wform data-title="Veli / Öğrenci Deneyim Paylaşımı" data-ok="Değerli görüşünüz ve katkınız için çok teşekkür ederiz! Yorumunuz incelendikten sonra Başarılar sayfamızda baş harflerinizle yayınlanacaktır.">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+        <div class="field" style="margin-bottom:18px">
+          <label>Memnuniyet Puanınız *</label>
+          <div class="rating" role="radiogroup" aria-label="Puan">
+            <input type="radio" id="r5" name="puan" data-label="Puan" value="5 / 5 Yıldız" checked><label for="r5" title="5 Yıldız">[[i:star]]</label>
+            <input type="radio" id="r4" name="puan" data-label="Puan" value="4 / 5 Yıldız"><label for="r4" title="4 Yıldız">[[i:star]]</label>
+            <input type="radio" id="r3" name="puan" data-label="Puan" value="3 / 5 Yıldız"><label for="r3" title="3 Yıldız">[[i:star]]</label>
+            <input type="radio" id="r2" name="puan" data-label="Puan" value="2 / 5 Yıldız"><label for="r2" title="2 Yıldız">[[i:star]]</label>
+            <input type="radio" id="r1" name="puan" data-label="Puan" value="1 / 5 Yıldız"><label for="r1" title="1 Yıldız">[[i:star]]</label>
+          </div>
+        </div>
+
+        <div class="form-grid two">
+          <div class="field">
+            <label for="d-name">Adınız Soyadınız *</label>
+            <input id="d-name" name="ad_soyad" data-label="Ad Soyad" type="text" required placeholder="Örn: Ayşe Kaya">
+          </div>
+          <div class="field">
+            <label for="d-role">Katılımcı Türü *</label>
+            <select id="d-role" name="katilimci" data-label="Katılımcı" required>
+              <option value="Veli">Veli</option>
+              <option value="Öğrenci">Öğrenci</option>
+              <option value="Mezun Öğrenci">Mezun Öğrenci</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="d-prog">Katıldığınız Eğitim / Sınav Programı *</label>
+            <select id="d-prog" name="program" data-label="Program" required>
+              <option value="">Program Seçiniz</option>
+              <option value="Cambridge Young Learners (Starters / Movers / Flyers)">Cambridge Young Learners (Starters / Movers / Flyers)</option>
+              <option value="Teen & Exam (KET / PET / FCE / CAE)">Teen &amp; Exam (KET / PET / FCE / CAE)</option>
+              <option value="Teen & Exam — Akademik & Yetişkin (IELTS / TOEFL / Genel)">Teen &amp; Exam — Akademik &amp; Yetişkin (IELTS / TOEFL / Genel)</option>
+              <option value="Wimble School English — Cambridge Sınavı">Wimble School English — Cambridge Sınavı</option>
+              <option value="Fransızca Eğitimi (72 Saat / 3 Ay)">Fransızca Eğitimi (72 Saat / 3 Ay)</option>
+              <option value="YDS Fransızca">YDS Fransızca</option>
+              <option value="DELF - DALF Hazırlık">DELF – DALF Hazırlık</option>
+              <option value="İngiltere Yaz Okulu & Dil Kampı">İngiltere Yaz Okulu &amp; Dil Kampı</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="d-msg">Deneyiminiz / Yorumunuz *</label>
+            <textarea id="d-msg" name="yorum" data-label="Deneyim / Yorum" rows="5" required placeholder="Ders süreci, sınav başarısı, eğitmen iletişimi veya çocuğunuzdaki gelişim hakkında düşüncelerinizi yazabilirsiniz…"></textarea>
+          </div>
+          <div class="full check">
+            <input id="d-ok" name="yayin_izni" data-label="Yayın İzni" value="Baş harflerimle yayınlanabilir" type="checkbox" checked required>
+            <label for="d-ok">Yorumumun ad ve soyadımın yalnızca baş harfleriyle (örn. A. K.) web sitesinde ve sosyal medyada paylaşılmasına onay veriyorum.</label>
+          </div>
+          <div class="full" style="display:flex;flex-wrap:wrap;gap:10px">
+            <button class="btn btn-primary" type="submit" style="flex:1">Deneyimimi Gönder [[i:send]]</button>
+            <button class="btn btn-wa" type="button" data-wa-send>[[i:whatsapp]] WhatsApp ile İlet</button>
+          </div>
+        </div>
+        <div class="form-msg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <!-- Gruplarda paylaşma kutusu -->
+    <div class="card mt-3 reveal">
+      <span class="step-no">GRUPLARDA PAYLAŞMAK İÇİN KISA BAĞLANTI</span>
+      <h3>Bu Sayfayı Veli &amp; Öğrenci Gruplarında Paylaşın</h3>
+      <p>Aşağıdaki bağlantıyı kopyalayabilir veya doğrudan WhatsApp gruplarına iletebilirsiniz:</p>
+      {{SHARE_BOX:page-share-url:light}}
+      <div class="prog-actions">
+        <a class="btn btn-wa btn-sm" href="https://wa.me/?text=W%20Language%20Academy%20deneyiminizi%20bu%20ba%C4%9Flant%C4%B1dan%20payla%C5%9Fabilirsiniz%3A%20https%3A%2F%2Fwlanguageacademy.com%2Fdeneyim-paylas.html" target="_blank" rel="noopener">[[i:whatsapp]] WhatsApp'ta Paylaş</a>
+        <button class="btn btn-outline btn-sm" type="button" hidden data-share="{{SHARE_URL}}" data-share-title="W Language Academy — Deneyiminizi Paylaşın" data-share-text="W Language Academy deneyiminizi birkaç cümleyle paylaşın:">[[i:share]] Paylaş</button>
+      </div>
+    </div>
+  </div>
+</section>

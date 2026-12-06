@@ -1,1378 +1,242 @@
-﻿<!DOCTYPE html>
-<html class="scroll-smooth" lang="tr">
+<!DOCTYPE html>
+<html lang="tr" class="no-js">
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <style id="anti-fouc">html{background-color:#fff7fc}body{opacity:0;visibility:hidden}.material-symbols-outlined{display:inline-block;width:1em;height:1em;overflow:hidden}</style>
-  <noscript><style>body{opacity:1!important;visibility:visible!important}</style></noscript>
-  <title>Duyurular & Akademi Takvimi | W Language Academy Bursa</title>
-  <meta name="description" content="Yeni dönem kayıtları, Cambridge sınav takvimi, Speaking Kulübü etkinlikleri ve İngiltere yaz kampları bülteni.">
-  <link rel="icon" type="image/png" href="assets/images/logo-pro.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duyurular, Sınav Takvimi & Instagram Akışı — W Language Academy</title>
+  <meta name="description" content="Wimble School English 29 Mayıs Cambridge sınav sayacı (son başvuru Ocak 3. hafta), Fransızca & DELF-DALF dönem duyuruları ve canlı @wlanguageacademy Instagram akışı.">
+  <link rel="canonical" href="https://wlanguageacademy.com/duyurular.html">
+  <link rel="icon" type="image/png" href="assets/pro/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/pro/img/logo-pro.png">
+  <meta name="theme-color" content="#5B2A86">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Duyurular, Sınav Takvimi & Instagram Akışı — W Language Academy">
+  <meta property="og:description" content="Wimble School English 29 Mayıs Cambridge sınav sayacı (son başvuru Ocak 3. hafta), Fransızca & DELF-DALF dönem duyuruları ve canlı @wlanguageacademy Instagram akışı.">
+  <meta property="og:url" content="https://wlanguageacademy.com/duyurular.html">
+  <meta property="og:image" content="https://wlanguageacademy.com/assets/pro/img/hero-student.jpg">
+  <script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Baloo+2:wght@600;700;800&display=swap&subset=latin,latin-ext" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="assets/tailwind-config.js"></script>
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <script src="assets/js/main.js" defer></script>
-  <script>
-    (function(){
-      var done = false;
-      function reveal(){
-        if(done) return;
-        done = true;
-        var b = document.body;
-        if(b){
-          b.style.visibility = 'visible';
-          b.style.transition = 'opacity 0.16s ease-out';
-          b.style.opacity = '1';
-        }
-        setTimeout(function(){
-          var s = document.getElementById('anti-fouc');
-          if(s && s.parentNode) s.parentNode.removeChild(s);
-        }, 220);
-      }
-      function twReady(){
-        var styles = document.head.querySelectorAll('style');
-        for(var i = 0; i < styles.length; i++){
-          if(styles[i].id !== 'anti-fouc' && styles[i].textContent && styles[i].textContent.indexOf('--tw-') !== -1){
-            return true;
-          }
-        }
-        return false;
-      }
-      function waitStylesAndFonts(){
-        var fontWait = (document.fonts && document.fonts.ready)
-          ? Promise.race([document.fonts.ready, new Promise(function(r){ setTimeout(r, 700); })])
-          : Promise.resolve();
-        fontWait.then(function(){
-          if(twReady()){
-            requestAnimationFrame(reveal);
-          } else {
-            var obs = new MutationObserver(function(){
-              if(twReady()){
-                obs.disconnect();
-                requestAnimationFrame(reveal);
-              }
-            });
-            obs.observe(document.head, { childList: true, subtree: true, characterData: true });
-            setTimeout(function(){ obs.disconnect(); reveal(); }, 700);
-          }
-        });
-      }
-      if(document.readyState === 'loading'){
-        document.addEventListener('DOMContentLoaded', waitStylesAndFonts);
-      } else {
-        waitStylesAndFonts();
-      }
-      setTimeout(reveal, 1200);
-    })();
-  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@1,600;1,700&family=Baloo+2:wght@700;800&display=swap">
+  <link rel="stylesheet" href="assets/pro/pro.css">
+  <script src="assets/js/site-config.js" defer></script>
+  <script src="assets/js/countdown.js" defer></script>
+  <script src="assets/pro/pro.js" defer></script>
 </head>
-<body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary selection:text-white">
-<header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_14px_34px_-6px_rgba(123,63,228,0.08)] transition-all duration-300">
-  <div class="h-20 sm:h-24 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sm:gap-4">
-    <!-- Brand Logo -->
-    <a href="index.html" aria-label="W Language Academy Anasayfa" class="flex items-center group cursor-pointer shrink-0">
-      <img id="main-logo-img" alt="W Language Academy Logo" class="h-14 sm:h-[72px] lg:h-20 w-auto object-contain drop-shadow-sm transition-transform group-hover:scale-105" src="assets/images/logo-pro.png">
-    </a>
-
-    <!-- Desktop Navigation -->
-    <nav class="hidden xl:flex items-center gap-1 bg-surface-container-low px-3 py-1.5 rounded-full shadow-[0_2px_8px_rgba(91,31,122,0.04)] whitespace-nowrap">
-      <a class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all whitespace-nowrap" href="index.html">Anasayfa</a>
-      <a class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all whitespace-nowrap" href="hakkimizda.html">Hakkımızda</a>
-      <a class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all whitespace-nowrap" href="programlar.html">Programlar</a>
-      <a class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all whitespace-nowrap" href="nasil-calisiyoruz.html">Nasıl Çalışıyoruz</a>
-      <a class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all whitespace-nowrap" href="basarilar.html">Başarılar</a>
-      <a class="px-3.5 py-1.5 rounded-full text-sm font-bold bg-primary-container text-on-primary-container shadow-sm transition-all whitespace-nowrap" href="duyurular.html">Duyurular</a>
-      <a class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all whitespace-nowrap" href="iletisim.html">İletişim</a>
-      
+<body>
+<header class="hdr">
+  <div class="container hdr-in">
+    <a class="brand" href="index.html" aria-label="W Language Academy Anasayfa"><img src="assets/pro/img/logo-pro.png" alt="W Language Academy" width="330" height="258"></a>
+    <nav class="nav" aria-label="Ana menü">
+        <a href="index.html">Anasayfa</a>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <div class="dd"><button type="button" aria-haspopup="true" onclick="location.href='programlar.html'">Eğitim Programları <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dd-menu"><a href="programlar.html#ingilizce"><span class="dd-ic c-lav" style="background:var(--c-bg);color:var(--c-ink)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></span><span><strong>İngilizce Programları</strong><small>Young Learners · Teen & Exam · Cambridge</small></span></a><a class="dd-sub" href="programlar.html#cambridge"><span><strong>Cambridge Sınavları</strong><small>Starters'tan C2 Proficiency'ye</small></span></a><div class="dd-sep"></div><a href="programlar.html#fransizca"><span class="dd-ic c-sky" style="background:var(--c-bg);color:var(--c-ink)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v3M9 22l2-9h2l2 9M7 22h10M10.2 13 9 9h6l-1.2 4M8.5 9h7M10 5h4l-1 4h-2z"/></svg></span><span><strong>Fransızca Programları</strong><small>Genel Fransızca · YDS · DELF-DALF</small></span></a><a class="dd-sub" href="programlar.html#yds-fransizca"><span><strong>YDS Fransızca</strong></span></a><a class="dd-sub" href="programlar.html#delf-dalf"><span><strong>DELF-DALF (72 saat · 3 ay)</strong></span></a></div></div>
+        <a href="nasil-calisiyoruz.html">Nasıl Çalışıyoruz</a>
+        <a href="basarilar.html">Başarılar</a>
+        <a href="duyurular.html" class="is-active" aria-current="page">Duyurular</a>
+        <a href="iletisim.html">İletişim</a>
     </nav>
-
-    <!-- Header Actions -->
-    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-      
-
-      <!-- Instagram Icon -->
-      <a aria-label="Instagram" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] text-white flex items-center justify-center shadow-md hover:shadow-lg transition-all hover:scale-110 shrink-0" href="https://www.instagram.com/wlanguageacademy/" rel="noopener noreferrer" target="_blank">
-        <svg class="w-4 h-4 sm:w-5 sm:h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+    <div class="hdr-actions">
+      <a class="kids-btn" href="kids/duyurular.html" title="W Language for Kids görünümüne geç">
+        <img src="assets/pro/img/cat-head.png" alt="" width="40" height="40">
+        <span class="kb-txt"><small>W LANGUAGE</small><span class="kb-long">for Kids</span><span class="kb-short">Kids</span></span>
       </a>
-
-      <!-- CTA Ön Kayıt Button -->
-      <a class="hidden md:inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-primary hover:bg-inverse-surface text-white text-xs sm:text-sm font-bold shadow-md hover:-translate-y-0.5 transition-all shrink-0 cursor-pointer" href="iletisim.html#on-kayit">
-        <span>Ön Kayıt</span>
-        <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-      </a>
-
-      <!-- Mobile Hamburger Button -->
-      <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="xl:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-surface-container text-primary flex items-center justify-center hover:bg-surface-container-high transition-colors" aria-label="Menüyü Aç" type="button">
-        <span class="material-symbols-outlined text-[22px]">menu</span>
-      </button>
+      <a class="btn btn-primary btn-sm hdr-cta" href="iletisim.html#on-kayit">Ön Kayıt <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <button class="burger" type="button" aria-label="Menüyü aç" aria-expanded="false" data-open='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>' data-close='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>'><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
   </div>
-
-  <!-- Mobile Drawer Menu -->
-  <div id="mobile-drawer" class="hidden xl:hidden bg-surface/98 backdrop-blur-2xl border-b border-surface-container shadow-2xl px-5 py-4 flex flex-col gap-2 transition-all">
-    <a class="py-2.5 px-3 rounded-xl font-semibold text-sm text-on-surface hover:bg-surface-container transition-colors" href="index.html" onclick="toggleMobileMenu()">Anasayfa</a>
-    <a class="py-2.5 px-3 rounded-xl font-semibold text-sm text-on-surface hover:bg-surface-container transition-colors" href="hakkimizda.html" onclick="toggleMobileMenu()">Hakkımızda</a>
-    <a class="py-2.5 px-3 rounded-xl font-semibold text-sm text-on-surface hover:bg-surface-container transition-colors" href="programlar.html" onclick="toggleMobileMenu()">Programlar</a>
-    <a class="py-2.5 px-3 rounded-xl font-semibold text-sm text-on-surface hover:bg-surface-container transition-colors" href="nasil-calisiyoruz.html" onclick="toggleMobileMenu()">Nasıl Çalışıyoruz</a>
-    <a class="py-2.5 px-3 rounded-xl font-semibold text-sm text-on-surface hover:bg-surface-container transition-colors" href="basarilar.html" onclick="toggleMobileMenu()">Başarılar</a>
-    <a class="py-2.5 px-3 rounded-xl font-bold text-sm bg-primary-container text-on-primary-container transition-colors" href="duyurular.html" onclick="toggleMobileMenu()">Duyurular</a>
-    <a class="py-2.5 px-3 rounded-xl font-semibold text-sm text-on-surface hover:bg-surface-container transition-colors" href="iletisim.html" onclick="toggleMobileMenu()">İletişim</a>
-    
-    <div class="pt-3 border-t border-surface-container flex items-center gap-3">
-      <a class="flex-1 py-2.5 text-center rounded-full bg-primary text-white text-sm font-bold shadow-md" href="iletisim.html#on-kayit" onclick="toggleMobileMenu()">Ön Kayıt Yap</a>
-      <a class="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-md shrink-0" href="https://wa.me/905444737693" target="_blank" rel="noopener noreferrer">
-        <span class="material-symbols-outlined text-[20px]">chat</span>
-      </a>
-    </div>
+  <div class="drawer">
+    <nav aria-label="Mobil menü">
+        <a href="index.html">Anasayfa</a>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="programlar.html">Eğitim Programları</a>
+        <a class="dr-sub" href="programlar.html#ingilizce">İngilizce Programları</a>
+        <a class="dr-sub" href="programlar.html#fransizca">Fransızca · YDS · DELF-DALF</a>
+        <a href="nasil-calisiyoruz.html">Nasıl Çalışıyoruz</a>
+        <a href="basarilar.html">Başarılar</a>
+        <a href="duyurular.html" class="is-active">Duyurular</a>
+        <a href="iletisim.html">İletişim</a>
+        <div class="dr-actions">
+          <a class="btn btn-primary" href="iletisim.html#on-kayit">Ön Kayıt</a>
+          <a class="btn btn-wa" href="https://wa.me/905444737693" target="_blank" rel="noopener"><svg class="ic ic-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zm8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg> WhatsApp</a>
+        </div>
+    </nav>
   </div>
 </header>
-
-<main class="w-full pt-20 sm:pt-24 bg-surface min-h-[calc(100vh-80px)] overflow-x-clip"><div class="flex flex-col w-full">
-<!-- Breadcrumbs & Centered Header -->
-<section class="w-full max-w-[1280px] mx-auto px-margin pt-space-xl pb-space-lg flex flex-col items-center text-center">
-<nav aria-label="Breadcrumb" class="inline-flex items-center gap-space-xs px-space-md py-1.5 rounded-full bg-surface-container-low shadow-sm mb-space-md">
-<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#anasayfa">Anasayfa</a>
-<span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
-<span class="font-label-md text-label-md text-on-surface-variant">Akademi</span>
-<span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
-<span class="font-label-md text-label-md text-primary font-bold">Duyurular</span>
-</nav>
-<div class="inline-flex items-center gap-space-xs px-space-md py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md tracking-wider uppercase mb-space-sm">
-<span class="material-symbols-outlined text-[16px] text-secondary">campaign</span>
-      Akademi İletişim Bülteni
-    </div>
-<h1 class="font-headline-lg text-headline-lg text-on-surface max-w-3xl font-extrabold tracking-tight">
-      Duyurular &amp; Akademi Takvimi
-    </h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mt-space-sm">
-      Yeni Dönem Kayıtları, Cambridge Sınav Tarihleri, Speaking Kulüpleri ve İngiltere Yaz Kampı Gelişmeleri
-    </p>
-</section>
-<!-- Section 1: Kategori Filtreleme Sekmeleri -->
-<section class="w-full max-w-[1280px] mx-auto px-margin mb-space-xl">
-<div class="flex items-center justify-start lg:justify-center gap-space-xs overflow-x-auto pb-space-xs scrollbar-none" id="announcement-tabs" role="tablist">
-<button aria-selected="true" class="filter-tab active-tab px-space-lg py-2.5 rounded-full font-label-lg text-label-lg transition-all shadow-sm bg-primary text-on-primary" data-category="all" role="tab">
-        Tüm Duyurular
-      </button>
-<button aria-selected="false" class="filter-tab px-space-lg py-2.5 rounded-full font-label-lg text-label-lg transition-all bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-category="kayit" role="tab">
-        Kayıt Dönemleri
-      </button>
-<button aria-selected="false" class="filter-tab px-space-lg py-2.5 rounded-full font-label-lg text-label-lg transition-all bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-category="cambridge" role="tab">
-        Cambridge Sınavları
-      </button>
-<button aria-selected="false" class="filter-tab px-space-lg py-2.5 rounded-full font-label-lg text-label-lg transition-all bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-category="speaking" role="tab">
-        Speaking Kulübü &amp; Atölyeler
-      </button>
-<button aria-selected="false" class="filter-tab px-space-lg py-2.5 rounded-full font-label-lg text-label-lg transition-all bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-category="kamp" role="tab">
-        Yurtdışı Kampları
-      </button>
-</div>
-</section>
-<!-- Section 2: Öne Çıkan Flaş Duyuru Kartı -->
-<section class="w-full max-w-[1280px] mx-auto px-margin mb-space-3xl">
-<div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-primary via-primary-container to-secondary p-space-xl md:p-space-2xl text-on-primary shadow-xl">
-<!-- Decorative geometric SVG accents -->
-<div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
-<div class="absolute right-12 bottom-6 w-36 h-36 rounded-full bg-tertiary-fixed/20 blur-xl pointer-events-none"></div>
-<div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-space-xl">
-<div class="flex-1 space-y-space-md">
-<div class="flex flex-wrap items-center gap-space-sm">
-<span class="inline-flex items-center gap-1.5 px-space-md py-1 rounded-full bg-tertiary-container text-on-tertiary font-label-md text-label-md font-bold uppercase tracking-wider shadow-sm animate-pulse">
-<span class="w-2 h-2 rounded-full bg-tertiary-fixed"></span>
-              Flaş Duyuru
-            </span>
-<span class="px-space-md py-1 rounded-full bg-white/20 text-on-primary backdrop-blur-md font-label-md text-label-md">
-              2026–2027 Dönemi
-            </span>
-</div>
-<h2 class="font-headline-md text-headline-md font-extrabold text-white leading-tight max-w-2xl">
-            2026–2027 Erken Kayıt Avantajları ve Cambridge Seviye Belirleme Seansları Başladı!
-          </h2>
-<p class="font-body-md text-body-md text-on-primary-container max-w-xl">
-            Kontenjanlar 4-8 kişilik masalarla sınırlıdır. Çocuğunuzun Avrupa Ortak Dil Referans Çerçevesi (CEFR) uyumlu seviyesini uzman eğitimcilerimizle ücretsiz belirleyin.
-          </p>
-<div class="pt-space-xs flex flex-wrap items-center gap-space-md">
-<div class="flex items-center gap-space-xs text-on-primary-container font-label-lg text-label-lg">
-<span class="material-symbols-outlined text-[20px] text-tertiary-fixed">group</span>
-              Maksimum 8 Kişilik Butik Gruplar
-            </div>
-<div class="flex items-center gap-space-xs text-on-primary-container font-label-lg text-label-lg">
-<span class="material-symbols-outlined text-[20px] text-tertiary-fixed">verified</span>
-              Cambridge Assessment Yetkili Hazırlık
-            </div>
-</div>
-</div>
-<!-- Countdown / Date Badge Box -->
-<div class="shrink-0 flex flex-col items-center sm:items-end lg:items-center bg-white/10 backdrop-blur-md rounded-lg p-space-lg text-center gap-space-md shadow-inner">
-<span class="font-label-md text-label-md uppercase tracking-widest text-on-primary-container font-bold">Erken Kayıt Bitiş Süresi</span>
-<div class="grid grid-cols-3 gap-space-sm text-center">
-<div class="bg-surface-container-lowest/20 rounded-DEFAULT p-space-sm min-w-[64px]">
-<span class="font-headline-md text-headline-md font-extrabold block text-white" id="countdown-days">14</span>
-<span class="font-label-md text-label-md text-on-primary-container">Gün</span>
-</div>
-<div class="bg-surface-container-lowest/20 rounded-DEFAULT p-space-sm min-w-[64px]">
-<span class="font-headline-md text-headline-md font-extrabold block text-white" id="countdown-hours">09</span>
-<span class="font-label-md text-label-md text-on-primary-container">Saat</span>
-</div>
-<div class="bg-surface-container-lowest/20 rounded-DEFAULT p-space-sm min-w-[64px]">
-<span class="font-headline-md text-headline-md font-extrabold block text-white" id="countdown-minutes">42</span>
-<span class="font-label-md text-label-md text-on-primary-container">Dakika</span>
-</div>
-</div>
-<a class="w-full inline-flex items-center justify-center gap-space-xs px-space-lg py-3 rounded-full bg-white text-primary font-label-lg text-label-lg font-bold shadow-lg hover:bg-surface-container-low transition-all hover:scale-105 active:scale-100" href="iletisim.html#on-kayit">
-<span>Seviye Tespit Randevusu Al</span>
-<span class="material-symbols-outlined text-[18px]">calendar_add_on</span>
-</a>
-</div>
-</div>
-</div>
-</section>
-<!-- Section 3: Duyuru Kartları Grid / Listesi -->
-<section class="w-full max-w-[1280px] mx-auto px-margin mb-space-3xl">
-<div class="flex items-center justify-between mb-space-xl">
-<div>
-<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Güncel Duyurular &amp; Akademik Çağrılar</h2>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Filtrelenmiş kategoriye göre sıralanmış güncel bildirimler</p>
-</div>
-<span class="hidden sm:inline-flex font-label-md text-label-md text-secondary bg-secondary-fixed px-space-md py-1 rounded-full font-bold" id="item-counter">5 Aktif İlan</span>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg" id="announcements-grid">
-<!-- Card 1: Cambridge Young Learners (YLE) -->
-<article class="announcement-item flex flex-col justify-between bg-surface-container-lowest rounded-lg p-space-xl shadow-[0_4px_20px_rgba(91,31,122,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-1" data-category="cambridge">
-<div class="space-y-space-md">
-<div class="flex items-center justify-between gap-space-xs">
-<span class="px-space-md py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md font-bold uppercase tracking-wider">Cambridge Sınavları</span>
-<span class="flex items-center gap-1 font-label-md text-label-md text-outline">
-<span class="material-symbols-outlined text-[16px]">schedule</span> 15 Kasım 2026
-            </span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold leading-snug">
-            Cambridge Young Learners (YLE) Güz Sınav Kayıtları Başladı
-          </h3>
-<p class="font-body-md text-body-md text-on-surface-variant">
-            Pre-A1 Starters, A1 Movers ve A2 Flyers seviyelerinde uluslararası sertifikasyon için sınav kayıt takvimi açılmıştır. Öğrencilerimize özel sınav hazırlık rehberliği sağlanacaktır.
-          </p>
-<div class="p-space-md rounded-DEFAULT bg-surface-container-low space-y-space-xs">
-<div class="flex items-center justify-between text-body-sm font-body-sm">
-<span class="text-on-surface-variant">Son Başvuru Tarihi:</span>
-<span class="font-bold text-error">28 Kasım 2026</span>
-</div>
-<div class="flex items-center justify-between text-body-sm font-body-sm">
-<span class="text-on-surface-variant">Sınav Tarihi:</span>
-<span class="font-bold text-on-surface">19 Aralık 2026</span>
-</div>
-</div>
-</div>
-<div class="pt-space-lg flex items-center justify-between">
-<a class="inline-flex items-center gap-space-xs font-label-lg text-label-lg text-primary hover:text-primary-container font-bold group" href="iletisim.html#on-kayit">
-<span>Sınav Başvuru Şartları</span>
-<span class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">arrow_forward</span>
-</a>
-<span class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-[20px]">school</span>
-</span>
-</div>
-</article>
-<!-- Card 2: British Tea & Debate -->
-<article class="announcement-item flex flex-col justify-between bg-surface-container-lowest rounded-lg p-space-xl shadow-[0_4px_20px_rgba(91,31,122,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-1" data-category="speaking">
-<div class="space-y-space-md">
-<div class="flex items-center justify-between gap-space-xs">
-<span class="px-space-md py-1 rounded-full bg-surface-container text-primary font-label-md text-label-md font-bold uppercase tracking-wider">Speaking Kulübü</span>
-<span class="flex items-center gap-1 font-label-md text-label-md text-tertiary font-bold">
-<span class="material-symbols-outlined text-[16px]">event_available</span> Bu Hafta Sonu
-            </span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold leading-snug">
-            Ortaokul Öğrencileri İçin "British Tea &amp; Debate" Speaking Atölyesi
-          </h3>
-<p class="font-body-md text-body-md text-on-surface-variant">
-            İngiliz çay kültürü eşliğinde eleştirel düşünme, münazara ve akıcı konuşma pratiği yapıyoruz. Native speaker mentorluğunda 10 kişilik kontenjan.
-          </p>
-<div class="p-space-md rounded-DEFAULT bg-surface-container-low space-y-space-xs">
-<div class="flex items-center justify-between text-body-sm font-body-sm">
-<span class="text-on-surface-variant">Zaman:</span>
-<span class="font-bold text-on-surface">Cumartesi, 14:00 – 15:30</span>
-</div>
-<div class="flex items-center justify-between text-body-sm font-body-sm">
-<span class="text-on-surface-variant">Lokasyon:</span>
-<span class="font-bold text-on-surface">Nilüfer Kampüsü Lounge</span>
-</div>
-</div>
-</div>
-<div class="pt-space-lg flex items-center justify-between">
-<a class="inline-flex items-center gap-space-xs font-label-lg text-label-lg text-primary hover:text-primary-container font-bold group" href="iletisim.html">
-<span>Masada Yerinizi Ayırtın</span>
-<span class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">arrow_forward</span>
-</a>
-<span class="w-9 h-9 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
-<span class="material-symbols-outlined text-[20px]">forum</span>
-</span>
-</div>
-</article>
-<!-- Card 3: İngiltere Yaz Okulu 2027 -->
-<article class="announcement-item flex flex-col justify-between bg-surface-container-lowest rounded-lg p-space-xl shadow-[0_4px_20px_rgba(91,31,122,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-1" data-category="kamp">
-<div class="space-y-space-md">
-<div class="flex items-center justify-between gap-space-xs">
-<span class="px-space-md py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md font-bold uppercase tracking-wider">Yurtdışı Kampları</span>
-<span class="flex items-center gap-1 font-label-md text-label-md text-outline">
-<span class="material-symbols-outlined text-[16px]">flight_takeoff</span> Yaz 2027
-            </span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold leading-snug">
-            İngiltere Yaz Okulu 2027 Londra &amp; Oxford Bilgilendirme Semineri
-          </h3>
-<p class="font-body-md text-body-md text-on-surface-variant">
-            10–16 yaş öğrencilere yönelik 2 haftalık dil ve kültür kampı detayları: Kampüs konaklama, Oxford kolej turları, vize süreçleri ve güvenlik protokolleri.
-          </p>
-<div class="p-space-md rounded-DEFAULT bg-surface-container-low space-y-space-xs">
-<div class="flex items-center justify-between text-body-sm font-body-sm">
-<span class="text-on-surface-variant">Veli Toplantısı:</span>
-<span class="font-bold text-on-surface">22 Kasım 2026, 19:30 (Online)</span>
-</div>
-<div class="flex items-center justify-between text-body-sm font-body-sm">
-<span class="text-on-surface-variant">Hedef Şehirler:</span>
-<span class="font-bold text-on-surface">Londra, Oxford, Brighton</span>
-</div>
-</div>
-</div>
-<div class="pt-space-lg flex items-center justify-between">
-<a class="inline-flex items-center gap-space-xs font-label-lg text-label-lg text-primary hover:text-primary-container font-bold group" href="iletisim.html">
-<span>Seminere Kaydol</span>
-<span class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">arrow_forward</span>
-</a>
-<span class="w-9 h-9 rounded-full bg-tertiary-fixed-dim/30 flex items-center justify-center text-tertiary-container">
-<span class="material-symbols-outlined text-[20px]">public</span>
-</span>
-</div>
-</article>
-<!-- Card 4: 7-9 Yaş Yeni Seviye Grubu -->
-<article class="announcement-item flex flex-col justify-between bg-surface-container-lowest rounded-lg p-space-xl shadow-[0_4px_20px_rgba(91,31,122,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-1" data-category="kayit">
-<div class="space-y-space-md">
-<div class="flex items-center justify-between gap-space-xs">
-<span class="px-space-md py-1 rounded-full bg-surface-container text-on-surface font-label-md text-label-md font-bold uppercase tracking-wider">Kayıt Dönemi</span>
-<span class="flex items-center gap-1 font-label-md text-label-md text-primary font-bold">
-<span class="material-symbols-outlined text-[16px]">fiber_new</span> Yeni Grup
-            </span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold leading-snug">
-            Yeni Seviye Grupları: 7-9 Yaş Eğlenceli İngilizce Başlangıç Grubu Açılıyor
-          </h3>
-<p class="font-body-md text-body-md text-on-surface-variant">
-            Oyunlaştırılmış dil edinimi, hikaye anlatımı ve TPR (Total Physical Response) yöntemiyle küçük yaş grupları için interaktif İngilizce programı.
-          </p>
-<div class="p-space-md rounded-DEFAULT bg-surface-container-low space-y-space-xs">
-<div class="flex items-center justify-between text-body-sm font-body-sm">
-<span class="text-on-surface-variant">Ders Günleri:</span>
-<span class="font-bold text-on-surface">Pazartesi &amp; Çarşamba (16:30)</span>
-</div>
-<div class="flex items-center justify-between text-body-sm font-body-sm">
-<span class="text-on-surface-variant">Kalan Sandalye:</span>
-<span class="font-bold text-primary">Yalnızca 3 Koltuk</span>
-</div>
-</div>
-</div>
-<div class="pt-space-lg flex items-center justify-between">
-<a class="inline-flex items-center gap-space-xs font-label-lg text-label-lg text-primary hover:text-primary-container font-bold group" href="iletisim.html#on-kayit">
-<span>Tanışma Dersi Talep Et</span>
-<span class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">arrow_forward</span>
-</a>
-<span class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-[20px]">smart_toy</span>
-</span>
-</div>
-</article>
-<!-- Card 5: LGS İngilizce Soru Kampı -->
-<article class="announcement-item flex flex-col justify-between bg-surface-container-lowest rounded-lg p-space-xl shadow-[0_4px_20px_rgba(91,31,122,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-1" data-category="speaking">
-<div class="space-y-space-md">
-<div class="flex items-center justify-between gap-space-xs">
-<span class="px-space-md py-1 rounded-full bg-surface-container-highest text-on-surface font-label-md text-label-md font-bold uppercase tracking-wider">Atölye &amp; Kamp</span>
-<span class="flex items-center gap-1 font-label-md text-label-md text-outline">
-<span class="material-symbols-outlined text-[16px]">timer</span> 8 Saatlik Yoğun Program
-            </span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold leading-snug">
-            LGS İngilizce Özel Soru Çözüm Kampı ve Strateji Semineri
-          </h3>
-<p class="font-body-md text-body-md text-on-surface-variant">
-            LGS 8. sınıf öğrencilerine özel yeni nesil paragraf analizi, diyalog soruları ve sınav süresini optimize etme teknikleri uzman kadromuz eşliğinde çözümleniyor.
-          </p>
-<div class="p-space-md rounded-DEFAULT bg-surface-container-low space-y-space-xs">
-<div class="flex items-center justify-between text-body-sm font-body-sm">
-<span class="text-on-surface-variant">Uygulama Tarihi:</span>
-<span class="font-bold text-on-surface">5-6 Aralık Hafta Sonu</span>
-</div>
-<div class="flex items-center justify-between text-body-sm font-body-sm">
-<span class="text-on-surface-variant">Kapsam:</span>
-<span class="font-bold text-on-surface">Deneme Analizi + 200 Soru</span>
-</div>
-</div>
-</div>
-<div class="pt-space-lg flex items-center justify-between">
-<a class="inline-flex items-center gap-space-xs font-label-lg text-label-lg text-primary hover:text-primary-container font-bold group" href="iletisim.html#on-kayit">
-<span>Strateji Kampına Katıl</span>
-<span class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">arrow_forward</span>
-</a>
-<span class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-[20px]">assignment</span>
-</span>
-</div>
-</article>
-<!-- Institutional Quick Note Card -->
-<div class="flex flex-col justify-center items-center text-center p-space-xl rounded-lg bg-surface-container-low border-2 border-dashed border-outline-variant">
-<span class="w-14 h-14 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm mb-space-sm">
-<span class="material-symbols-outlined text-[28px]">notifications_active</span>
-</span>
-<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface mb-space-xs">Duyuru Kaçırmayın</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs mb-space-md">
-          Sınıf içi takvim değişiklikleri ve etüt saatleri veli bilgilendirme portalımızda anlık güncellenmektedir.
-        </p>
-<a class="inline-flex items-center gap-space-xs px-space-md py-2 rounded-full bg-surface-container-highest text-on-surface font-label-md text-label-md font-bold hover:bg-primary-container hover:text-on-primary transition-all" href="iletisim.html">
-<span>Danışma Masasına Yazın</span>
-<span class="material-symbols-outlined text-[16px]">chat</span>
-</a>
-</div>
-</div>
-</section>
-<!-- Section 4: Dinamik Akademi Takvimi / Ajanda Görünümü (Kasım 2026 Bazlı & Canlı Motor) -->
-<section class="w-full max-w-[1280px] mx-auto px-margin mb-space-3xl" id="calendar-section">
-<div class="bg-surface-container-lowest rounded-xl p-space-xl md:p-space-2xl shadow-xl transition-all">
-<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md pb-space-xl border-b border-surface-container">
-<div>
-<div class="flex items-center gap-space-xs">
-<span class="font-label-md text-label-md uppercase tracking-wider text-secondary font-bold">Akademik Ajanda</span>
-<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-secondary-fixed text-on-secondary-fixed">Canlı Takvim Motoru</span>
-</div>
-<h2 class="font-headline-md text-headline-md text-on-surface font-extrabold mt-1" id="calendar-title">Kasım 2026 Akademi Takvimi</h2>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Speaking seansları, veli buluşmaları ve resmi sınav etapları (Etkinliklere tıklayarak detay inceleyin)</p>
-</div>
-<!-- Controls: Prev, Today, Next & Legend -->
-<div class="flex flex-wrap items-center gap-space-sm">
-<!-- Legend items -->
-<div class="hidden lg:flex items-center gap-2 px-space-md py-1.5 rounded-full bg-surface-container text-body-sm font-body-sm text-on-surface-variant text-xs">
-<span class="w-2.5 h-2.5 rounded-full bg-primary"></span> Speaking Club
-<span class="w-2.5 h-2.5 rounded-full bg-secondary ml-2"></span> Sınav &amp; Kayıt
-<span class="w-2.5 h-2.5 rounded-full bg-tertiary-container ml-2"></span> Veli &amp; Seminer
-</div>
-<!-- Month Navigation buttons -->
-<div class="inline-flex items-center gap-1 bg-surface-container-low p-1 rounded-full shadow-inner border border-surface-container">
-<button aria-label="Önceki Ay" class="w-9 h-9 rounded-full bg-surface-container-lowest hover:bg-primary hover:text-white text-on-surface flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-95" id="btn-prev-month" type="button">
-<span class="material-symbols-outlined text-[20px]">chevron_left</span>
-</button>
-<button class="px-space-md py-1.5 rounded-full font-label-md text-label-md font-bold text-primary hover:bg-primary hover:text-white transition-all cursor-pointer" id="btn-current-month" type="button">
-Kasım 2026 (Varsayılan)
-</button>
-<button aria-label="Sonraki Ay" class="w-9 h-9 rounded-full bg-surface-container-lowest hover:bg-primary hover:text-white text-on-surface flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-95" id="btn-next-month" type="button">
-<span class="material-symbols-outlined text-[20px]">chevron_right</span>
-</button>
-</div>
-</div>
-</div>
-<!-- Mini Detail Card Modal/Drawer for Clicked Event -->
-<div class="hidden mt-space-md p-space-md rounded-lg bg-surface-container-low border border-primary/20 transition-all duration-300 flex-col md:flex-row md:items-center justify-between gap-space-md" id="calendar-event-detail">
-<div class="flex items-start gap-space-sm">
-<span class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center shrink-0 shadow-sm" id="detail-icon-wrap">
-<span class="material-symbols-outlined text-[20px]" id="detail-icon">event</span>
-</span>
-<div>
-<div class="flex items-center gap-space-xs flex-wrap">
-<span class="font-headline-sm text-sm font-bold text-on-surface" id="detail-title">Etkinlik Başlığı</span>
-<span class="px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider" id="detail-category-badge">Kategori</span>
-<span class="text-xs text-outline font-medium" id="detail-date">15 Kasım 2026</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-1" id="detail-desc">Etkinlik açıklaması burada yer alır.</p>
-</div>
-</div>
-<div class="flex items-center gap-space-xs shrink-0 self-end md:self-center">
-<a class="px-space-md py-1.5 rounded-full bg-primary text-on-primary font-label-md text-label-md font-bold hover:bg-primary-container transition-all" href="iletisim.html#on-kayit" id="detail-action-btn">
-Kayıt / Randevu
-</a>
-<button class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center hover:bg-outline-variant transition-colors" id="btn-close-detail" type="button">
-<span class="material-symbols-outlined text-[18px]">close</span>
-</button>
-</div>
-</div>
-<!-- Calendar Matrix -->
-<div class="pt-space-lg overflow-x-auto">
-<div class="min-w-[700px]">
-<!-- Days of Week Header (Monday first) -->
-<div class="grid grid-cols-7 gap-space-xs pb-space-sm text-center font-label-md text-label-md text-outline uppercase font-bold tracking-wider">
-<div>Pzt</div>
-<div>Sal</div>
-<div>Çar</div>
-<div>Per</div>
-<div>Cum</div>
-<div class="text-primary font-extrabold">Cmt</div>
-<div class="text-primary font-extrabold">Paz</div>
-</div>
-<!-- Calendar Grid Days (Dynamically Rendered via JS) -->
-<div class="grid grid-cols-7 gap-space-xs" id="calendar-grid">
-<!-- Populated by JavaScript -->
-</div>
-</div>
-</div>
-<!-- Mobile Legend -->
-<div class="flex lg:hidden flex-wrap items-center justify-center gap-2 pt-space-md text-xs text-on-surface-variant">
-<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span> Speaking Club</span>
-<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-secondary"></span> Sınav &amp; Kayıt</span>
-<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-tertiary-container"></span> Veli &amp; Seminer</span>
-</div>
-<!-- Action link for downloading PDF calendar -->
-<div class="mt-space-lg pt-space-md border-t border-surface-container flex flex-col sm:flex-row items-center justify-between gap-space-sm text-body-sm font-body-sm">
-<span class="text-on-surface-variant flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[18px] text-primary">event_note</span>
-<span id="calendar-footnote">Seçili ay için tüm akademik takvim MEB ve Cambridge Assessment sınav dönemlerine göre güncellenir.</span>
-</span>
-<button class="inline-flex items-center gap-space-xs text-primary font-label-md text-label-md font-bold hover:underline cursor-pointer" onclick="window.print()" type="button">
-<span class="material-symbols-outlined text-[18px]">download</span>
-          2026-2027 Akademik Takvimi İndir (.PDF)
-        </button>
-</div>
-</div>
-</section>
-<!-- Section 5: 'E-Bülten & Duyurulardan Haberdar Olun' Kayıt Kutusu -->
-<section class="w-full max-w-[1280px] mx-auto px-margin mb-space-3xl">
-<div class="rounded-xl bg-surface-container p-space-xl md:p-space-2xl shadow-md">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
-<!-- Text & Info -->
-<div class="lg:col-span-6 space-y-space-sm">
-<div class="inline-flex items-center gap-space-xs px-space-md py-1 rounded-full bg-surface-container-lowest text-primary font-label-md text-label-md font-bold">
-<span class="material-symbols-outlined text-[16px]">mark_email_read</span>
-            Kesintisiz İletişim Hattı
-          </div>
-<h2 class="font-headline-md text-headline-md font-extrabold text-on-surface">
-            Duyuru &amp; Etkinlikleri İlk Siz Öğrenin
-          </h2>
-<p class="font-body-md text-body-md text-on-surface-variant">
-            Cambridge sınav kayıt takvimi, kontenjanı sınırlı speaking kulüpleri ve yaz kampı erken kayıt fırsatları için veli iletişim ağımıza katılın.
-          </p>
-<!-- WhatsApp Channel Badge Card -->
-<div class="pt-space-sm">
-<a class="inline-flex items-center gap-space-md p-space-md rounded-lg bg-surface-container-lowest hover:bg-surface-container-highest transition-all group shadow-sm" href="https://wa.me/905444737693" rel="noopener noreferrer" target="_blank">
-<span class="w-12 h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0">
-<svg class="w-6 h-6 fill-current" viewbox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.34C9.36 7.34 9.09 7.4 8.87 7.65C8.64 7.89 8 8.49 8 9.72C8 10.95 8.89 12.14 9.02 12.3C9.14 12.47 10.77 14.97 13.25 16.05C13.84 16.31 14.3 16.46 14.66 16.57C15.26 16.76 15.79 16.74 16.22 16.67C16.7 16.6 17.7 16.07 17.91 15.49C18.12 14.9 18.12 14.4 18.06 14.3C18 14.2 17.84 14.13 17.6 14.02C17.36 13.9 16.17 13.31 15.95 13.23C15.73 13.15 15.57 13.11 15.4 13.35C15.24 13.6 14.76 14.16 14.61 14.33C14.47 14.5 14.32 14.52 14.08 14.4C13.84 14.28 12.87 13.96 11.72 12.93C10.82 12.13 10.22 11.14 10.1 10.93C9.97 10.73 10.08 10.61 10.2 10.49C10.31 10.38 10.45 10.2 10.57 10.06C10.69 9.92 10.73 9.82 10.81 9.66C10.89 9.5 10.85 9.35 10.79 9.23C10.73 9.11 10.24 7.92 10.04 7.43C9.84 6.95 9.64 7.02 9.49 7.02C9.35 7.01 9.53 7.34 9.53 7.34Z"></path></svg>
-</span>
-<div class="flex flex-col">
-<span class="font-label-lg text-label-lg font-bold text-on-surface group-hover:text-primary">WhatsApp Duyuru Kanalına Katıl</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Yalnızca resmi yönetici bildirimleri, spam içermez.</span>
-</div>
-<span class="material-symbols-outlined text-outline ml-auto group-hover:translate-x-1 transition-transform">arrow_forward_ios</span>
-</a>
-</div>
-</div>
-<!-- Email Subscription Form -->
-<div class="lg:col-span-6 bg-surface-container-lowest p-space-xl rounded-lg shadow-sm">
-<form class="space-y-space-md" onsubmit="event.preventDefault(); document.getElementById('subscribe-success').classList.remove('hidden'); this.reset();">
-<div>
-<label class="block font-label-md text-label-md text-on-surface font-bold mb-1" for="subscriber-name">Öğrenci / Veli Adı Soyadı</label>
-<input class="w-full h-12 px-space-md rounded-full bg-surface-container-low text-on-surface font-body-sm focus:outline-none focus:ring-2 focus:ring-primary placeholder:text-outline" id="subscriber-name" placeholder="Örn: Ayşe Yılmaz" required="" type="text"/>
-</div>
-<div>
-<label class="block font-label-md text-label-md text-on-surface font-bold mb-1" for="subscriber-email">E-Posta Adresi</label>
-<input class="w-full h-12 px-space-md rounded-full bg-surface-container-low text-on-surface font-body-sm focus:outline-none focus:ring-2 focus:ring-primary placeholder:text-outline" id="subscriber-email" placeholder="adiniz@example.com" required="" type="email"/>
-</div>
-<div class="flex items-start gap-space-xs pt-space-xs">
-<input class="mt-1 rounded text-primary focus:ring-primary w-4 h-4" id="kvkk-consent" required="" type="checkbox"/>
-<label class="font-body-sm text-[12px] text-on-surface-variant leading-tight" for="kvkk-consent">
-                Akademi etkinlikleri ve duyurulardan haberdar olmak amacıyla iletişim bilgilerimin işlenmesini ve ticari elektronik ileti almayı kabul ediyorum.
-              </label>
-</div>
-<button class="w-full h-12 rounded-full bg-primary hover:bg-inverse-surface text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-space-xs shadow-md transition-all" type="submit">
-<span>Bültene Abone Ol</span>
-<span class="material-symbols-outlined text-[18px]">send</span>
-</button>
-<div class="hidden p-space-sm rounded-DEFAULT bg-surface-container-high text-primary font-label-md text-label-md text-center" id="subscribe-success">
-              ✓ Kaydınız başarıyla alındı. İlk duyurumuz e-posta kutunuza iletilecektir.
-            </div>
-</form>
-</div>
-</div>
-</div>
-</section>
-<!-- Interactive JavaScript: Category Filtering, Dynamic Calendar Engine & Dynamic Countdown -->
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // 1. Filtering functionality
-      const tabs = document.querySelectorAll('.filter-tab');
-      const cards = document.querySelectorAll('.announcement-item');
-      const counter = document.getElementById('item-counter');
-
-      tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-          tabs.forEach(t => {
-            t.classList.remove('bg-primary', 'text-on-primary');
-            t.classList.add('bg-surface-container', 'text-on-surface-variant');
-            t.setAttribute('aria-selected', 'false');
-          });
-
-          tab.classList.remove('bg-surface-container', 'text-on-surface-variant');
-          tab.classList.add('bg-primary', 'text-on-primary');
-          tab.setAttribute('aria-selected', 'true');
-
-          const category = tab.getAttribute('data-category');
-          let visibleCount = 0;
-
-          cards.forEach(card => {
-            const cardCat = card.getAttribute('data-category');
-            if (category === 'all' || cardCat === category) {
-              card.style.display = 'flex';
-              visibleCount++;
-            } else {
-              card.style.display = 'none';
-            }
-          });
-
-          if (counter) {
-            counter.textContent = visibleCount + ' Aktif İlan';
-          }
-        });
-      });
-
-      // 2. Dynamic Calendar Engine (Defaults to Kasım 2026 as requested)
-      const turkishMonths = [
-        "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
-        "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
-      ];
-
-      // Academy Events Database indexed by "YYYY-MM-DD"
-      const academyEvents = {
-        // November 2026 Academic Events
-        "2026-11-01": [
-          { title: "Speaking: A1 Başlangıç", time: "11:00", cat: "speaking", icon: "forum", desc: "Küçük yaş grubu için oyunlaştırılmış A1 Speaking kulübü seansı." }
-        ],
-        "2026-11-02": [
-          { title: "Ders Başlangıcı", time: "16:30", cat: "exam", icon: "school", desc: "Kasım dönemi 7-9 yaş yeni grup ders başlangıcı." }
-        ],
-        "2026-11-05": [
-          { title: "Cambridge Mock Sınavı", time: "15:00", cat: "exam", icon: "assignment", desc: "A2 Flyers ve B1 Preliminary prova deneme oturumu." }
-        ],
-        "2026-11-07": [
-          { title: "British Tea & Debate", time: "14:00", cat: "speaking", icon: "coffee", desc: "Ortaokul grubu için İngiliz çay saati ve münazara kulübü." }
-        ],
-        "2026-11-11": [
-          { title: "Veli Danışmanlığı", time: "18:00", cat: "seminar", icon: "groups", desc: "Bireysel öğrenci gelişim ve Cambridge karne bilgilendirmesi." }
-        ],
-        "2026-11-14": [
-          { title: "Speaking: Teenagers B1", time: "13:30", cat: "speaking", icon: "forum", desc: "Lise ve ortaokul gençleri için akıcı konuşma ve tartışma atölyesi." }
-        ],
-        "2026-11-15": [
-          { title: "Cambridge Başvuru Başlangıcı", time: "09:00", cat: "exam", icon: "verified", desc: "Aralık resmi sınavları için erken kayıt dönemi açılışı." }
-        ],
-        "2026-11-21": [
-          { title: "İngiltere Yaz Okulu Semineri", time: "19:30", cat: "seminar", icon: "flight_takeoff", desc: "Oxford ve Londra 2027 yaz kampları veli bilgilendirme semineri." }
-        ],
-        "2026-11-25": [
-          { title: "Grammar Lab: Phrasal Verbs", time: "17:00", cat: "speaking", icon: "psychology", desc: "Doğal İngilizce kullanımı ve deyimsel ifadeler interaktif etüdü." }
-        ],
-        "2026-11-28": [
-          { title: "Cambridge Son Başvuru", time: "18:00", cat: "exam", icon: "notification_important", desc: "Güz dönemi YLE sınav kayıtlarının resmi kapanışı." }
-        ],
-        // Sample events for surrounding months
-        "2026-12-05": [
-          { title: "Cambridge Resmi Sınav", time: "10:00", cat: "exam", icon: "school", desc: "Cambridge Assessment YLE resmi sınav günü." }
-        ],
-        "2026-10-24": [
-          { title: "Veli Tanışma Toplantısı", time: "11:00", cat: "seminar", icon: "groups", desc: "Güz dönemi veli oryantasyon toplantısı." }
-        ]
-      };
-
-      // State initialized to November 2026 (Month is 0-indexed: 10 = November)
-      let currentYear = 2026;
-      let currentMonth = 10; 
-
-      const titleEl = document.getElementById('calendar-title');
-      const gridEl = document.getElementById('calendar-grid');
-      const prevBtn = document.getElementById('btn-prev-month');
-      const nextBtn = document.getElementById('btn-next-month');
-      const currentBtn = document.getElementById('btn-current-month');
-      const detailBox = document.getElementById('calendar-event-detail');
-      const detailTitle = document.getElementById('detail-title');
-      const detailBadge = document.getElementById('detail-category-badge');
-      const detailDate = document.getElementById('detail-date');
-      const detailDesc = document.getElementById('detail-desc');
-      const detailIcon = document.getElementById('detail-icon');
-      const detailIconWrap = document.getElementById('detail-icon-wrap');
-      const closeDetailBtn = document.getElementById('btn-close-detail');
-
-      function getCategoryStyles(category) {
-        switch(category) {
-          case 'speaking':
-            return {
-              badge: 'bg-primary text-on-primary',
-              bgLight: 'bg-primary/10 text-primary',
-              pill: 'bg-primary text-white',
-              label: 'Speaking Club',
-              iconWrap: 'bg-primary text-white'
-            };
-          case 'exam':
-            return {
-              badge: 'bg-secondary-fixed text-on-secondary-fixed',
-              bgLight: 'bg-secondary-fixed/40 text-on-secondary-fixed',
-              pill: 'bg-secondary text-white',
-              label: 'Sınav & Kayıt',
-              iconWrap: 'bg-secondary text-white'
-            };
-          case 'seminar':
-          default:
-            return {
-              badge: 'bg-tertiary-fixed text-on-tertiary-fixed',
-              bgLight: 'bg-tertiary-fixed/30 text-on-tertiary-fixed',
-              pill: 'bg-tertiary-container text-on-tertiary',
-              label: 'Veli & Seminer',
-              iconWrap: 'bg-tertiary-container text-white'
-            };
-        }
-      }
-
-      function showEventDetail(ev, dateFormatted) {
-        if (!detailBox) return;
-        const style = getCategoryStyles(ev.cat);
-        detailTitle.textContent = `${ev.title} (${ev.time})`;
-        detailDesc.textContent = ev.desc;
-        detailDate.textContent = dateFormatted;
-        detailBadge.className = `px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${style.badge}`;
-        detailBadge.textContent = style.label;
-        detailIcon.textContent = ev.icon || 'event';
-        detailIconWrap.className = `w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm ${style.iconWrap}`;
-        
-        detailBox.classList.remove('hidden');
-        detailBox.classList.add('flex');
-        detailBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-
-      if (closeDetailBtn) {
-        closeDetailBtn.addEventListener('click', () => {
-          detailBox.classList.add('hidden');
-          detailBox.classList.remove('flex');
-        });
-      }
-
-      function renderCalendar(year, month) {
-        titleEl.textContent = `${turkishMonths[month]} ${year} Akademi Takvimi`;
-        gridEl.innerHTML = '';
-
-        // First day of month & number of days in month
-        const firstDayOfMonth = new Date(year, month, 1);
-        const lastDayOfMonth = new Date(year, month + 1, 0);
-        const daysInMonth = lastDayOfMonth.getDate();
-
-        // JS getDay(): Sunday=0, Monday=1, ... Saturday=6
-        // European convention: Monday=0, Sunday=6
-        let startDayIndex = firstDayOfMonth.getDay() - 1;
-        if (startDayIndex === -1) startDayIndex = 6;
-
-        // Previous month days to pad
-        const prevMonthLastDay = new Date(year, month, 0).getDate();
-        for (let i = startDayIndex - 1; i >= 0; i--) {
-          const dayNum = prevMonthLastDay - i;
-          const padCell = document.createElement('div');
-          padCell.className = 'h-28 p-2 rounded-DEFAULT bg-surface-container-low/40 opacity-40 text-on-surface-variant text-label-md flex flex-col justify-between';
-          padCell.innerHTML = `<span class="font-label-md text-label-md text-outline">${dayNum}</span>`;
-          gridEl.appendChild(padCell);
-        }
-
-        // Current month cells
-        for (let day = 1; day <= daysInMonth; day++) {
-          const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-          const dayEvents = academyEvents[dateStr] || [];
-          const cell = document.createElement('div');
-          
-          // Weekend highlight check
-          const thisDate = new Date(year, month, day);
-          const isWeekend = (thisDate.getDay() === 0 || thisDate.getDay() === 6);
-          const hasEvents = dayEvents.length > 0;
-
-          cell.className = `h-28 p-2 rounded-DEFAULT bg-surface-container-low flex flex-col justify-between transition-all hover:bg-surface-container hover:shadow-sm ${hasEvents ? 'ring-1 ring-primary/20' : ''}`;
-
-          // Header line with Day number
-          const topRow = document.createElement('div');
-          topRow.className = 'flex items-center justify-between';
-          topRow.innerHTML = `<span class="font-label-md text-label-md font-bold ${isWeekend ? 'text-primary' : 'text-on-surface'}">${day}</span>`;
-          
-          if (hasEvents) {
-            topRow.innerHTML += `<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>`;
-          }
-          cell.appendChild(topRow);
-
-          // Events wrapper
-          const eventsWrap = document.createElement('div');
-          eventsWrap.className = 'flex flex-col gap-1 overflow-hidden';
-
-          if (dayEvents.length > 0) {
-            dayEvents.forEach(ev => {
-              const style = getCategoryStyles(ev.cat);
-              const pill = document.createElement('button');
-              pill.type = 'button';
-              pill.className = `w-full text-left px-1.5 py-1 rounded text-[11px] font-bold truncate transition-all hover:scale-[1.02] active:scale-95 cursor-pointer ${style.pill}`;
-              pill.title = `${ev.title} (${ev.time})`;
-              pill.textContent = ev.title;
-              pill.addEventListener('click', (e) => {
-                e.stopPropagation();
-                showEventDetail(ev, `${day} ${turkishMonths[month]} ${year}`);
-              });
-              eventsWrap.appendChild(pill);
-            });
-          } else if (isWeekend) {
-            eventsWrap.innerHTML = `<div class="text-[11px] text-outline italic">Serbest Etüt & Kulüp</div>`;
-          }
-
-          cell.appendChild(eventsWrap);
-          gridEl.appendChild(cell);
-        }
-
-        // Trailing padding cells to make neat full rows of 7
-        const totalCellsSoFar = startDayIndex + daysInMonth;
-        const remainder = totalCellsSoFar % 7;
-        if (remainder !== 0) {
-          const cellsToAdd = 7 - remainder;
-          for (let d = 1; d <= cellsToAdd; d++) {
-            const nextPad = document.createElement('div');
-            nextPad.className = 'h-28 p-2 rounded-DEFAULT bg-surface-container-low/40 opacity-40 text-on-surface-variant text-label-md flex flex-col justify-between';
-            nextPad.innerHTML = `<span class="font-label-md text-label-md text-outline">${d}</span>`;
-            gridEl.appendChild(nextPad);
-          }
-        }
-      }
-
-      // Event Listeners for Calendar Controls
-      prevBtn.addEventListener('click', () => {
-        currentMonth--;
-        if (currentMonth < 0) {
-          currentMonth = 11;
-          currentYear--;
-        }
-        renderCalendar(currentYear, currentMonth);
-      });
-
-      nextBtn.addEventListener('click', () => {
-        currentMonth++;
-        if (currentMonth > 11) {
-          currentMonth = 0;
-          currentYear++;
-        }
-        renderCalendar(currentYear, currentMonth);
-      });
-
-      currentBtn.addEventListener('click', () => {
-        currentYear = 2026;
-        currentMonth = 10; // Kasım 2026
-        renderCalendar(currentYear, currentMonth);
-      });
-
-      // Initial Render: Kasım 2026
-      renderCalendar(currentYear, currentMonth);
-
-      // 3. Countdown simulation
-      let days = 14, hours = 9, minutes = 42;
-      const dEl = document.getElementById('countdown-days');
-      const hEl = document.getElementById('countdown-hours');
-      const mEl = document.getElementById('countdown-minutes');
-
-      setInterval(() => {
-        minutes--;
-        if (minutes < 0) {
-          minutes = 59;
-          hours--;
-          if (hours < 0) {
-            hours = 23;
-            days--;
-          }
-        }
-        if (dEl && hEl && mEl) {
-          dEl.textContent = String(days).padStart(2, '0');
-          hEl.textContent = String(hours).padStart(2, '0');
-          mEl.textContent = String(minutes).padStart(2, '0');
-        }
-      }, 60000);
-    });
-  </script>
-</div>
-<!-- DİNAMİK TAKVİM & AJANDA BÖLÜMÜ (RESPONSIVE) -->
-<section class="w-full max-w-[1280px] mx-auto px-4 md:px-margin mb-space-3xl" id="akademik-takvim-alani">
-  <div class="flex flex-col lg:flex-row gap-space-xl items-start">
-    <div class="w-full lg:w-2/3">
-      <!-- Smart Dynamic Calendar & Speaking Agenda Widget -->
-<section class="px-gutter-mobile mb-6" id="akademik-takvim">
-<div class="rounded-lg bg-surface-container-low p-4 shadow-sm">
-<!-- Calendar Header with Month Nav -->
-<div class="flex items-center justify-between mb-3">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-primary text-[22px]">calendar_month</span>
-<div>
-<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold leading-tight" id="calendarMonthTitle">Kasım 2026</h2>
-<p class="font-label-md text-[11px] text-on-surface-variant">Akademi Takvimi &amp; Speaking Kulübü</p>
-</div>
-</div>
-<!-- Month Navigation Buttons -->
-<div class="flex items-center gap-1">
-<button aria-label="Önceki Ay" class="w-8 h-8 rounded-full bg-surface-container-lowest text-primary hover:bg-surface-container flex items-center justify-center transition-colors shadow-xs active:scale-95" id="prevMonthBtn" type="button">
-<span class="material-symbols-outlined text-[18px]">chevron_left</span>
-</button>
-<button class="px-2 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-[11px] font-bold hover:bg-primary-container hover:text-white transition-colors" id="todayResetBtn" type="button">
-              Kasım '26
-            </button>
-<button aria-label="Sonraki Ay" class="w-8 h-8 rounded-full bg-surface-container-lowest text-primary hover:bg-surface-container flex items-center justify-center transition-colors shadow-xs active:scale-95" id="nextMonthBtn" type="button">
-<span class="material-symbols-outlined text-[18px]">chevron_right</span>
-</button>
-</div>
-</div>
-<!-- Interactive Mini Calendar Grid -->
-<div class="mb-4 bg-surface-container-lowest rounded-2xl p-3 shadow-xs">
-<!-- Weekday Labels -->
-<div class="grid grid-cols-7 gap-1 text-center font-label-md text-[11px] font-bold text-on-surface-variant mb-2">
-<span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span class="text-primary">Cmt</span><span class="text-tertiary">Paz</span>
-</div>
-<!-- Day Grid Cells (Rendered via JS) -->
-<div class="grid grid-cols-7 gap-1 text-center font-label-md text-[12px]" id="calendarDaysGrid"><div class="py-2 text-outline-variant text-[11px] opacity-40 select-none">26</div><div class="py-2 text-outline-variant text-[11px] opacity-40 select-none">27</div><div class="py-2 text-outline-variant text-[11px] opacity-40 select-none">28</div><div class="py-2 text-outline-variant text-[11px] opacity-40 select-none">29</div><div class="py-2 text-outline-variant text-[11px] opacity-40 select-none">30</div><div class="py-2 text-outline-variant text-[11px] opacity-40 select-none">31</div><button type="button" data-date="2026-11-01" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 text-on-surface-variant hover:bg-surface-container-low"><span class="text-[12px] leading-tight">1</span><span class="h-1.5"></span></button><button type="button" data-date="2026-11-02" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 text-on-surface-variant hover:bg-surface-container-low"><span class="text-[12px] leading-tight">2</span><span class="h-1.5"></span></button><button type="button" data-date="2026-11-03" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 bg-surface-container font-bold text-on-surface hover:bg-secondary-fixed"><span class="text-[12px] leading-tight">3</span><span class="flex gap-0.5 mt-0.5 items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></span></button><button type="button" data-date="2026-11-04" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 text-on-surface-variant hover:bg-surface-container-low"><span class="text-[12px] leading-tight">4</span><span class="h-1.5"></span></button><button type="button" data-date="2026-11-05" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 bg-surface-container font-bold text-on-surface hover:bg-secondary-fixed"><span class="text-[12px] leading-tight">5</span><span class="flex gap-0.5 mt-0.5 items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></span></button><button type="button" data-date="2026-11-06" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 text-on-surface-variant hover:bg-surface-container-low"><span class="text-[12px] leading-tight">6</span><span class="h-1.5"></span></button><button type="button" data-date="2026-11-07" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 bg-primary text-white font-extrabold shadow-sm ring-2 ring-primary/30"><span class="text-[12px] leading-tight">7</span><span class="flex gap-0.5 mt-0.5 items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-[#f7931e]"></span><span class="w-1.5 h-1.5 rounded-full bg-[#f7931e]"></span></span></button><button type="button" data-date="2026-11-08" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 text-on-surface-variant hover:bg-surface-container-low"><span class="text-[12px] leading-tight">8</span><span class="h-1.5"></span></button><button type="button" data-date="2026-11-09" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 text-on-surface-variant hover:bg-surface-container-low"><span class="text-[12px] leading-tight">9</span><span class="h-1.5"></span></button><button type="button" data-date="2026-11-10" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 bg-surface-container font-bold text-on-surface hover:bg-secondary-fixed"><span class="text-[12px] leading-tight">10</span><span class="flex gap-0.5 mt-0.5 items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></span></button><button type="button" data-date="2026-11-11" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 text-on-surface-variant hover:bg-surface-container-low"><span class="text-[12px] leading-tight">11</span><span class="h-1.5"></span></button><button type="button" data-date="2026-11-12" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 bg-surface-container font-bold text-on-surface hover:bg-secondary-fixed"><span class="text-[12px] leading-tight">12</span><span class="flex gap-0.5 mt-0.5 items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></span></button><button type="button" data-date="2026-11-13" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 text-on-surface-variant hover:bg-surface-container-low"><span class="text-[12px] leading-tight">13</span><span class="h-1.5"></span></button><button type="button" data-date="2026-11-14" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 bg-surface-container font-bold text-on-surface hover:bg-secondary-fixed"><span class="text-[12px] leading-tight">14</span><span class="flex gap-0.5 mt-0.5 items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span><span class="w-1.5 h-1.5 rounded-full bg-[#f7931e]"></span></span></button><button type="button" data-date="2026-11-15" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 text-on-surface-variant hover:bg-surface-container-low"><span class="text-[12px] leading-tight">15</span><span class="h-1.5"></span></button><button type="button" data-date="2026-11-16" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 text-on-surface-variant hover:bg-surface-container-low"><span class="text-[12px] leading-tight">16</span><span class="h-1.5"></span></button><button type="button" data-date="2026-11-17" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 bg-surface-container font-bold text-on-surface hover:bg-secondary-fixed"><span class="text-[12px] leading-tight">17</span><span class="flex gap-0.5 mt-0.5 items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></span></button><button type="button" data-date="2026-11-18" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 text-on-surface-variant hover:bg-surface-container-low"><span class="text-[12px] leading-tight">18</span><span class="h-1.5"></span></button><button type="button" data-date="2026-11-19" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 bg-surface-container font-bold text-on-surface hover:bg-secondary-fixed"><span class="text-[12px] leading-tight">19</span><span class="flex gap-0.5 mt-0.5 items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></span></button><button type="button" data-date="2026-11-20" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 text-on-surface-variant hover:bg-surface-container-low"><span class="text-[12px] leading-tight">20</span><span class="h-1.5"></span></button><button type="button" data-date="2026-11-21" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 bg-surface-container font-bold text-on-surface hover:bg-secondary-fixed"><span class="text-[12px] leading-tight">21</span><span class="flex gap-0.5 mt-0.5 items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-[#f7931e]"></span><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></span></button><button type="button" data-date="2026-11-22" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 text-on-surface-variant hover:bg-surface-container-low"><span class="text-[12px] leading-tight">22</span><span class="h-1.5"></span></button><button type="button" data-date="2026-11-23" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 text-on-surface-variant hover:bg-surface-container-low"><span class="text-[12px] leading-tight">23</span><span class="h-1.5"></span></button><button type="button" data-date="2026-11-24" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 bg-surface-container font-bold text-on-surface hover:bg-secondary-fixed"><span class="text-[12px] leading-tight">24</span><span class="flex gap-0.5 mt-0.5 items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></span></button><button type="button" data-date="2026-11-25" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 text-on-surface-variant hover:bg-surface-container-low"><span class="text-[12px] leading-tight">25</span><span class="h-1.5"></span></button><button type="button" data-date="2026-11-26" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 bg-surface-container font-bold text-on-surface hover:bg-secondary-fixed"><span class="text-[12px] leading-tight">26</span><span class="flex gap-0.5 mt-0.5 items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></span></button><button type="button" data-date="2026-11-27" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 text-on-surface-variant hover:bg-surface-container-low"><span class="text-[12px] leading-tight">27</span><span class="h-1.5"></span></button><button type="button" data-date="2026-11-28" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 bg-surface-container font-bold text-on-surface hover:bg-secondary-fixed"><span class="text-[12px] leading-tight">28</span><span class="flex gap-0.5 mt-0.5 items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span><span class="w-1.5 h-1.5 rounded-full bg-[#f7931e]"></span></span></button><button type="button" data-date="2026-11-29" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 text-on-surface-variant hover:bg-surface-container-low"><span class="text-[12px] leading-tight">29</span><span class="h-1.5"></span></button><button type="button" data-date="2026-11-30" class="relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 text-on-surface-variant hover:bg-surface-container-low"><span class="text-[12px] leading-tight">30</span><span class="h-1.5"></span></button></div>
-</div>
-<!-- Dynamic Selected Date Agenda Banner -->
-<div class="flex items-center justify-between mb-2">
-<span class="font-label-lg text-label-lg font-bold text-on-surface flex items-center gap-1.5" id="selectedDateTitle">
-      <span class="material-symbols-outlined text-[18px] text-primary">event_upcoming</span>
-      <span>7 Kasım (Cumartesi)</span>
-    </span>
-<span class="text-[11px] px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-bold" id="selectedEventCount">2 Program</span>
-</div>
-<!-- Agenda Dynamic Items Container -->
-<div class="flex flex-col gap-2.5" id="calendarEventsContainer"><div class="flex items-center justify-between p-3 rounded-2xl bg-surface-container-lowest shadow-sm border border-surface-container/60 hover:border-primary/30 transition-all">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-secondary-fixed text-on-secondary-fixed flex flex-col items-center justify-center font-bold shrink-0">
-              <span class="text-[10px] uppercase font-label-md leading-none">Mün</span>
-              <span class="text-[11px] leading-tight font-extrabold mt-0.5">14:00</span>
-            </div>
-            <div class="flex flex-col">
-              <span class="font-label-lg text-label-lg text-on-surface font-bold leading-tight">Native Speaker ile 'Young Debaters'</span>
-              <span class="font-body-sm text-[12px] text-on-surface-variant flex items-center gap-1 mt-0.5">
-                <span class="material-symbols-outlined text-[13px]">location_on</span> Salon A • 14:00 - 15:30
-              </span>
-            </div>
-          </div>
-          <a href="https://wa.me/905444737693?text=Native%20Speaker%20ile%20'Young%20Debaters'%20kat%C4%B1l%C4%B1m%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors" title="Katıl / Bilgi Al">
-            <span class="material-symbols-outlined text-[18px]">add</span>
-          </a>
-        </div><div class="flex items-center justify-between p-3 rounded-2xl bg-surface-container-lowest shadow-sm border border-surface-container/60 hover:border-primary/30 transition-all">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed flex flex-col items-center justify-center font-bold shrink-0">
-              <span class="text-[10px] uppercase font-label-md leading-none">Sın</span>
-              <span class="text-[11px] leading-tight font-extrabold mt-0.5">16:00</span>
-            </div>
-            <div class="flex flex-col">
-              <span class="font-label-lg text-label-lg text-on-surface font-bold leading-tight">IELTS &amp; TOEFL Prep Clinic</span>
-              <span class="font-body-sm text-[12px] text-on-surface-variant flex items-center gap-1 mt-0.5">
-                <span class="material-symbols-outlined text-[13px]">location_on</span> Salon C • 16:00 - 17:30
-              </span>
-            </div>
-          </div>
-          <a href="https://wa.me/905444737693?text=IELTS%20%26%20TOEFL%20Prep%20Clinic%20kat%C4%B1l%C4%B1m%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors" title="Katıl / Bilgi Al">
-            <span class="material-symbols-outlined text-[18px]">add</span>
-          </a>
-        </div></div>
-</div>
+<main id="icerik">
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Anasayfa</a> / <b>Duyurular &amp; Sınav Takvimi</b></div>
+    <h1>Akademiden <span class="swash">Duyurular</span> &amp;<br>Sınav Takvimi</h1>
+    <p>Resmî sınav tarihlerimiz, başvuru takvimimiz ve Instagram hesabımızda paylaşılan tüm güncel içerikler tek sayfada.</p>
+  </div>
 </section>
 
-    </div>
-    <div class="w-full lg:w-1/3 flex flex-col gap-space-md">
-      <!-- CTA Box: WhatsApp Broadcast Channel -->
-<section class="px-gutter-mobile mb-4">
-<div class="relative overflow-hidden rounded-lg bg-gradient-to-br from-[#25D366]/15 via-surface-container to-primary-fixed/20 p-5 shadow-sm flex flex-col items-center text-center">
-<div class="w-12 h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-md mb-2">
-<svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
-<path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"></path>
-</svg>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-extrabold">
-        WhatsApp Duyuru Kanalımız
-      </h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs mt-1 mb-4">
-        Ders saatleri, ani tatil güncellemeleri ve speaking programlarını anında telefonunuza alın.
-      </p>
-<a class="w-full h-12 rounded-full bg-[#25D366] text-white font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 shadow-md active:scale-98 transition-transform shadow-xl" href="https://wa.me/905444737693?text=W%20Akademi%20Duyuru%20Kanalina%20Katilmak%20Istiyorum" rel="noopener noreferrer" target="_blank">
-<svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-<path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"></path>
-</svg>
-<span>Duyuru Kanalına Katıl</span>
-</a>
-</div>
-</section>
-
+<!-- ==================== CANLI SINAV SAYACI ==================== -->
+<section class="section" id="sinav-takvimi" style="padding-bottom:32px">
+  <div class="container reveal">
+    <div class="countdown-card" data-countdown>
+      <div>
+        <span class="cd-label"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14M5 2h14M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/></svg> SINAV GERİ SAYIMI</span>
+        <h2 class="cd-title"><span data-exam-title>Wimble School English — Cambridge Sınavı</span></h2>
+        <p class="cd-meta"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Sınav: <b data-exam-date>29 Mayıs 2027</b></span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Son başvuru: <b data-deadline-label>Ocak ayının 3. haftası</b></span></p>
+        <span class="cd-deadline" data-deadline>Son başvuru: Ocak ayının 3. haftası</span>
+      </div>
+      <div class="cd-timer" aria-live="off">
+        <div class="cd-unit"><b data-cd="d">–</b><small>GÜN</small></div>
+        <div class="cd-unit"><b data-cd="h">–</b><small>SAAT</small></div>
+        <div class="cd-unit"><b data-cd="m">–</b><small>DAKİKA</small></div>
+        <div class="cd-unit"><b data-cd="s">–</b><small>SANİYE</small></div>
+      </div>
+      <div class="cd-actions">
+        <a class="btn btn-accent" href="iletisim.html#on-kayit">Sınav Başvurusu <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="btn btn-ghost-light" href="duyurular.html#sinav-takvimi">Sınav Takvimi</a>
+      </div>
     </div>
   </div>
 </section>
-<script>
-  // Simple Pill Filter Logic
-  const filterButtons = document.querySelectorAll('.filter-btn');
-  const cards = document.querySelectorAll('.announcement-card');
 
-  filterButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterButtons.forEach(b => {
-        b.classList.remove('bg-primary', 'text-on-primary');
-        b.classList.add('bg-surface-container', 'text-on-surface-variant');
-      });
-      btn.classList.remove('bg-surface-container', 'text-on-surface-variant');
-      btn.classList.add('bg-primary', 'text-on-primary');
+<!-- ==================== OTOMATİK INSTAGRAM PAYLAŞIMLARI ==================== -->
+<section class="section" id="instagram-akisi" style="padding-top:24px">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><svg class="ic ic-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg> Otomatik Sosyal Medya Akışı</span>
+      <h2 class="h2">Instagram'da Paylaştıklarımız</h2>
+      <span class="title-swash"></span>
+      <p class="lead"><strong>@wlanguageacademy</strong> Instagram hesabımızda yayınlanan duyurular, sınıf etkinlikleri ve kampüs haberleri aşağıda otomatik olarak yer alır.</p>
+    </div>
 
-      const targetCategory = btn.getAttribute('data-category');
-
-      cards.forEach(card => {
-        const cardCategory = card.getAttribute('data-category');
-        if (targetCategory === 'all' || cardCategory === targetCategory) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
-      });
-    });
-  });
-
-  // Expand / Collapse Details
-  function toggleDetails(button) {
-    const card = button.closest('.announcement-card');
-    const details = card.querySelector('.card-details');
-    const icon = button.querySelector('.material-symbols-outlined');
-    
-    if (details.classList.contains('hidden')) {
-      details.classList.remove('hidden');
-      icon.style.transform = 'rotate(180deg)';
-      button.querySelector('span:first-child').textContent = 'Kapat';
-    } else {
-      details.classList.add('hidden');
-      icon.style.transform = 'rotate(0deg)';
-      button.querySelector('span:first-child').textContent = 'Detayları İncele';
-    }
-  }
-
-  // --- SMART DYNAMIC CALENDAR COMPONENT (Defaulting to November 2026) ---
-  const monthNamesTr = [
-    "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
-    "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
-  ];
-  const dayNamesTr = [
-    "Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"
-  ];
-
-  // Specific events database with focus on November 2026
-  const eventsDatabase = {
-    // 2026-11
-    "2026-11-03": [
-      { type: "speaking", title: "Junior Conversation Club (A1-A2)", time: "17:00 - 18:00", place: "Speaking Lounge", tag: "Speaking", color: "primary" }
-    ],
-    "2026-11-05": [
-      { type: "speaking", title: "Teens Global Chat (B1)", time: "18:30 - 19:30", place: "Sanal & Kampüs", tag: "Speaking", color: "secondary" }
-    ],
-    "2026-11-07": [
-      { type: "speaking", title: "Native Speaker ile 'Young Debaters'", time: "14:00 - 15:30", place: "Salon A", tag: "Münazara", color: "secondary" },
-      { type: "speaking", title: "IELTS & TOEFL Prep Clinic", time: "16:00 - 17:30", place: "Salon C", tag: "Sınav Hazırlık", color: "tertiary" }
-    ],
-    "2026-11-10": [
-      { type: "speaking", title: "Storytelling & Speaking Hour (A1)", time: "17:00 - 18:00", place: "Etkinlik Salonu", tag: "Speaking", color: "primary" }
-    ],
-    "2026-11-12": [
-      { type: "speaking", title: "Teens British Debate Club", time: "18:30 - 19:30", place: "Kütüphane", tag: "Speaking", color: "secondary" }
-    ],
-    "2026-11-14": [
-      { type: "akademik", title: "Cambridge Young Learners (YLE) Deneme Sınavı", time: "10:30 - 13:00", place: "Derslik 4", tag: "Sınav", color: "primary" },
-      { type: "speaking", title: "IELTS Speaking Simülasyonu", time: "14:00 - 16:00", place: "Salon B", tag: "Akademik", color: "tertiary" }
-    ],
-    "2026-11-17": [
-      { type: "speaking", title: "English Board Games & Speaking Night", time: "17:00 - 18:15", place: "Oyun Alanı", tag: "Speaking", color: "primary" }
-    ],
-    "2026-11-19": [
-      { type: "speaking", title: "Teens Ted-Ed Talk & Debate", time: "18:30 - 19:45", place: "Konferans Salonu", tag: "Speaking", color: "secondary" }
-    ],
-    "2026-11-21": [
-      { type: "etkinlik", title: "İngilizce Masal & Drama Atölyesi (7-11 Yaş)", time: "11:30 - 13:00", place: "Ana Kampüs", tag: "Atölye", color: "tertiary" },
-      { type: "speaking", title: "Akademik Sunum & Telaffuz Kliniği", time: "14:30 - 16:00", place: "Derslik 2", tag: "Speaking", color: "secondary" }
-    ],
-    "2026-11-24": [
-      { type: "etkinlik", title: "Öğretmenler Günü Özel Speaking Yarışması", time: "17:00 - 18:30", place: "Tüm Kampüs", tag: "Özel Etkinlik", color: "primary" }
-    ],
-    "2026-11-26": [
-      { type: "speaking", title: "Teens Global Chat (B1-B2)", time: "18:30 - 19:30", place: "Salon A", tag: "Speaking", color: "secondary" }
-    ],
-    "2026-11-28": [
-      { type: "kayit", title: "Yeni Dönem Seviye Belirleme & Birebir Tanışma", time: "10:00 - 17:00", place: "Tüm Şubeler", tag: "Kayıt", color: "primary" },
-      { type: "speaking", title: "Haftalık Speaking Kapanış Oturumu", time: "13:00 - 14:30", place: "Bahçe Lounge", tag: "Speaking", color: "tertiary" }
-    ]
-  };
-
-  // State
-  let currentYear = 2026;
-  let currentMonth = 10; // 0-indexed: 10 = November
-  let selectedDateString = "2026-11-07"; // default selected day with exciting event
-
-  const monthTitleEl = document.getElementById('calendarMonthTitle');
-  const daysGridEl = document.getElementById('calendarDaysGrid');
-  const eventsContainerEl = document.getElementById('calendarEventsContainer');
-  const selectedDateTitleEl = document.getElementById('selectedDateTitle');
-  const selectedEventCountEl = document.getElementById('selectedEventCount');
-  const prevMonthBtn = document.getElementById('prevMonthBtn');
-  const nextMonthBtn = document.getElementById('nextMonthBtn');
-  const todayResetBtn = document.getElementById('todayResetBtn');
-
-  function renderCalendar() {
-    monthTitleEl.textContent = `${monthNamesTr[currentMonth]} ${currentYear}`;
-    daysGridEl.innerHTML = '';
-
-    // First day of month
-    const firstDayIndex = new Date(currentYear, currentMonth, 1).getDay();
-    // In Turkish calendar Monday is 1, Sunday is 0 -> adjust to Monday-first (0 = Monday, 6 = Sunday)
-    const startingDay = (firstDayIndex + 6) % 7; 
-    const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-
-    // Days in previous month
-    const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
-
-    // Fill leading empty/prev month slots
-    for (let i = startingDay - 1; i >= 0; i--) {
-      const dayNum = prevMonthDays - i;
-      const cell = document.createElement('div');
-      cell.className = 'py-2 text-outline-variant text-[11px] opacity-40 select-none';
-      cell.textContent = dayNum;
-      daysGridEl.appendChild(cell);
-    }
-
-    // Fill current month days
-    for (let day = 1; day <= daysInMonth; day++) {
-      const monthStr = String(currentMonth + 1).padStart(2, '0');
-      const dayStr = String(day).padStart(2, '0');
-      const dateKey = `${currentYear}-${monthStr}-${dayStr}`;
-      const dayEvents = eventsDatabase[dateKey] || [];
-      const hasEvents = dayEvents.length > 0;
-      const isSelected = selectedDateString === dateKey;
-
-      const cell = document.createElement('button');
-      cell.type = 'button';
-      cell.setAttribute('data-date', dateKey);
-
-      let baseClasses = 'relative py-1.5 flex flex-col items-center justify-center rounded-xl transition-all duration-150 active:scale-90 ';
-      if (isSelected) {
-        baseClasses += 'bg-primary text-white font-extrabold shadow-sm ring-2 ring-primary/30';
-      } else if (hasEvents) {
-        baseClasses += 'bg-surface-container font-bold text-on-surface hover:bg-secondary-fixed';
-      } else {
-        baseClasses += 'text-on-surface-variant hover:bg-surface-container-low';
-      }
-
-      cell.className = baseClasses;
-      
-      const numSpan = document.createElement('span');
-      numSpan.className = 'text-[12px] leading-tight';
-      numSpan.textContent = day;
-      cell.appendChild(numSpan);
-
-      // Event indicator dots
-      if (hasEvents) {
-        const dotContainer = document.createElement('span');
-        dotContainer.className = 'flex gap-0.5 mt-0.5 items-center justify-center';
-        
-        dayEvents.slice(0, 2).forEach(ev => {
-          const dot = document.createElement('span');
-          dot.className = `w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-[#f7931e]' : (ev.color === 'tertiary' ? 'bg-[#f7931e]' : 'bg-primary')}`;
-          dotContainer.appendChild(dot);
-        });
-        cell.appendChild(dotContainer);
-      } else {
-        const placeholder = document.createElement('span');
-        placeholder.className = 'h-1.5';
-        cell.appendChild(placeholder);
-      }
-
-      cell.addEventListener('click', () => {
-        selectedDateString = dateKey;
-        renderCalendar();
-        renderEventsForDate(dateKey);
-      });
-
-      daysGridEl.appendChild(cell);
-    }
-
-    // Auto load events for current selected date or fallback to month view
-    renderEventsForDate(selectedDateString);
-  }
-
-  function renderEventsForDate(dateKey) {
-    eventsContainerEl.innerHTML = '';
-    const events = eventsDatabase[dateKey] || [];
-    const dateObj = new Date(dateKey);
-    const dayOfMonth = dateObj.getDate();
-    const dayName = dayNamesTr[dateObj.getDay()];
-    const monthName = monthNamesTr[dateObj.getMonth()];
-
-    selectedDateTitleEl.innerHTML = `
-      <span class="material-symbols-outlined text-[18px] text-primary">event_upcoming</span>
-      <span>${dayOfMonth} ${monthName} (${dayName})</span>
-    `;
-
-    if (events.length > 0) {
-      selectedEventCountEl.textContent = `${events.length} Program`;
-      selectedEventCountEl.className = 'text-[11px] px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-bold';
-
-      events.forEach(ev => {
-        const item = document.createElement('div');
-        item.className = 'flex items-center justify-between p-3 rounded-2xl bg-surface-container-lowest shadow-sm border border-surface-container/60 hover:border-primary/30 transition-all';
-        
-        let badgeColorClass = 'bg-surface-container text-primary';
-        let dotColorClass = 'bg-primary';
-        if (ev.color === 'tertiary') {
-          badgeColorClass = 'bg-tertiary-fixed text-on-tertiary-fixed';
-          dotColorClass = 'bg-[#f7931e]';
-        } else if (ev.color === 'secondary') {
-          badgeColorClass = 'bg-secondary-fixed text-on-secondary-fixed';
-          dotColorClass = 'bg-secondary';
-        }
-
-        item.innerHTML = `
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl ${badgeColorClass} flex flex-col items-center justify-center font-bold shrink-0">
-              <span class="text-[10px] uppercase font-label-md leading-none">${ev.tag.slice(0, 3)}</span>
-              <span class="text-[11px] leading-tight font-extrabold mt-0.5">${ev.time.split(' ')[0]}</span>
-            </div>
-            <div class="flex flex-col">
-              <span class="font-label-lg text-label-lg text-on-surface font-bold leading-tight">${ev.title}</span>
-              <span class="font-body-sm text-[12px] text-on-surface-variant flex items-center gap-1 mt-0.5">
-                <span class="material-symbols-outlined text-[13px]">location_on</span> ${ev.place} • ${ev.time}
-              </span>
-            </div>
-          </div>
-          <a href="https://wa.me/905444737693?text=${encodeURIComponent(ev.title + ' katılımı hakkında bilgi almak istiyorum')}" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors" title="Katıl / Bilgi Al">
-            <span class="material-symbols-outlined text-[18px]">add</span>
-          </a>
-        `;
-        eventsContainerEl.appendChild(item);
-      });
-    } else {
-      selectedEventCountEl.textContent = 'Etkinlik Yok';
-      selectedEventCountEl.className = 'text-[11px] px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-medium';
-
-      const empty = document.createElement('div');
-      empty.className = 'p-4 rounded-2xl bg-surface-container-lowest text-center flex flex-col items-center justify-center gap-1 text-on-surface-variant';
-      empty.innerHTML = `
-        <span class="material-symbols-outlined text-outline text-[24px]">event_available</span>
-        <span class="font-label-md text-label-md text-on-surface font-semibold">Bu tarihte açık oturum planlanmamıştır</span>
-        <p class="text-[11px] text-on-surface-variant max-w-xs">Birebir etüt veya seviye tespit randevusu oluşturmak için danışmanlarımızla iletişime geçebilirsiniz.</p>
-        <a href="https://wa.me/905444737693?text=Birebir%20Seviye%20Tespit%20Randevusu" target="_blank" rel="noopener noreferrer" class="mt-2 text-xs font-bold text-primary inline-flex items-center gap-1">
-          <span>Özel Randevu Talep Et</span>
-          <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-        </a>
-      `;
-      eventsContainerEl.appendChild(empty);
-    }
-  }
-
-  // Month navigation handlers
-  prevMonthBtn.addEventListener('click', () => {
-    currentMonth--;
-    if (currentMonth < 0) {
-      currentMonth = 11;
-      currentYear--;
-    }
-    // select 1st of month by default
-    selectedDateString = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-01`;
-    renderCalendar();
-  });
-
-  nextMonthBtn.addEventListener('click', () => {
-    currentMonth++;
-    if (currentMonth > 11) {
-      currentMonth = 0;
-      currentYear++;
-    }
-    selectedDateString = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-01`;
-    renderCalendar();
-  });
-
-  todayResetBtn.addEventListener('click', () => {
-    currentYear = 2026;
-    currentMonth = 10; // November
-    selectedDateString = "2026-11-07";
-    renderCalendar();
-  });
-
-  // Initialize Calendar on load
-  document.addEventListener('DOMContentLoaded', () => {
-    renderCalendar();
-  });
-  renderCalendar();
-</script></main>
-
-<footer class="w-full relative bg-inverse-surface text-inverse-on-surface overflow-hidden pt-space-2xl pb-space-xl mt-space-3xl">
-  <div class="absolute top-0 left-0 right-0 h-8 bg-surface rounded-b-[40px]"></div>
-  <div class="max-w-[1280px] mx-auto px-margin pt-space-xl">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-2xl pb-space-2xl">
-      <div class="flex flex-col gap-space-md">
-        <div class="flex items-center gap-space-sm">
-          <div class="p-1 bg-surface-container-lowest rounded-full inline-flex">
-            <img alt="W Language Academy Logo" class="h-10 sm:h-12 w-auto object-contain" src="assets/images/logo-pro.png">
-          </div>
-          <span class="font-headline-sm text-headline-sm text-inverse-on-surface font-bold">W Language Academy</span>
+    <div class="ig-wrap reveal">
+      <div class="ig-side">
+        <span class="cd-label" style="color:#fff"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> CANLI AKIŞ</span>
+        <h3>@wlanguageacademy</h3>
+        <p>Yeni sınıf açılışları, <span lang="en">Cambridge</span> &amp; DELF-DALF başvuru hatırlatmaları, İngiltere yaz okulu kontenjanları ve öğrencilerimizin etkinlik kareleri anında burada.</p>
+        <a class="btn btn-light btn-sm" href="https://www.instagram.com/wlanguageacademy/" target="_blank" rel="noopener">Instagram'da Aç <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h11"/></svg></a>
+        <div style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.22)">
+          <p style="margin-bottom:10px;font-size:14px">Sınav ve kayıt duyurularını WhatsApp'tan almak için:</p>
+          <a class="btn btn-wa btn-sm" href="https://wa.me/905444737693?text=Merhaba%2C%20duyuru%20ve%20s%C4%B1nav%20takvimi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener"><svg class="ic ic-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zm8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg> WhatsApp Danışma Hattı</a>
         </div>
-        <p class="font-accent-script-highlight text-body-lg text-secondary-fixed-dim italic leading-snug">Learn · Speak · Grow</p>
-        <p class="font-body-sm text-body-sm text-outline-variant">Your Language Partner! Çocuklar ve gençler için yenilikçi, neşeli ve iletişim odaklı dil öğrenme yolculuğu.</p>
       </div>
-      <div class="flex flex-col gap-space-md">
-        <span class="font-label-lg text-label-lg text-tertiary-fixed tracking-wider uppercase font-bold">Hızlı Bağlantılar</span>
-        <ul class="flex flex-col gap-space-sm">
-          <li class="leading-none"><a class="font-body-sm text-body-sm text-outline-variant hover:text-surface-container-lowest transition-colors" href="index.html">Anasayfa</a></li>
-          <li class="leading-none"><a class="font-body-sm text-body-sm text-outline-variant hover:text-surface-container-lowest transition-colors" href="hakkimizda.html">Hakkımızda</a></li>
-          <li class="leading-none"><a class="font-body-sm text-body-sm text-outline-variant hover:text-surface-container-lowest transition-colors" href="programlar.html">Programlar</a></li>
-          <li class="leading-none"><a class="font-body-sm text-body-sm text-outline-variant hover:text-surface-container-lowest transition-colors" href="nasil-calisiyoruz.html">Nasıl Çalışıyoruz</a></li>
-          <li class="leading-none"><a class="font-body-sm text-body-sm text-outline-variant hover:text-surface-container-lowest transition-colors" href="basarilar.html">Başarı Hikayeleri</a></li>
-          <li class="leading-none"><a class="font-body-sm text-body-sm text-outline-variant hover:text-surface-container-lowest transition-colors" href="duyurular.html">Duyurular &amp; Etkinlikler</a></li>
-          <li class="leading-none"><a class="font-body-sm text-body-sm text-outline-variant hover:text-surface-container-lowest transition-colors" href="iletisim.html">İletişim</a></li>
-        </ul>
-      </div>
-      <div class="flex flex-col gap-space-md">
-        <span class="font-label-lg text-label-lg text-tertiary-fixed tracking-wider uppercase font-bold">Yasal &amp; Güvenlik</span>
-        <ul class="flex flex-col gap-space-sm">
-          <li class="leading-none"><a class="font-body-sm text-body-sm text-outline-variant hover:text-surface-container-lowest transition-colors" href="#">Kullanım Koşulları</a></li>
-          <li class="leading-none"><a class="font-body-sm text-body-sm text-outline-variant hover:text-surface-container-lowest transition-colors" href="#">Gizlilik ve Aydınlatma Metni</a></li>
-          <li class="leading-none"><a class="font-body-sm text-body-sm text-outline-variant hover:text-surface-container-lowest transition-colors" href="#">Çerez Bildirimi</a></li>
-          <li class="leading-none"><a class="font-body-sm text-body-sm text-outline-variant hover:text-surface-container-lowest transition-colors" href="#">Açık Rıza Metni</a></li>
-        </ul>
-      </div>
-      <div class="flex flex-col gap-space-md">
-        <span class="font-label-lg text-label-lg text-tertiary-fixed tracking-wider uppercase font-bold">Bize Ulaşın</span>
-        <p class="font-body-sm text-body-sm text-outline-variant">Sorularınız ve erken kayıt avantajları için hemen bir danışmanımızla görüşün.</p>
-        <div class="flex items-center gap-space-sm pt-space-xs">
-          <a aria-label="Instagram" class="w-10 h-10 rounded-full bg-secondary/30 flex items-center justify-center hover:bg-secondary-container hover:text-on-secondary-container transition-all hover:scale-110" href="https://www.instagram.com/wlanguageacademy/" rel="noopener noreferrer" target="_blank">
-            <span class="material-symbols-outlined text-[20px]">photo_camera</span>
-          </a>
-          <a aria-label="E-posta" class="w-10 h-10 rounded-full bg-secondary/30 flex items-center justify-center hover:bg-secondary-container hover:text-on-secondary-container transition-all hover:scale-110" href="mailto:wlanguageacademy@gmail.com">
-            <span class="material-symbols-outlined text-[20px]">mail</span>
-          </a>
-          <a aria-label="Telefon" class="w-10 h-10 rounded-full bg-secondary/30 flex items-center justify-center hover:bg-secondary-container hover:text-on-secondary-container transition-all hover:scale-110" href="tel:05444737693">
-            <span class="material-symbols-outlined text-[20px]">call</span>
-          </a>
+
+      <div class="ig-frame" data-ig>
+        <div class="ig-fallback">
+          <div>
+            <p><strong>@wlanguageacademy</strong> Instagram akışı yükleniyor…</p>
+            <a class="btn btn-outline btn-sm" href="https://www.instagram.com/wlanguageacademy/" target="_blank" rel="noopener">Instagram'da Görüntüle</a>
+          </div>
         </div>
       </div>
     </div>
-    <div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md border-t border-white/10">
-      <span class="font-body-sm text-body-sm text-outline-variant text-center md:text-left">© 2026 W Language Academy. Tüm hakları saklıdır.</span>
-      <div class="flex items-center gap-space-xs">
-        <span class="font-label-md text-label-md px-space-md py-space-xs bg-surface-container-highest/20 rounded-full text-secondary-fixed">English &amp; Global Languages</span>
+  </div>
+</section>
+
+<!-- ==================== AKADEMİK DUYURULAR & TAKVİM ==================== -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Akademik Takvim &amp; Başvurular</span>
+      <h2 class="h2">Önemli Tarihler ve Dönem Duyuruları</h2>
+      <span class="title-swash"></span>
+    </div>
+
+    <div class="course-grid three reveal">
+      <article class="course">
+        <div class="course-media">
+          <img src="assets/pro/img/cambridge-exam.jpg" alt="Wimble School English 29 Mayıs Cambridge sınav duyurusu" width="1000" height="558" loading="lazy">
+          <span class="tag orange" lang="en">CAMBRIDGE SINAVI</span>
+        </div>
+        <div class="course-body">
+          <h3>Wimble School English — 29 Mayıs <span lang="en">CAMBRIDGE</span> Sınavı</h3>
+          <p>Starters, Movers, Flyers, KET, PET ve FCE düzeylerinde gerçekleştirilecek 29 Mayıs sınavı için <strong>son başvuru tarihi Ocak ayının üçüncü haftasıdır</strong>.</p>
+          <div class="course-foot">
+            <span class="lvl">Son Başvuru: Ocak 3. Hafta</span>
+            <a class="link-arrow" href="iletisim.html#on-kayit">Başvur <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="course">
+        <div class="course-media">
+          <img src="assets/pro/img/french-class.jpg" alt="Fransızca YDS ve DELF-DALF 72 saatlik program" width="1000" height="558" loading="lazy">
+          <span class="tag blue">FRANSIZCA · YENİ</span>
+        </div>
+        <div class="course-body">
+          <h3>72 Saatlik 3 Aylık Fransızca, YDS &amp; DELF-DALF Programı</h3>
+          <p>Genel Fransızca, YDS Fransızca ve DELF-DALF alt modüllerimizde başvuru tarihlerinize göre revize edilebilir esnek gruplar açılmıştır.</p>
+          <div class="course-foot">
+            <span class="lvl">72 Saat / 3 Ay · Esnek</span>
+            <a class="link-arrow" href="programlar.html#fransizca">İncele <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="course">
+        <div class="course-media">
+          <img src="assets/images/stitch_asset_19.jpg" alt="İngiltere yaz okulu erken kayıt dönemi" width="640" height="427" loading="lazy">
+          <span class="tag green">YAZ OKULU</span>
+        </div>
+        <div class="course-body">
+          <h3>İngiltere Yaz Okulu &amp; Dil Kampları Erken Kayıt</h3>
+          <p>Londra, Oxford ve <span lang="en">Cambridge</span> merkezli 2–4 haftalık yaz kamplarımız için bilgilendirme görüşmeleri devam ediyor.</p>
+          <div class="course-foot">
+            <span class="lvl">Kontenjan Sınırlı</span>
+            <a class="link-arrow" href="nasil-calisiyoruz.html#yaz-okulu">Detaylar <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="ftr">
+  <div class="container">
+    <div class="ftr-grid">
+      <div>
+        <a class="ftr-logo" href="index.html"><img src="assets/pro/img/logo-pro.png" alt="W Language Academy" width="330" height="258" loading="lazy"></a>
+        <p class="ftr-slogan" lang="en">We Teach Languages</p>
+        <p>2023'ten bu yana Bursa Nilüfer'de Cambridge English hazırlık ve sınav merkezi olarak İngilizce ve Fransızca eğitimi veriyoruz.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/wlanguageacademy/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic ic-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a>
+          <a href="https://wa.me/905444737693" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic ic-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zm8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg></a>
+          <a href="mailto:wlanguageacademy@gmail.com" aria-label="E-posta"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+        </div>
       </div>
+      <div>
+        <h4>Kurumsal</h4>
+        <ul>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="nasil-calisiyoruz.html">Nasıl Çalışıyoruz</a></li>
+          <li><a href="basarilar.html">Başarılar & Sertifikalar</a></li>
+          <li><a href="duyurular.html">Duyurular</a></li>
+          <li><a href="deneyim-paylas.html">Deneyiminizi Paylaşın</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Programlar</h4>
+        <ul>
+          <li><a href="programlar.html#young-learners">Cambridge Young Learners</a></li>
+          <li><a href="programlar.html#teen-exam">Teen & Exam</a></li>
+          <li><a href="programlar.html#cambridge">Cambridge Sınavları</a></li>
+          <li><a href="programlar.html#fransizca">Genel Fransızca</a></li>
+          <li><a href="programlar.html#delf-dalf">DELF-DALF · YDS Fransızca</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>İletişim</h4>
+        <a class="fc" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x14ca11642c3219d7:0x68ebbfea994c3379?sa=X&ved=1t:8290&ictx=111" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Üçevler Mah., Bayraktepe Sk. Arslan İş Merkezi No:2 Kat:5 Daire:19, 16120 Nilüfer / Bursa</span></a>
+        <a class="fc" href="tel:+905444737693"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>0544 473 76 93</span></a>
+        <a class="fc" href="tel:+905444025079"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>0544 402 50 79</span></a>
+        <a class="fc" href="mailto:wlanguageacademy@gmail.com"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>wlanguageacademy@gmail.com</span></a>
+      </div>
+    </div>
+    <div class="ftr-bottom">
+      <span>© <span data-year>2026</span> W Language Academy · Tüm hakları saklıdır.</span>
+      <span><a href="kids/index.html">W Language for Kids görünümü</a></span>
     </div>
   </div>
 </footer>
-
-<aside aria-label="Hızlı İletişim Kanalları" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-2 sm:gap-3">
-  <div class="flex items-center gap-space-xs group">
-    <span class="hidden sm:inline-flex items-center px-space-md py-1.5 rounded-full bg-surface-container-lowest/95 backdrop-blur-md shadow-lg text-on-surface font-label-md text-label-md font-bold transition-all duration-300 opacity-90 group-hover:opacity-100 group-hover:scale-105 pointer-events-none border border-surface-container-high">Instagram'da Takip Edin</span>
-    <a aria-label="Instagram ile İletişime Geç" class="w-12 h-12 rounded-full flex items-center justify-center shadow-xl transition-all duration-300 hover:scale-110 active:scale-95 text-white bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]" href="https://www.instagram.com/wlanguageacademy/" rel="noopener noreferrer" target="_blank">
-      <svg class="w-6 h-6 fill-current drop-shadow-sm" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
-    </a>
-  </div>
-  <div class="flex items-center gap-space-xs group">
-    <span class="hidden sm:inline-flex items-center px-space-md py-1.5 rounded-full bg-surface-container-lowest/95 backdrop-blur-md shadow-xl text-on-surface font-label-md text-label-md font-bold transition-all duration-300 opacity-90 group-hover:opacity-100 group-hover:scale-105 pointer-events-none border border-surface-container-high"><span class="w-2 h-2 rounded-full bg-[#25D366] mr-2 animate-ping"></span>WhatsApp ile İletişime Geç</span>
-    <a aria-label="WhatsApp ile İletişime Geç" class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 bg-[#25D366] text-white" href="https://wa.me/905444737693" rel="noopener noreferrer" target="_blank">
-      <span class="absolute inset-0 rounded-full animate-ping opacity-30 pointer-events-none bg-[#25D366]"></span>
-      <svg class="w-8 h-8 fill-current drop-shadow-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.34C9.36 7.34 9.09 7.4 8.87 7.65C8.64 7.89 8 8.49 8 9.72C8 10.95 8.89 12.14 9.02 12.3C9.14 12.47 10.77 14.97 13.25 16.05C13.84 16.31 14.3 16.46 14.66 16.57C15.26 16.76 15.79 16.74 16.22 16.67C16.7 16.6 17.7 16.07 17.91 15.49C18.12 14.9 18.12 14.4 18.06 14.3C18 14.2 17.84 14.13 17.6 14.02C17.36 13.9 16.17 13.31 15.95 13.23C15.73 13.15 15.57 13.11 15.4 13.35C15.24 13.6 14.76 14.16 14.61 14.33C14.47 14.5 14.32 14.52 14.08 14.4C13.84 14.28 12.87 13.96 11.72 12.93C10.82 12.13 10.22 11.14 10.1 10.93C9.97 10.73 10.08 10.61 10.2 10.49C10.31 10.38 10.45 10.2 10.57 10.06C10.69 9.92 10.73 9.82 10.81 9.66C10.89 9.5 10.85 9.35 10.79 9.23C10.73 9.11 10.24 7.92 10.04 7.43C9.84 6.95 9.64 7.02 9.49 7.02C9.35 7.01 9.53 7.34 9.53 7.34Z"></path></svg>
-    </a>
-  </div>
-</aside>
+<a class="wa-float" href="https://wa.me/905444737693" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın"><svg class="ic ic-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zm8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg></a>
 </body>
 </html>

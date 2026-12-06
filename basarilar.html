@@ -1,1001 +1,223 @@
-﻿<!DOCTYPE html>
-<html class="scroll-smooth" lang="tr">
+<!DOCTYPE html>
+<html lang="tr" class="no-js">
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <style id="anti-fouc">html{background-color:#fff7fc}body{opacity:0;visibility:hidden}.material-symbols-outlined{display:inline-block;width:1em;height:1em;overflow:hidden}</style>
-  <noscript><style>body{opacity:1!important;visibility:visible!important}</style></noscript>
-  <title>Başarılarımız & Veli Yorumları | W Language Academy Bursa</title>
-  <meta name="description" content="Cambridge sınavlarında %98 başarı oranı, 450+ mutlu öğrenci ve velilerimizin gerçek deneyimleri. Bursa'nın öncü dil okulu.">
-  <link rel="icon" type="image/png" href="assets/images/logo-pro.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Başarılarımız, Sertifikalar & Veli Yorumları — W Language Academy</title>
+  <meta name="description" content="W Language Academy öğrencilerinin Cambridge ve uluslararası dil sınavı başarıları, gerçek sertifikalar ve veli/öğrenci deneyimleri.">
+  <link rel="canonical" href="https://wlanguageacademy.com/basarilar.html">
+  <link rel="icon" type="image/png" href="assets/pro/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/pro/img/logo-pro.png">
+  <meta name="theme-color" content="#5B2A86">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Başarılarımız, Sertifikalar & Veli Yorumları — W Language Academy">
+  <meta property="og:description" content="W Language Academy öğrencilerinin Cambridge ve uluslararası dil sınavı başarıları, gerçek sertifikalar ve veli/öğrenci deneyimleri.">
+  <meta property="og:url" content="https://wlanguageacademy.com/basarilar.html">
+  <meta property="og:image" content="https://wlanguageacademy.com/assets/pro/img/hero-student.jpg">
+  <script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Baloo+2:wght@600;700;800&display=swap&subset=latin,latin-ext" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="assets/tailwind-config.js"></script>
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <script src="assets/js/main.js" defer></script>
-  <script>
-    (function(){
-      var done = false;
-      function reveal(){
-        if(done) return;
-        done = true;
-        var b = document.body;
-        if(b){
-          b.style.visibility = 'visible';
-          b.style.transition = 'opacity 0.16s ease-out';
-          b.style.opacity = '1';
-        }
-        setTimeout(function(){
-          var s = document.getElementById('anti-fouc');
-          if(s && s.parentNode) s.parentNode.removeChild(s);
-        }, 220);
-      }
-      function twReady(){
-        var styles = document.head.querySelectorAll('style');
-        for(var i = 0; i < styles.length; i++){
-          if(styles[i].id !== 'anti-fouc' && styles[i].textContent && styles[i].textContent.indexOf('--tw-') !== -1){
-            return true;
-          }
-        }
-        return false;
-      }
-      function waitStylesAndFonts(){
-        var fontWait = (document.fonts && document.fonts.ready)
-          ? Promise.race([document.fonts.ready, new Promise(function(r){ setTimeout(r, 700); })])
-          : Promise.resolve();
-        fontWait.then(function(){
-          if(twReady()){
-            requestAnimationFrame(reveal);
-          } else {
-            var obs = new MutationObserver(function(){
-              if(twReady()){
-                obs.disconnect();
-                requestAnimationFrame(reveal);
-              }
-            });
-            obs.observe(document.head, { childList: true, subtree: true, characterData: true });
-            setTimeout(function(){ obs.disconnect(); reveal(); }, 700);
-          }
-        });
-      }
-      if(document.readyState === 'loading'){
-        document.addEventListener('DOMContentLoaded', waitStylesAndFonts);
-      } else {
-        waitStylesAndFonts();
-      }
-      setTimeout(reveal, 1200);
-    })();
-  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@1,600;1,700&family=Baloo+2:wght@700;800&display=swap">
+  <link rel="stylesheet" href="assets/pro/pro.css">
+  <script src="assets/js/site-config.js" defer></script>
+  <script src="assets/js/countdown.js" defer></script>
+  <script src="assets/pro/pro.js" defer></script>
 </head>
-<body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary selection:text-white">
-<header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_14px_34px_-6px_rgba(123,63,228,0.08)] transition-all duration-300">
-  <div class="h-20 sm:h-24 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sm:gap-4">
-    <!-- Brand Logo -->
-    <a href="index.html" aria-label="W Language Academy Anasayfa" class="flex items-center group cursor-pointer shrink-0">
-      <img id="main-logo-img" alt="W Language Academy Logo" class="h-14 sm:h-[72px] lg:h-20 w-auto object-contain drop-shadow-sm transition-transform group-hover:scale-105" src="assets/images/logo-pro.png">
-    </a>
-
-    <!-- Desktop Navigation -->
-    <nav class="hidden xl:flex items-center gap-1 bg-surface-container-low px-3 py-1.5 rounded-full shadow-[0_2px_8px_rgba(91,31,122,0.04)] whitespace-nowrap">
-      <a class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all whitespace-nowrap" href="index.html">Anasayfa</a>
-      <a class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all whitespace-nowrap" href="hakkimizda.html">Hakkımızda</a>
-      <a class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all whitespace-nowrap" href="programlar.html">Programlar</a>
-      <a class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all whitespace-nowrap" href="nasil-calisiyoruz.html">Nasıl Çalışıyoruz</a>
-      <a class="px-3.5 py-1.5 rounded-full text-sm font-bold bg-primary-container text-on-primary-container shadow-sm transition-all whitespace-nowrap" href="basarilar.html">Başarılar</a>
-      <a class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all whitespace-nowrap" href="duyurular.html">Duyurular</a>
-      <a class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all whitespace-nowrap" href="iletisim.html">İletişim</a>
-      
+<body>
+<header class="hdr">
+  <div class="container hdr-in">
+    <a class="brand" href="index.html" aria-label="W Language Academy Anasayfa"><img src="assets/pro/img/logo-pro.png" alt="W Language Academy" width="330" height="258"></a>
+    <nav class="nav" aria-label="Ana menü">
+        <a href="index.html">Anasayfa</a>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <div class="dd"><button type="button" aria-haspopup="true" onclick="location.href='programlar.html'">Eğitim Programları <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dd-menu"><a href="programlar.html#ingilizce"><span class="dd-ic c-lav" style="background:var(--c-bg);color:var(--c-ink)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></span><span><strong>İngilizce Programları</strong><small>Young Learners · Teen & Exam · Cambridge</small></span></a><a class="dd-sub" href="programlar.html#cambridge"><span><strong>Cambridge Sınavları</strong><small>Starters'tan C2 Proficiency'ye</small></span></a><div class="dd-sep"></div><a href="programlar.html#fransizca"><span class="dd-ic c-sky" style="background:var(--c-bg);color:var(--c-ink)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v3M9 22l2-9h2l2 9M7 22h10M10.2 13 9 9h6l-1.2 4M8.5 9h7M10 5h4l-1 4h-2z"/></svg></span><span><strong>Fransızca Programları</strong><small>Genel Fransızca · YDS · DELF-DALF</small></span></a><a class="dd-sub" href="programlar.html#yds-fransizca"><span><strong>YDS Fransızca</strong></span></a><a class="dd-sub" href="programlar.html#delf-dalf"><span><strong>DELF-DALF (72 saat · 3 ay)</strong></span></a></div></div>
+        <a href="nasil-calisiyoruz.html">Nasıl Çalışıyoruz</a>
+        <a href="basarilar.html" class="is-active" aria-current="page">Başarılar</a>
+        <a href="duyurular.html">Duyurular</a>
+        <a href="iletisim.html">İletişim</a>
     </nav>
-
-    <!-- Header Actions -->
-    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-      
-
-      <!-- Instagram Icon -->
-      <a aria-label="Instagram" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] text-white flex items-center justify-center shadow-md hover:shadow-lg transition-all hover:scale-110 shrink-0" href="https://www.instagram.com/wlanguageacademy/" rel="noopener noreferrer" target="_blank">
-        <svg class="w-4 h-4 sm:w-5 sm:h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+    <div class="hdr-actions">
+      <a class="kids-btn" href="kids/basarilar.html" title="W Language for Kids görünümüne geç">
+        <img src="assets/pro/img/cat-head.png" alt="" width="40" height="40">
+        <span class="kb-txt"><small>W LANGUAGE</small><span class="kb-long">for Kids</span><span class="kb-short">Kids</span></span>
       </a>
-
-      <!-- CTA Ön Kayıt Button -->
-      <a class="hidden md:inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-primary hover:bg-inverse-surface text-white text-xs sm:text-sm font-bold shadow-md hover:-translate-y-0.5 transition-all shrink-0 cursor-pointer" href="iletisim.html#on-kayit">
-        <span>Ön Kayıt</span>
-        <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-      </a>
-
-      <!-- Mobile Hamburger Button -->
-      <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="xl:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-surface-container text-primary flex items-center justify-center hover:bg-surface-container-high transition-colors" aria-label="Menüyü Aç" type="button">
-        <span class="material-symbols-outlined text-[22px]">menu</span>
-      </button>
+      <a class="btn btn-primary btn-sm hdr-cta" href="iletisim.html#on-kayit">Ön Kayıt <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <button class="burger" type="button" aria-label="Menüyü aç" aria-expanded="false" data-open='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>' data-close='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>'><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
   </div>
-
-  <!-- Mobile Drawer Menu -->
-  <div id="mobile-drawer" class="hidden xl:hidden bg-surface/98 backdrop-blur-2xl border-b border-surface-container shadow-2xl px-5 py-4 flex flex-col gap-2 transition-all">
-    <a class="py-2.5 px-3 rounded-xl font-semibold text-sm text-on-surface hover:bg-surface-container transition-colors" href="index.html" onclick="toggleMobileMenu()">Anasayfa</a>
-    <a class="py-2.5 px-3 rounded-xl font-semibold text-sm text-on-surface hover:bg-surface-container transition-colors" href="hakkimizda.html" onclick="toggleMobileMenu()">Hakkımızda</a>
-    <a class="py-2.5 px-3 rounded-xl font-semibold text-sm text-on-surface hover:bg-surface-container transition-colors" href="programlar.html" onclick="toggleMobileMenu()">Programlar</a>
-    <a class="py-2.5 px-3 rounded-xl font-semibold text-sm text-on-surface hover:bg-surface-container transition-colors" href="nasil-calisiyoruz.html" onclick="toggleMobileMenu()">Nasıl Çalışıyoruz</a>
-    <a class="py-2.5 px-3 rounded-xl font-bold text-sm bg-primary-container text-on-primary-container transition-colors" href="basarilar.html" onclick="toggleMobileMenu()">Başarılar</a>
-    <a class="py-2.5 px-3 rounded-xl font-semibold text-sm text-on-surface hover:bg-surface-container transition-colors" href="duyurular.html" onclick="toggleMobileMenu()">Duyurular</a>
-    <a class="py-2.5 px-3 rounded-xl font-semibold text-sm text-on-surface hover:bg-surface-container transition-colors" href="iletisim.html" onclick="toggleMobileMenu()">İletişim</a>
-    
-    <div class="pt-3 border-t border-surface-container flex items-center gap-3">
-      <a class="flex-1 py-2.5 text-center rounded-full bg-primary text-white text-sm font-bold shadow-md" href="iletisim.html#on-kayit" onclick="toggleMobileMenu()">Ön Kayıt Yap</a>
-      <a class="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-md shrink-0" href="https://wa.me/905444737693" target="_blank" rel="noopener noreferrer">
-        <span class="material-symbols-outlined text-[20px]">chat</span>
-      </a>
-    </div>
+  <div class="drawer">
+    <nav aria-label="Mobil menü">
+        <a href="index.html">Anasayfa</a>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="programlar.html">Eğitim Programları</a>
+        <a class="dr-sub" href="programlar.html#ingilizce">İngilizce Programları</a>
+        <a class="dr-sub" href="programlar.html#fransizca">Fransızca · YDS · DELF-DALF</a>
+        <a href="nasil-calisiyoruz.html">Nasıl Çalışıyoruz</a>
+        <a href="basarilar.html" class="is-active">Başarılar</a>
+        <a href="duyurular.html">Duyurular</a>
+        <a href="iletisim.html">İletişim</a>
+        <div class="dr-actions">
+          <a class="btn btn-primary" href="iletisim.html#on-kayit">Ön Kayıt</a>
+          <a class="btn btn-wa" href="https://wa.me/905444737693" target="_blank" rel="noopener"><svg class="ic ic-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zm8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg> WhatsApp</a>
+        </div>
+    </nav>
   </div>
 </header>
+<main id="icerik">
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Anasayfa</a> / <b>Başarılar &amp; Sertifikalar</b></div>
+    <h1>Gurur Tablomuz &amp;<br><span class="swash">Öğrenci Başarılarımız</span></h1>
+    <p>Öğrencilerimizin azmi, uzman eğitmen kadromuzun rehberliği ve ailelerimizin güveniyle şekillenen gerçek sonuçlar.</p>
+  </div>
+</section>
 
-<main class="w-full pt-20 sm:pt-24 bg-surface min-h-[calc(100vh-80px)] overflow-x-clip"><div class="flex flex-col w-full">
-<!-- Breadcrumb & Header Hero -->
-<section class="relative w-full pt-10 pb-16 px-4 md:px-margin bg-surface-container-low overflow-hidden">
-<!-- Ambient Lilac Glows -->
-<div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div>
-<div class="absolute -bottom-20 right-10 w-80 h-80 bg-secondary-container/20 rounded-full blur-2xl pointer-events-none"></div>
-<div class="max-w-[1280px] mx-auto flex flex-col items-center text-center relative z-10">
-<!-- Breadcrumb -->
-<nav aria-label="Breadcrumb" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container text-secondary text-label-md font-label-md shadow-sm mb-6">
-<a class="hover:text-primary transition-colors" href="#anasayfa">Anasayfa</a>
-<span class="material-symbols-outlined text-[14px]">chevron_right</span>
-<span class="text-on-surface-variant">Kurumsal</span>
-<span class="material-symbols-outlined text-[14px]">chevron_right</span>
-<span class="text-primary font-bold">Başarılar</span>
-</nav>
-<!-- Badge & Titles -->
-<div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-label-md font-label-md uppercase tracking-wider mb-4 shadow-sm">
-<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
-<span>Kanıtlanmış Akademik Mükemmeliyet</span>
-</div>
-<h1 class="font-display-hero text-display-hero text-on-surface max-w-4xl tracking-tight mb-4">
-        Başarılarımız &amp; Veli Yorumları
-      </h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
-        Cambridge İngilizce Sınavlarında %98 Başarı Oranı ve Öğrencilerimizin İlham Veren Gelişim Hikayeleri
-      </p>
-<!-- Decorative sparkle row -->
-<div class="flex items-center gap-3 mt-6 text-tertiary-container">
-<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">hotel_class</span>
-<span class="h-1 w-12 bg-outline-variant/60 rounded-full"></span>
-<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">award_star</span>
-<span class="h-1 w-12 bg-outline-variant/60 rounded-full"></span>
-<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">hotel_class</span>
-</div>
-</div>
+<section class="section">
+  <div class="container">
+    <div class="stats reveal">
+      <div class="stat"><b>%98</b><span><span lang="en">Cambridge</span> Başarı Oranı</span></div>
+      <div class="stat"><b>100+</b><span>Uluslararası Sertifikalı Öğrenci</span></div>
+      <div class="stat"><b>7.5</b><span>Ortalama IELTS Akademik Skoru</span></div>
+      <div class="stat"><b>%99</b><span>Veli Memnuniyet Oranı</span></div>
+    </div>
+
+    <!-- GERÇEK SERTİFİKALAR GALERİSİ (Görseller iletildiğinde site-config.js üzerinden otomatik dolar) -->
+    <div class="section-head mt-4 reveal" id="sertifikalar">
+      <span class="eyebrow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/><circle cx="12" cy="14" r="3"/><path d="m10.5 16.5-1 3.5 2.5-1 2.5 1-1-3.5"/></svg> Doğrulanmış Belgeler</span>
+      <h2 class="h2">Öğrencilerimizin Gerçek Sertifikaları</h2>
+      <span class="title-swash"></span>
+      <p class="lead">KVKK kapsamında kişisel bilgileri maskelenerek hazırlanan resmî <span lang="en">Cambridge</span>, IELTS ve DELF-DALF öğrenci sertifikalarımız bu alanda yayınlanmaktadır.</p>
+    </div>
+
+    <div class="cert-grid reveal" data-certs>
+      <figure class="cert" style="margin:0">
+        <div class="cert-img"><span class="soon">Hazırlanıyor</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/><circle cx="12" cy="14" r="3"/><path d="m10.5 16.5-1 3.5 2.5-1 2.5 1-1-3.5"/></svg></div>
+        <figcaption class="cert-cap"><span lang="en">CAMBRIDGE</span> Young Learners<small>Starters · Movers · Flyers Sertifikaları</small></figcaption>
+      </figure>
+      <figure class="cert" style="margin:0">
+        <div class="cert-img"><span class="soon">Hazırlanıyor</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/><circle cx="12" cy="14" r="3"/><path d="m10.5 16.5-1 3.5 2.5-1 2.5 1-1-3.5"/></svg></div>
+        <figcaption class="cert-cap"><span lang="en">CAMBRIDGE</span> KET &amp; PET<small>Teen &amp; Exam Dönem Mezunları</small></figcaption>
+      </figure>
+      <figure class="cert" style="margin:0">
+        <div class="cert-img"><span class="soon">Hazırlanıyor</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/><circle cx="12" cy="14" r="3"/><path d="m10.5 16.5-1 3.5 2.5-1 2.5 1-1-3.5"/></svg></div>
+        <figcaption class="cert-cap"><span lang="en">CAMBRIDGE</span> FCE &amp; IELTS<small>Akademik &amp; Yetişkin Hazırlık</small></figcaption>
+      </figure>
+      <figure class="cert" style="margin:0">
+        <div class="cert-img"><span class="soon">Hazırlanıyor</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/><circle cx="12" cy="14" r="3"/><path d="m10.5 16.5-1 3.5 2.5-1 2.5 1-1-3.5"/></svg></div>
+        <figcaption class="cert-cap">DELF – DALF &amp; YDS Fransızca<small>Uluslararası Fransızca Diplomaları</small></figcaption>
+      </figure>
+    </div>
+  </div>
 </section>
-<!-- Section 1: Key Metric Cards / Trophy Counters -->
-<section class="w-full max-w-[1280px] mx-auto px-4 md:px-margin -mt-8 relative z-20">
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-<!-- Metric 1 -->
-<div class="bg-surface-container-lowest p-6 rounded-lg shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-<div class="flex items-start justify-between">
-<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">military_tech</span>
-</div>
-<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-label-md text-label-md font-bold">2024–2025</span>
-</div>
-<div class="mt-6">
-<div class="font-display-hero text-[44px] leading-tight text-primary font-extrabold">%98</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Cambridge Başarısı</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Starters, Movers, Flyers, KET ve PET seviyelerinde tam sertifika yeterliliği.</p>
-</div>
-<div class="mt-4 pt-4 bg-surface-container-low/60 rounded px-3 py-2 flex items-center gap-2 text-tertiary font-label-md text-label-md font-bold">
-<span class="material-symbols-outlined text-[16px]">verified</span>
-          Cambridge Assessment Onaylı
-        </div>
-</div>
-<!-- Metric 2 -->
-<div class="bg-surface-container-lowest p-6 rounded-lg shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-<div class="flex items-start justify-between">
-<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary">
-<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">groups</span>
-</div>
-<span class="px-2.5 py-1 rounded-full bg-secondary-fixed-dim/40 text-on-secondary-fixed-variant font-label-md text-label-md font-bold">Bursa Geneli</span>
-</div>
-<div class="mt-6">
-<div class="font-display-hero text-[44px] leading-tight text-secondary font-extrabold">450+</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Mutlu Öğrenci</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Nilüfer kampüsümüzde özgüvenle İngilizce konuşan genç mezun topluluğu.</p>
-</div>
-<div class="mt-4 pt-4 bg-surface-container-low/60 rounded px-3 py-2 flex items-center gap-2 text-secondary font-label-md text-label-md font-bold">
-<span class="material-symbols-outlined text-[16px]">sentiment_satisfied</span>
-          %99 Veli Tavsiye Oranı
-        </div>
-</div>
-<!-- Metric 3 -->
-<div class="bg-surface-container-lowest p-6 rounded-lg shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-<div class="flex items-start justify-between">
-<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary">
-<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">record_voice_over</span>
-</div>
-<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed/60 text-on-tertiary-fixed-variant font-label-md text-label-md font-bold">Aktif Metot</span>
-</div>
-<div class="mt-6">
-<div class="font-display-hero text-[44px] leading-tight text-tertiary font-extrabold">%94</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Speaking Akıcılığı</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Aktif konuşma odaklı yuvarlak masa ve simülasyon metodolojisiyle spontane telaffuz.</p>
-</div>
-<div class="mt-4 pt-4 bg-surface-container-low/60 rounded px-3 py-2 flex items-center gap-2 text-tertiary-container font-label-md text-label-md font-bold">
-<span class="material-symbols-outlined text-[16px]">forum</span>
-          Ezbersiz İletişim Gücü
-        </div>
-</div>
-<!-- Metric 4 -->
-<div class="bg-surface-container-lowest p-6 rounded-lg shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-<div class="flex items-start justify-between">
-<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-primary-container">
-<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">domain_verification</span>
-</div>
-<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-md text-label-md font-bold">Akredite</span>
-</div>
-<div class="mt-6">
-<div class="font-display-hero text-[44px] leading-tight text-primary-container font-extrabold">25+</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Sınav Akreditasyonu</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Uluslararası Cambridge Preparation Centre ve British Council partner protokolü.</p>
-</div>
-<div class="mt-4 pt-4 bg-surface-container-low/60 rounded px-3 py-2 flex items-center gap-2 text-primary font-label-md text-label-md font-bold">
-<span class="material-symbols-outlined text-[16px]">license</span>
-          Resmi Kayıt &amp; Hazırlık
-        </div>
-</div>
-</div>
-</section>
-<!-- Section 2: Cambridge Sınav Başarı Tablosu & Seviye Gurur Tablosu -->
-<section class="w-full max-w-[1280px] mx-auto px-4 md:px-margin py-16">
-<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-<div>
-<span class="text-label-md font-label-md uppercase tracking-wider text-secondary font-bold">Resmi Seviye Performansı</span>
-<h2 class="text-headline-lg font-headline-lg text-on-surface mt-1">Cambridge İngilizce Seviye Gurur Tablosu</h2>
-<p class="text-body-md font-body-md text-on-surface-variant mt-2 max-w-2xl">
-          Genç dâhilerimizin CEFR (Avrupa Ortak Dil Çerçevesi) standartlarındaki resmi sınav skorları ve uluslararası tescilli başarı bantları.
-        </p>
-</div>
-<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container text-primary font-label-lg text-label-lg shrink-0">
-<span class="material-symbols-outlined text-[18px]">verified_user</span>
-        Tüm Skorlar Cambridge Tarafından Onaylıdır
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Gerçek Deneyimler</span>
+      <h2 class="h2">Velilerimizin ve Öğrencilerimizin Kaleminden</h2>
+      <span class="title-swash"></span>
+    </div>
+    <div class="grid-3 reveal">
+      <div class="quote-card">
+        <div class="stars"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <blockquote>“Oğlumuzun <span lang="en">Cambridge</span> Flyers sınavındaki başarısı ve speaking bölümündeki akıcılığı bizi çok mutlu etti. Süreç boyunca her ay düzenli karne aldık.”</blockquote>
+        <div class="quote-who"><span class="av">AK</span><div><strong>A. K.</strong><small>Flyers Hazırlık Velisi</small></div></div>
       </div>
-</div>
-<!-- Editorial Table Wrapper -->
-<div class="bg-surface-container-lowest rounded-lg shadow-lg overflow-hidden">
-<div class="overflow-x-auto">
-<table class="w-full text-left border-collapse">
-<thead>
-<tr class="bg-surface-container-high text-on-surface font-label-lg text-label-lg">
-<th class="py-4 px-6">Sınav / Seviye</th>
-<th class="py-4 px-6">Hedef Yaş Grubu</th>
-<th class="py-4 px-6">CEFR Seviyesi</th>
-<th class="py-4 px-6">Akademi Başarı Oranı</th>
-<th class="py-4 px-6">Kazanılan Sertifika &amp; Rozet</th>
-<th class="py-4 px-6 text-right">Durum</th>
-</tr>
-</thead>
-<tbody class="divide-y divide-surface-container">
-<!-- Row 1: Starters -->
-<tr class="hover:bg-surface-container-low transition-colors">
-<td class="py-5 px-6">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
-</div>
-<div>
-<div class="font-headline-sm text-body-lg font-bold text-on-surface">YLE Starters</div>
-<div class="text-body-sm font-body-sm text-on-surface-variant">Pre A1 Seviye Temeli</div>
-</div>
-</div>
-</td>
-<td class="py-5 px-6 text-body-md font-body-md text-on-surface-variant">7–8 Yaş (1. &amp; 2. Sınıf)</td>
-<td class="py-5 px-6"><span class="px-3 py-1 rounded-full bg-surface-container text-primary font-bold text-label-md font-label-md">Pre A1</span></td>
-<td class="py-5 px-6">
-<div class="flex items-center gap-2">
-<div class="w-24 bg-surface-container-highest rounded-full h-2 overflow-hidden">
-<div class="bg-primary h-full rounded-full" style="width: 100%;"></div>
-</div>
-<span class="font-label-lg text-label-lg font-bold text-primary">%100</span>
-</div>
-</td>
-<td class="py-5 px-6">
-<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-md font-label-md font-bold">
-<span class="material-symbols-outlined text-[16px]">stars</span> 15/15 Kalkan Rozeti
-                </span>
-</td>
-<td class="py-5 px-6 text-right font-label-md text-label-md text-primary font-bold">Tam Başarı</td>
-</tr>
-<!-- Row 2: Movers -->
-<tr class="hover:bg-surface-container-low transition-colors">
-<td class="py-5 px-6">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary">
-<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
-</div>
-<div>
-<div class="font-headline-sm text-body-lg font-bold text-on-surface">YLE Movers</div>
-<div class="text-body-sm font-body-sm text-on-surface-variant">A1 İletişim Standardı</div>
-</div>
-</div>
-</td>
-<td class="py-5 px-6 text-body-md font-body-md text-on-surface-variant">9–10 Yaş (3. &amp; 4. Sınıf)</td>
-<td class="py-5 px-6"><span class="px-3 py-1 rounded-full bg-surface-container text-secondary font-bold text-label-md font-label-md">A1</span></td>
-<td class="py-5 px-6">
-<div class="flex items-center gap-2">
-<div class="w-24 bg-surface-container-highest rounded-full h-2 overflow-hidden">
-<div class="bg-secondary h-full rounded-full" style="width: 98%;"></div>
-</div>
-<span class="font-label-lg text-label-lg font-bold text-secondary">%98.4</span>
-</div>
-</td>
-<td class="py-5 px-6">
-<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed-dim/50 text-on-secondary-fixed-variant text-label-md font-label-md font-bold">
-<span class="material-symbols-outlined text-[16px]">workspace_premium</span> Yüksek Başarı Belgesi
-                </span>
-</td>
-<td class="py-5 px-6 text-right font-label-md text-label-md text-secondary font-bold">Tescilli</td>
-</tr>
-<!-- Row 3: Flyers -->
-<tr class="hover:bg-surface-container-low transition-colors">
-<td class="py-5 px-6">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary">
-<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">flight_takeoff</span>
-</div>
-<div>
-<div class="font-headline-sm text-body-lg font-bold text-on-surface">YLE Flyers</div>
-<div class="text-body-sm font-body-sm text-on-surface-variant">A2 İlköğretim Zirvesi</div>
-</div>
-</div>
-</td>
-<td class="py-5 px-6 text-body-md font-body-md text-on-surface-variant">11–12 Yaş (5. &amp; 6. Sınıf)</td>
-<td class="py-5 px-6"><span class="px-3 py-1 rounded-full bg-surface-container text-tertiary font-bold text-label-md font-label-md">A2</span></td>
-<td class="py-5 px-6">
-<div class="flex items-center gap-2">
-<div class="w-24 bg-surface-container-highest rounded-full h-2 overflow-hidden">
-<div class="bg-tertiary h-full rounded-full" style="width: 96%;"></div>
-</div>
-<span class="font-label-lg text-label-lg font-bold text-tertiary">%96.8</span>
-</div>
-</td>
-<td class="py-5 px-6">
-<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-md font-label-md font-bold">
-<span class="material-symbols-outlined text-[16px]">military_tech</span> Cambridge Global A2 Pass
-                </span>
-</td>
-<td class="py-5 px-6 text-right font-label-md text-label-md text-tertiary font-bold">Tescilli</td>
-</tr>
-<!-- Row 4: KET & PET -->
-<tr class="hover:bg-surface-container-low transition-colors">
-<td class="py-5 px-6">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-full bg-primary-fixed-dim flex items-center justify-center text-primary-container">
-<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">school</span>
-</div>
-<div>
-<div class="font-headline-sm text-body-lg font-bold text-on-surface">A2 Key &amp; B1 Preliminary (PET)</div>
-<div class="text-body-sm font-body-sm text-on-surface-variant">Ortaokul &amp; LGS Dil Yeterliliği</div>
-</div>
-</div>
-</td>
-<td class="py-5 px-6 text-body-md font-body-md text-on-surface-variant">12–14 Yaş (7. &amp; 8. Sınıf)</td>
-<td class="py-5 px-6"><span class="px-3 py-1 rounded-full bg-surface-container text-primary-container font-bold text-label-md font-label-md">A2 - B1</span></td>
-<td class="py-5 px-6">
-<div class="flex items-center gap-2">
-<div class="w-24 bg-surface-container-highest rounded-full h-2 overflow-hidden">
-<div class="bg-primary-container h-full rounded-full" style="width: 95%;"></div>
-</div>
-<span class="font-label-lg text-label-lg font-bold text-primary-container">%95.2</span>
-</div>
-</td>
-<td class="py-5 px-6">
-<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-highest text-primary font-label-md text-label-md font-bold">
-<span class="material-symbols-outlined text-[16px]">verified</span> Merit &amp; Distinction Onayı
-                </span>
-</td>
-<td class="py-5 px-6 text-right font-label-md text-label-md text-primary font-bold">Tescilli</td>
-</tr>
-<!-- Row 5: IELTS & Yurtdışı -->
-<tr class="hover:bg-surface-container-low transition-colors">
-<td class="py-5 px-6">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary">
-<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">public</span>
-</div>
-<div>
-<div class="font-headline-sm text-body-lg font-bold text-on-surface">IELTS &amp; B2 First (FCE)</div>
-<div class="text-body-sm font-body-sm text-on-surface-variant">Lise ve Uluslararası Üniversite Kabulü</div>
-</div>
-</div>
-</td>
-<td class="py-5 px-6 text-body-md font-body-md text-on-surface-variant">15–18 Yaş (Lise Grupları)</td>
-<td class="py-5 px-6"><span class="px-3 py-1 rounded-full bg-surface-container text-secondary font-bold text-label-md font-label-md">B2 - C1</span></td>
-<td class="py-5 px-6">
-<div class="flex items-center gap-2">
-<div class="w-24 bg-surface-container-highest rounded-full h-2 overflow-hidden">
-<div class="bg-secondary h-full rounded-full" style="width: 92%;"></div>
-</div>
-<span class="font-label-lg text-label-lg font-bold text-secondary">%92.0</span>
-</div>
-</td>
-<td class="py-5 px-6">
-<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-label-md font-label-md font-bold">
-<span class="material-symbols-outlined text-[16px]">emoji_events</span> Ortalama 7.0 Band Skoru
-                </span>
-</td>
-<td class="py-5 px-6 text-right font-label-md text-label-md text-secondary font-bold">Tescilli</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
-<!-- Section 3: Onaylı Veli & Öğrenci Görüşleri (Filterable) -->
-<section class="w-full bg-surface-container-low py-16">
-<div class="max-w-[1280px] mx-auto px-4 md:px-margin">
-<div class="text-center max-w-3xl mx-auto mb-10">
-<span class="text-label-md font-label-md uppercase tracking-wider text-secondary font-bold">Gerçek Deneyimler</span>
-<h2 class="text-headline-lg font-headline-lg text-on-surface mt-1">Velilerimizin ve Öğrencilerimizin Kaleminden</h2>
-<p class="text-body-md font-body-md text-on-surface-variant mt-2">
-          Nilüfer'deki akademimizde dil bariyerini aşan, okul derslerinde birinci olan ve uluslararası sınavlarda dereceye giren ailelerimizin paylaşımları.
-        </p>
-<!-- Filter Pills -->
-<div class="flex flex-wrap items-center justify-center gap-2 mt-8" id="testimonials-filter-group">
-<button class="filter-btn px-5 py-2 rounded-full font-label-lg text-label-lg bg-primary text-on-primary transition-all shadow-sm" data-filter="all">
-            Tümü
-          </button>
-<button class="filter-btn px-5 py-2 rounded-full font-label-lg text-label-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container transition-all" data-filter="yle">
-            İlkokul / Cambridge YLE
-          </button>
-<button class="filter-btn px-5 py-2 rounded-full font-label-lg text-label-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container transition-all" data-filter="lgs">
-            Ortaokul / LGS &amp; Speaking
-          </button>
-<button class="filter-btn px-5 py-2 rounded-full font-label-lg text-label-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container transition-all" data-filter="lise">
-            Lise &amp; Yurtdışı Hazırlık
-          </button>
-</div>
-</div>
-<!-- Testimonials Grid -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="testimonials-grid">
-<!-- Card 1 (YLE) -->
-<div class="testimonial-card yle bg-surface-container-lowest p-6 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between mb-4">
-<div class="flex text-tertiary-container">
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-</div>
-<span class="px-3 py-1 rounded-full bg-primary-fixed text-primary font-label-md text-label-md font-bold">Movers 15 Kalkan</span>
-</div>
-<p class="font-body-md text-body-md text-on-surface leading-relaxed">
-              “Kızımız Zeynep 3. sınıfta W Language Academy'ye başladı. Daha önce yabancı dil derslerinden çekinirken, buradaki interaktif yuvarlak masa dersleri sayesinde Cambridge Movers sınavında 15 kalkan alarak tam puan elde etti. Artık evde kendi kendine İngilizce şarkılar söylüyor!”
-            </p>
-</div>
-<div class="mt-6 pt-4 bg-surface-container-low/40 rounded px-4 py-3">
-<div class="flex items-center justify-between">
-<div>
-<h4 class="font-headline-sm text-body-lg font-bold text-on-surface">Dr. Ayşe Yılmaz</h4>
-<p class="font-body-sm text-body-sm text-secondary">Zeynep Yılmaz'ın Annesi (4. Sınıf)</p>
-</div>
-<div class="text-right">
-<span class="text-label-md font-label-md text-outline">Bursa Nilüfer Koleji</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Card 2 (LGS) -->
-<div class="testimonial-card lgs bg-surface-container-lowest p-6 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between mb-4">
-<div class="flex text-tertiary-container">
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-</div>
-<span class="px-3 py-1 rounded-full bg-secondary-fixed text-secondary font-label-md text-label-md font-bold">LGS 10/10 Full Net</span>
-</div>
-<p class="font-body-md text-body-md text-on-surface leading-relaxed">
-              “Oğlumuz Emre için LGS hazırlığında İngilizce'yi sadece sınav odaklı değil, kalıcı bir beceriye dönüştüren kurum bulmak zorundaydık. W Language sayesinde hem LGS İngilizce sorularının tamamını doğru yaptı hem de B1 Preliminary konuşma testinde Distinction kazandı.”
-            </p>
-</div>
-<div class="mt-6 pt-4 bg-surface-container-low/40 rounded px-4 py-3">
-<div class="flex items-center justify-between">
-<div>
-<h4 class="font-headline-sm text-body-lg font-bold text-on-surface">Murat Kaya</h4>
-<p class="font-body-sm text-body-sm text-secondary">Emre Kaya'nın Babası (8. Sınıf)</p>
-</div>
-<div class="text-right">
-<span class="text-label-md font-label-md text-outline">Nilüfer Şahinkaya Koleji</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Card 3 (Lise) -->
-<div class="testimonial-card lise bg-surface-container-lowest p-6 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between mb-4">
-<div class="flex text-tertiary-container">
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-</div>
-<span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md text-label-md font-bold">IELTS 7.5 Skoru</span>
-</div>
-<p class="font-body-md text-body-md text-on-surface leading-relaxed">
-              “Hollanda'daki üniversite başvurum için IELTS Academic sınavına W Academy mentörleriyle hazırlandım. Akademik yazma ve akıcı mülakat simülasyonları beni ilk girişimde 7.5 skoru ile kabul alma noktasına taşıdı. Emeği geçen tüm eğitmen kadrosuna sonsuz teşekkürler.”
-            </p>
-</div>
-<div class="mt-6 pt-4 bg-surface-container-low/40 rounded px-4 py-3">
-<div class="flex items-center justify-between">
-<div>
-<h4 class="font-headline-sm text-body-lg font-bold text-on-surface">Defne Karahan</h4>
-<p class="font-body-sm text-body-sm text-secondary">Öğrenci (12. Sınıf Mezun)</p>
-</div>
-<div class="text-right">
-<span class="text-label-md font-label-md text-outline">Bursa Anadolu Lisesi</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Card 4 (YLE) -->
-<div class="testimonial-card yle bg-surface-container-lowest p-6 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between mb-4">
-<div class="flex text-tertiary-container">
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-</div>
-<span class="px-3 py-1 rounded-full bg-primary-fixed text-primary font-label-md text-label-md font-bold">Flyers Yüksek Onur</span>
-</div>
-<p class="font-body-md text-body-md text-on-surface leading-relaxed">
-              “Öğretmenlerin bireysel takibi ve her hafta bize iletilen detaylı gelişim raporları veli olarak içimizi çok rahatlatıyor. Can, Flyers sınavında hiç stres yaşamadan en yüksek kalkan sayısına ulaştı. Kurumun sıcaklığı ve disiplini mükemmel harmanlanmış.”
-            </p>
-</div>
-<div class="mt-6 pt-4 bg-surface-container-low/40 rounded px-4 py-3">
-<div class="flex items-center justify-between">
-<div>
-<h4 class="font-headline-sm text-body-lg font-bold text-on-surface">Selin &amp; Barış Öztürk</h4>
-<p class="font-body-sm text-body-sm text-secondary">Can Öztürk'ün Velisi (5. Sınıf)</p>
-</div>
-<div class="text-right">
-<span class="text-label-md font-label-md text-outline">TED Bursa Koleji</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Card 5 (LGS) -->
-<div class="testimonial-card lgs bg-surface-container-lowest p-6 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between mb-4">
-<div class="flex text-tertiary-container">
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-</div>
-<span class="px-3 py-1 rounded-full bg-secondary-fixed text-secondary font-label-md text-label-md font-bold">B1 Konuşma Özgüveni</span>
-</div>
-<p class="font-body-md text-body-md text-on-surface leading-relaxed">
-              “Ortaokul çağında çocukların İngilizce konuşmaktan utanma refleksini W Language Academy'nin samimi atmosferi tamamen yıktı. Kızım Yağmur, artık yabancı turistlerle rahatça yol tarifi yapabiliyor, okulundaki münazara kulübünde İngilizce sunumlar yapıyor.”
-            </p>
-</div>
-<div class="mt-6 pt-4 bg-surface-container-low/40 rounded px-4 py-3">
-<div class="flex items-center justify-between">
-<div>
-<h4 class="font-headline-sm text-body-lg font-bold text-on-surface">Bahar Demir</h4>
-<p class="font-body-sm text-body-sm text-secondary">Yağmur Demir'in Annesi (7. Sınıf)</p>
-</div>
-<div class="text-right">
-<span class="text-label-md font-label-md text-outline">Özel Çakır Okulları</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Card 6 (Lise) -->
-<div class="testimonial-card lise bg-surface-container-lowest p-6 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between mb-4">
-<div class="flex text-tertiary-container">
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-</div>
-<span class="px-3 py-1 rounded-full bg-surface-container text-primary font-label-md text-label-md font-bold">C1 Advanced Pass</span>
-</div>
-<p class="font-body-md text-body-md text-on-surface leading-relaxed">
-              “Lise hazırlık sınıfında katıldığım CAE C1 Advanced grubu ufkumu genişletti. Kelime haznem sadece test İngilizcesi değil, akademik makale yazacak ve küresel projeleri savunacak seviyeye ulaştı. Bursa'da bu derinlikte eğitim veren başka bir kurum yok.”
-            </p>
-</div>
-<div class="mt-6 pt-4 bg-surface-container-low/40 rounded px-4 py-3">
-<div class="flex items-center justify-between">
-<div>
-<h4 class="font-headline-sm text-body-lg font-bold text-on-surface">Kerem Aydın</h4>
-<p class="font-body-sm text-body-sm text-secondary">Öğrenci (11. Sınıf)</p>
-</div>
-<div class="text-right">
-<span class="text-label-md font-label-md text-outline">Tofaş Fen Lisesi</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Section 4: 'Deneyimini Paylaş' Bölümü (Veli Görüşü İletim Formu) -->
-<section class="w-full max-w-[1280px] mx-auto px-4 md:px-margin py-16">
-<div class="bg-surface-container rounded-xl p-8 md:p-12 relative overflow-hidden shadow-xl">
-<!-- Background SVG Accent Shapes -->
-<svg class="absolute -right-16 -bottom-16 w-80 h-80 text-surface-container-highest/40 pointer-events-none" fill="currentColor" viewbox="0 0 200 200">
-<path d="M45.7,-64.5C59.2,-54.6,70.2,-41.8,75.7,-26.8C81.2,-11.9,81.1,5.2,75.6,20.4C70.1,35.6,59.2,48.9,45.8,59C32.4,69.1,16.2,76,-0.7,77C-17.7,78,-35.3,73.1,-48.7,62.8C-62.1,52.5,-71.2,36.8,-76.3,19.8C-81.4,2.8,-82.5,-15.5,-75.9,-30.7C-69.3,-45.8,-55.1,-57.8,-40.3,-67.2C-25.5,-76.5,-12.8,-83.1,1.4,-85C15.5,-87,32.2,-74.4,45.7,-64.5Z" transform="translate(100 100)"></path>
-</svg>
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 relative z-10">
-<!-- Form Left Info -->
-<div class="lg:col-span-5 flex flex-col justify-between">
-<div>
-<span class="text-label-md font-label-md uppercase tracking-wider text-secondary font-bold">Topluluğumuza Katkı Verin</span>
-<h2 class="text-headline-lg font-headline-lg text-on-surface mt-2 leading-tight">
-              Siz de Deneyiminizi Paylaşın
-            </h2>
-<p class="text-body-md font-body-md text-on-surface-variant mt-4">
-              Çocuğunuzun W Language Academy ile geçirdiği öğrenme sürecini, derslerdeki gelişimini ve sınav başarılarını paylaşarak yeni velilerimize ışık tutun.
-            </p>
-<div class="mt-8 space-y-4">
-<div class="flex items-center gap-3">
-<div class="w-8 h-8 rounded-full bg-primary-fixed text-primary flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[18px]">security</span>
-</div>
-<span class="text-body-sm font-body-sm text-on-surface">Yorumlar onay sürecinden sonra doğrulanmış olarak yayınlanır.</span>
-</div>
-<div class="flex items-center gap-3">
-<div class="w-8 h-8 rounded-full bg-secondary-fixed text-secondary flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[18px]">verified</span>
-</div>
-<span class="text-body-sm font-body-sm text-on-surface">Öğrenci gizliliği esastır, dilediğiniz bilgiyi anonim tutabilirsiniz.</span>
-</div>
-</div>
-</div>
-<div class="mt-8 pt-6 bg-surface-container-lowest/60 rounded-lg p-4">
-<span class="font-label-md text-label-md text-secondary uppercase font-bold">Danışmanlık Desteği</span>
-<p class="font-body-sm text-body-sm text-on-surface mt-1">Öğrenci danışmanlarımız her zaman bir mesaj uzağınızda: <strong>wlanguageacademy@gmail.com</strong></p>
-</div>
-</div>
-<!-- Form Right Container -->
-<div class="lg:col-span-7 bg-surface-container-lowest p-6 md:p-8 rounded-lg shadow-md">
-<form class="space-y-4" id="feedback-form" onsubmit="event.preventDefault(); submitFeedback();">
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<div>
-<label class="block text-label-md font-label-md text-on-surface mb-1.5">Veli Adı Soyadı *</label>
-<input class="w-full px-4 py-3 rounded-full bg-surface-container-low text-on-surface placeholder:text-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all text-body-md font-body-md" placeholder="Örn: Av. Selin Arslan" required="" type="text"/>
-</div>
-<div>
-<label class="block text-label-md font-label-md text-on-surface mb-1.5">Öğrenci Adı &amp; Yaş Grubu *</label>
-<input class="w-full px-4 py-3 rounded-full bg-surface-container-low text-on-surface placeholder:text-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all text-body-md font-body-md" placeholder="Örn: Efe Arslan (5. Sınıf / Flyers)" required="" type="text"/>
-</div>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<div>
-<label class="block text-label-md font-label-md text-on-surface mb-1.5">Öğrencinin Okulu (İsteğe Bağlı)</label>
-<input class="w-full px-4 py-3 rounded-full bg-surface-container-low text-on-surface placeholder:text-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all text-body-md font-body-md" placeholder="Örn: Emine Örnek Koleji" type="text"/>
-</div>
-<div>
-<label class="block text-label-md font-label-md text-on-surface mb-1.5">Değerlendirme Puanı</label>
-<div class="flex items-center gap-2 pt-2 text-tertiary-container" id="star-rating">
-<button class="star-btn focus:outline-none" onclick="setRating(1)" type="button"><span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">star</span></button>
-<button class="star-btn focus:outline-none" onclick="setRating(2)" type="button"><span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">star</span></button>
-<button class="star-btn focus:outline-none" onclick="setRating(3)" type="button"><span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">star</span></button>
-<button class="star-btn focus:outline-none" onclick="setRating(4)" type="button"><span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">star</span></button>
-<button class="star-btn focus:outline-none" onclick="setRating(5)" type="button"><span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">star</span></button>
-<span class="text-label-md font-label-md text-on-surface-variant ml-2 font-bold" id="rating-label">5.0 / 5.0 Mükemmel</span>
-</div>
-</div>
-</div>
-<div>
-<label class="block text-label-md font-label-md text-on-surface mb-1.5">Deneyiminiz &amp; Yorumunuz *</label>
-<textarea class="w-full px-4 py-3 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all text-body-md font-body-md resize-none" placeholder="W Language Academy eğitim metodolojisi, öğretmen ilgisi ve çocuğunuzdaki konuşma gelişimi hakkında neler söylersiniz?" required="" rows="4"></textarea>
-</div>
-<div class="flex items-center justify-between pt-2">
-<label class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant cursor-pointer">
-<input class="w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer" required="" type="checkbox"/>
-<span>Görüşümün web sitesinde yayınlanmasını onaylıyorum.</span>
-</label>
-<button class="px-8 py-3 rounded-full bg-primary hover:bg-inverse-surface text-on-primary font-label-lg text-label-lg shadow-lg hover:-translate-y-0.5 transition-all inline-flex items-center gap-2 cursor-pointer" type="submit">
-<span>Görüşü Gönder</span>
-<span class="material-symbols-outlined text-[18px]">send</span>
-</button>
-</div>
-<div class="hidden p-4 rounded-lg bg-surface-container-high text-primary font-body-sm text-body-sm mt-3 flex items-center gap-2" id="form-success-msg">
-<span class="material-symbols-outlined text-[20px]">check_circle</span>
-              Teşekkür ederiz! Değerli görüşünüz editör onayının ardından sayfada yerini alacaktır.
-            </div>
-</form>
-</div>
-</div>
-</div>
-</section>
-<!-- Section 5: Yurtdışı Yaz Okulu & Dil Kampı Başarıları -->
-<section class="w-full max-w-[1280px] mx-auto px-4 md:px-margin py-16">
-<div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-<div>
-<span class="text-label-md font-label-md uppercase tracking-wider text-secondary font-bold">Global Perspektif</span>
-<h2 class="text-headline-lg font-headline-lg text-on-surface mt-1">İngiltere Yaz Okulu &amp; Dil Kampı Deneyimleri</h2>
-<p class="text-body-md font-body-md text-on-surface-variant mt-2 max-w-2xl">
-          Öğrencilerimiz Londra ve Oxford kampüslerindeki uluslararası ortamlarda İngilizceyi anavatanında yaşayarak pekiştiriyor.
-        </p>
-</div>
-<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-lg text-label-lg shrink-0">
-<span class="material-symbols-outlined text-[18px]">flight</span>
-        London &amp; Oxford Programları
+      <div class="quote-card">
+        <div class="stars"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <blockquote>“Teen &amp; Exam bünyesindeki akademik IELTS programına 3 ayda hazırlandım ve hedefim olan 7.5 skorunu aldım. Sınav simülasyonları birebir gerçek sınav gibiydi.”</blockquote>
+        <div class="quote-who"><span class="av">MT</span><div><strong>M. T.</strong><small>Akademik IELTS Öğrencisi</small></div></div>
       </div>
-</div>
-<!-- Editorial Camp Cards Grid -->
-<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-<!-- Camp Experience 1: Oxford -->
-<div class="bg-surface-container-low p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
-<div class="flex items-center justify-between mb-6">
-<div class="flex items-center gap-3">
-<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-headline-sm">
-              OX
-            </div>
-<div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface">Oxford St. Clare's Dil Kampı</h3>
-<p class="font-body-sm text-body-sm text-secondary">2 Haftalık Yoğun İletişim &amp; STEM Atölyesi</p>
-</div>
-</div>
-<span class="px-3 py-1 rounded-full bg-surface-container-highest text-primary font-label-md text-label-md font-bold">12–16 Yaş</span>
-</div>
-<p class="font-body-md text-body-md text-on-surface leading-relaxed mb-6">
-          “Oxford kampında 18 farklı ülkeden gelen akranlarıyla bir arada kalan öğrencilerimiz, ilk günden itibaren İngilizceyi tek iletişim dili olarak kullandı. Ders sonu münazara yarışmasında Türk heyetimiz ikincilik ödülü kazanarak akademi tarihimize geçti.”
-        </p>
-<!-- Dil Edinim Raporu Badge Panel -->
-<div class="bg-surface-container-lowest p-4 rounded-lg space-y-3">
-<div class="text-label-md font-label-md uppercase tracking-wider text-primary font-bold">Edinim Raporu &amp; Çıktılar</div>
-<div class="grid grid-cols-3 gap-2 text-center">
-<div class="p-2 bg-surface-container-low rounded">
-<div class="font-headline-sm text-body-lg font-bold text-primary">+%40</div>
-<div class="text-[11px] text-on-surface-variant font-bold">Spontane Konuşma</div>
-</div>
-<div class="p-2 bg-surface-container-low rounded">
-<div class="font-headline-sm text-body-lg font-bold text-secondary">60+ Saat</div>
-<div class="text-[11px] text-on-surface-variant font-bold">Native Etkileşim</div>
-</div>
-<div class="p-2 bg-surface-container-low rounded">
-<div class="font-headline-sm text-body-lg font-bold text-tertiary">CEFR B2</div>
-<div class="text-[11px] text-on-surface-variant font-bold">Kazanılan Seviye</div>
-</div>
-</div>
-</div>
-<div class="mt-6 flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant">
-<span class="flex items-center gap-1 font-bold text-primary">
-<span class="material-symbols-outlined text-[16px]">location_on</span> Oxford, Birleşik Krallık
-          </span>
-<span>W Language Academy Kafile Rehberliği</span>
-</div>
-</div>
-<!-- Camp Experience 2: London -->
-<div class="bg-surface-container-low p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
-<div class="flex items-center justify-between mb-6">
-<div class="flex items-center gap-3">
-<div class="w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-bold text-headline-sm">
-              LD
-            </div>
-<div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface">Londra Kültür &amp; Liderlik Kampı</h3>
-<p class="font-body-sm text-body-sm text-secondary">Brunel University Campus &amp; British Museum</p>
-</div>
-</div>
-<span class="px-3 py-1 rounded-full bg-surface-container-highest text-secondary font-label-md text-label-md font-bold">14–18 Yaş</span>
-</div>
-<p class="font-body-md text-body-md text-on-surface leading-relaxed mb-6">
-          “Londra yaz okulumuzda gençlerimiz British Council akrediteli eğitmenlerden ders alırken; British Library ve Science Museum projeleriyle akademik araştırma dilini sahada uyguladı. Dönüşte okul mülakatlarında gösterdikleri özgüven fark yarattı.”
-        </p>
-<!-- Dil Edinim Raporu Badge Panel -->
-<div class="bg-surface-container-lowest p-4 rounded-lg space-y-3">
-<div class="text-label-md font-label-md uppercase tracking-wider text-secondary font-bold">Edinim Raporu &amp; Çıktılar</div>
-<div class="grid grid-cols-3 gap-2 text-center">
-<div class="p-2 bg-surface-container-low rounded">
-<div class="font-headline-sm text-body-lg font-bold text-secondary">+%45</div>
-<div class="text-[11px] text-on-surface-variant font-bold">Akademik Kelime</div>
-</div>
-<div class="p-2 bg-surface-container-low rounded">
-<div class="font-headline-sm text-body-lg font-bold text-primary">12 Proje</div>
-<div class="text-[11px] text-on-surface-variant font-bold">Sunum Deneyimi</div>
-</div>
-<div class="p-2 bg-surface-container-low rounded">
-<div class="font-headline-sm text-body-lg font-bold text-tertiary">Trinity GESE</div>
-<div class="text-[11px] text-on-surface-variant font-bold">Uluslararası Rozet</div>
-</div>
-</div>
-</div>
-<div class="mt-6 flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant">
-<span class="flex items-center gap-1 font-bold text-secondary">
-<span class="material-symbols-outlined text-[16px]">location_on</span> Londra, Birleşik Krallık
-          </span>
-<span>W Language Academy Kafile Rehberliği</span>
-</div>
-</div>
-</div>
-</section>
-<!-- Section 6: High-Impact Call to Action Card -->
-<section class="w-full max-w-[1280px] mx-auto px-4 md:px-margin py-12 mb-12">
-<div class="bg-gradient-to-r from-primary to-inverse-surface text-on-primary rounded-xl p-8 md:p-14 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
-<!-- Decorative background rings -->
-<div class="absolute -right-20 -top-20 w-80 h-80 rounded-full border border-white/10 pointer-events-none"></div>
-<div class="absolute -right-10 -top-10 w-60 h-60 rounded-full border border-white/20 pointer-events-none"></div>
-<div class="max-w-2xl relative z-10 text-center md:text-left">
-<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-white font-label-md text-label-md uppercase tracking-wider mb-4 backdrop-blur-sm">
-<span class="material-symbols-outlined text-[16px]">campaign</span>
-          Yeni Dönem Kayıtları Başladı
-        </div>
-<h2 class="text-headline-lg font-headline-lg text-white font-extrabold leading-tight">
-          Çocuğunuzun Başarı Yolculuğunu Birlikte Başlatalım
-        </h2>
-<p class="text-body-lg font-body-lg text-primary-fixed mt-3 leading-relaxed">
-          Uzman eğitmenlerimiz eşliğinde ücretsiz 1-e-1 seviye tespiti yapalım, çocuğunuza en uygun Cambridge hazırlık ve konuşma kulübü planını birlikte oluşturalım.
-        </p>
-</div>
-<div class="flex flex-col sm:flex-row items-center gap-4 relative z-10 shrink-0">
-<a class="px-8 py-4 rounded-full bg-surface-container-lowest text-primary hover:bg-primary-fixed font-label-lg text-label-lg shadow-xl hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-2 font-bold cursor-pointer" href="iletisim.html#on-kayit">
-<span>Ücretsiz Seviye Tespiti &amp; Randevu</span>
-<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-</a>
-<a class="px-6 py-4 rounded-full bg-white/10 hover:bg-white/20 text-white font-label-lg text-label-lg backdrop-blur-sm transition-all inline-flex items-center gap-2 font-bold" href="https://wa.me/905444737693" rel="noopener noreferrer" target="_blank">
-<span class="material-symbols-outlined text-[18px]">chat</span>
-          WhatsApp Danışma
-        </a>
-</div>
-</div>
-</section>
-</div>
-<script>
-  // Filter Functionality for Testimonials
-  const filterBtns = document.querySelectorAll('#testimonials-filter-group .filter-btn');
-  const cards = document.querySelectorAll('#testimonials-grid .testimonial-card');
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      // Toggle active styling
-      filterBtns.forEach(b => {
-        b.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
-        b.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
-      });
-      btn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
-      btn.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
-
-      const filterValue = btn.getAttribute('data-filter');
-      cards.forEach(card => {
-        if (filterValue === 'all' || card.classList.contains(filterValue)) {
-          card.classList.remove('hidden');
-          card.classList.add('flex');
-        } else {
-          card.classList.add('hidden');
-          card.classList.remove('flex');
-        }
-      });
-    });
-  });
-
-  // Star Rating Interaction
-  let currentRating = 5;
-  function setRating(rating) {
-    currentRating = rating;
-    const stars = document.querySelectorAll('#star-rating .star-btn span');
-    const label = document.getElementById('rating-label');
-    stars.forEach((star, index) => {
-      if (index < rating) {
-        star.style.fontVariationSettings = "'FILL' 1";
-      } else {
-        star.style.fontVariationSettings = "'FILL' 0";
-      }
-    });
-    const labels = [
-      '1.0 / 5.0 Geliştirilmeli',
-      '2.0 / 5.0 Orta',
-      '3.0 / 5.0 İyi',
-      '4.0 / 5.0 Çok Başarılı',
-      '5.0 / 5.0 Mükemmel'
-    ];
-    label.textContent = labels[rating - 1];
-  }
-
-  // Simple feedback submission feedback
-  function submitFeedback() {
-    const successMsg = document.getElementById('form-success-msg');
-    const form = document.getElementById('feedback-form');
-    successMsg.classList.remove('hidden');
-    form.reset();
-    setRating(5);
-    setTimeout(() => {
-      successMsg.classList.add('hidden');
-    }, 6000);
-  }
-</script></main>
-
-<footer class="w-full relative bg-inverse-surface text-inverse-on-surface overflow-hidden pt-space-2xl pb-space-xl mt-space-3xl">
-  <div class="absolute top-0 left-0 right-0 h-8 bg-surface rounded-b-[40px]"></div>
-  <div class="max-w-[1280px] mx-auto px-margin pt-space-xl">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-2xl pb-space-2xl">
-      <div class="flex flex-col gap-space-md">
-        <div class="flex items-center gap-space-sm">
-          <div class="p-1 bg-surface-container-lowest rounded-full inline-flex">
-            <img alt="W Language Academy Logo" class="h-10 sm:h-12 w-auto object-contain" src="assets/images/logo-pro.png">
-          </div>
-          <span class="font-headline-sm text-headline-sm text-inverse-on-surface font-bold">W Language Academy</span>
-        </div>
-        <p class="font-accent-script-highlight text-body-lg text-secondary-fixed-dim italic leading-snug">Learn · Speak · Grow</p>
-        <p class="font-body-sm text-body-sm text-outline-variant">Your Language Partner! Çocuklar ve gençler için yenilikçi, neşeli ve iletişim odaklı dil öğrenme yolculuğu.</p>
+      <div class="quote-card">
+        <div class="stars"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <blockquote>“Bursa'da bu kalitede uluslararası müfredat sunan butik bir merkez bulduğumuz için çok şanslıyız. Kızım ders günlerini iple çekiyor.”</blockquote>
+        <div class="quote-who"><span class="av">SE</span><div><strong>S. E.</strong><small>KET Hazırlık Velisi</small></div></div>
       </div>
-      <div class="flex flex-col gap-space-md">
-        <span class="font-label-lg text-label-lg text-tertiary-fixed tracking-wider uppercase font-bold">Hızlı Bağlantılar</span>
-        <ul class="flex flex-col gap-space-sm">
-          <li class="leading-none"><a class="font-body-sm text-body-sm text-outline-variant hover:text-surface-container-lowest transition-colors" href="index.html">Anasayfa</a></li>
-          <li class="leading-none"><a class="font-body-sm text-body-sm text-outline-variant hover:text-surface-container-lowest transition-colors" href="hakkimizda.html">Hakkımızda</a></li>
-          <li class="leading-none"><a class="font-body-sm text-body-sm text-outline-variant hover:text-surface-container-lowest transition-colors" href="programlar.html">Programlar</a></li>
-          <li class="leading-none"><a class="font-body-sm text-body-sm text-outline-variant hover:text-surface-container-lowest transition-colors" href="nasil-calisiyoruz.html">Nasıl Çalışıyoruz</a></li>
-          <li class="leading-none"><a class="font-body-sm text-body-sm text-outline-variant hover:text-surface-container-lowest transition-colors" href="basarilar.html">Başarı Hikayeleri</a></li>
-          <li class="leading-none"><a class="font-body-sm text-body-sm text-outline-variant hover:text-surface-container-lowest transition-colors" href="duyurular.html">Duyurular &amp; Etkinlikler</a></li>
-          <li class="leading-none"><a class="font-body-sm text-body-sm text-outline-variant hover:text-surface-container-lowest transition-colors" href="iletisim.html">İletişim</a></li>
-        </ul>
+      <div class="quote-card">
+        <div class="stars"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <blockquote>“Oxford yaz okulu organizasyonunda çocuklarımızın güvenliği ve eğitimi kusursuz planlanmıştı. Döndüğünde özgüveni bambaşka bir seviyedeydi.”</blockquote>
+        <div class="quote-who"><span class="av">AY</span><div><strong>Dr. A. Y.</strong><small>İngiltere Yaz Kampı Velisi</small></div></div>
       </div>
-      <div class="flex flex-col gap-space-md">
-        <span class="font-label-lg text-label-lg text-tertiary-fixed tracking-wider uppercase font-bold">Yasal &amp; Güvenlik</span>
-        <ul class="flex flex-col gap-space-sm">
-          <li class="leading-none"><a class="font-body-sm text-body-sm text-outline-variant hover:text-surface-container-lowest transition-colors" href="#">Kullanım Koşulları</a></li>
-          <li class="leading-none"><a class="font-body-sm text-body-sm text-outline-variant hover:text-surface-container-lowest transition-colors" href="#">Gizlilik ve Aydınlatma Metni</a></li>
-          <li class="leading-none"><a class="font-body-sm text-body-sm text-outline-variant hover:text-surface-container-lowest transition-colors" href="#">Çerez Bildirimi</a></li>
-          <li class="leading-none"><a class="font-body-sm text-body-sm text-outline-variant hover:text-surface-container-lowest transition-colors" href="#">Açık Rıza Metni</a></li>
-        </ul>
+      <div class="quote-card">
+        <div class="stars"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <blockquote>“DELF B2 sınavı için 72 saatlik Fransızca programına katıldım. Sınav tarihime göre ders planının esnekçe ayarlanması büyük kolaylık sağladı.”</blockquote>
+        <div class="quote-who"><span class="av">DK</span><div><strong>D. K.</strong><small>DELF B2 Öğrencisi</small></div></div>
       </div>
-      <div class="flex flex-col gap-space-md">
-        <span class="font-label-lg text-label-lg text-tertiary-fixed tracking-wider uppercase font-bold">Bize Ulaşın</span>
-        <p class="font-body-sm text-body-sm text-outline-variant">Sorularınız ve erken kayıt avantajları için hemen bir danışmanımızla görüşün.</p>
-        <div class="flex items-center gap-space-sm pt-space-xs">
-          <a aria-label="Instagram" class="w-10 h-10 rounded-full bg-secondary/30 flex items-center justify-center hover:bg-secondary-container hover:text-on-secondary-container transition-all hover:scale-110" href="https://www.instagram.com/wlanguageacademy/" rel="noopener noreferrer" target="_blank">
-            <span class="material-symbols-outlined text-[20px]">photo_camera</span>
-          </a>
-          <a aria-label="E-posta" class="w-10 h-10 rounded-full bg-secondary/30 flex items-center justify-center hover:bg-secondary-container hover:text-on-secondary-container transition-all hover:scale-110" href="mailto:wlanguageacademy@gmail.com">
-            <span class="material-symbols-outlined text-[20px]">mail</span>
-          </a>
-          <a aria-label="Telefon" class="w-10 h-10 rounded-full bg-secondary/30 flex items-center justify-center hover:bg-secondary-container hover:text-on-secondary-container transition-all hover:scale-110" href="tel:05444737693">
-            <span class="material-symbols-outlined text-[20px]">call</span>
-          </a>
-        </div>
+      <div class="quote-card">
+        <div class="stars"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <blockquote>“Young Learners grubunda oyun ve drama odaklı dersler sayesinde 8 yaşındaki oğlum İngilizceyi ders gibi değil, keyifli bir kulüp gibi seviyor.”</blockquote>
+        <div class="quote-who"><span class="av">BÖ</span><div><strong>S. &amp; B. Ö.</strong><small>Starters Velisi</small></div></div>
       </div>
     </div>
-    <div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md border-t border-white/10">
-      <span class="font-body-sm text-body-sm text-outline-variant text-center md:text-left">© 2026 W Language Academy. Tüm hakları saklıdır.</span>
-      <div class="flex items-center gap-space-xs">
-        <span class="font-label-md text-label-md px-space-md py-space-xs bg-surface-container-highest/20 rounded-full text-secondary-fixed">English &amp; Global Languages</span>
+
+    <!-- DENEYİMLERİNİZİ PAYLAŞIN — GRUPLARDA PAYLAŞILABİLİR LİNK -->
+    <div class="cta-band mt-4 reveal" id="deneyim-paylas">
+      <div>
+        <span class="cd-label"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> PAYLAŞILABİLİR DENEYİM BAĞLANTISI</span>
+        <h2>Deneyiminizi Paylaşın · Gruplarda Tek Tıkla Gönderin</h2>
+        <p>Aşağıdaki bağlantıyı kopyalayarak WhatsApp veli ve öğrenci gruplarında doğrudan paylaşabilirsiniz:</p>
+        <div class="share-box">
+          <input id="basarilar-share-url" type="text" readonly value="https://wlanguageacademy.com/deneyim-paylas.html" aria-label="Deneyim paylaşım linki" onclick="this.select()">
+          <button class="btn btn-light btn-sm" type="button" data-copy="basarilar-share-url"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Linki Kopyala</button>
+        </div>
       </div>
+      <div class="btns">
+        <a class="btn btn-accent" href="deneyim-paylas.html">Deneyim Yaz <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></a>
+        <a class="btn btn-wa" href="https://wa.me/?text=W%20Language%20Academy%20deneyiminizi%20bu%20ba%C4%9Flant%C4%B1dan%20payla%C5%9Fabilirsiniz%3A%20https%3A%2F%2Fwlanguageacademy.com%2Fdeneyim-paylas.html" target="_blank" rel="noopener"><svg class="ic ic-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zm8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg> WhatsApp'ta Paylaş</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="ftr">
+  <div class="container">
+    <div class="ftr-grid">
+      <div>
+        <a class="ftr-logo" href="index.html"><img src="assets/pro/img/logo-pro.png" alt="W Language Academy" width="330" height="258" loading="lazy"></a>
+        <p class="ftr-slogan" lang="en">We Teach Languages</p>
+        <p>2023'ten bu yana Bursa Nilüfer'de Cambridge English hazırlık ve sınav merkezi olarak İngilizce ve Fransızca eğitimi veriyoruz.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/wlanguageacademy/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic ic-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a>
+          <a href="https://wa.me/905444737693" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic ic-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zm8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg></a>
+          <a href="mailto:wlanguageacademy@gmail.com" aria-label="E-posta"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Kurumsal</h4>
+        <ul>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="nasil-calisiyoruz.html">Nasıl Çalışıyoruz</a></li>
+          <li><a href="basarilar.html">Başarılar & Sertifikalar</a></li>
+          <li><a href="duyurular.html">Duyurular</a></li>
+          <li><a href="deneyim-paylas.html">Deneyiminizi Paylaşın</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Programlar</h4>
+        <ul>
+          <li><a href="programlar.html#young-learners">Cambridge Young Learners</a></li>
+          <li><a href="programlar.html#teen-exam">Teen & Exam</a></li>
+          <li><a href="programlar.html#cambridge">Cambridge Sınavları</a></li>
+          <li><a href="programlar.html#fransizca">Genel Fransızca</a></li>
+          <li><a href="programlar.html#delf-dalf">DELF-DALF · YDS Fransızca</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>İletişim</h4>
+        <a class="fc" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x14ca11642c3219d7:0x68ebbfea994c3379?sa=X&ved=1t:8290&ictx=111" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Üçevler Mah., Bayraktepe Sk. Arslan İş Merkezi No:2 Kat:5 Daire:19, 16120 Nilüfer / Bursa</span></a>
+        <a class="fc" href="tel:+905444737693"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>0544 473 76 93</span></a>
+        <a class="fc" href="tel:+905444025079"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>0544 402 50 79</span></a>
+        <a class="fc" href="mailto:wlanguageacademy@gmail.com"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>wlanguageacademy@gmail.com</span></a>
+      </div>
+    </div>
+    <div class="ftr-bottom">
+      <span>© <span data-year>2026</span> W Language Academy · Tüm hakları saklıdır.</span>
+      <span><a href="kids/index.html">W Language for Kids görünümü</a></span>
     </div>
   </div>
 </footer>
-
-<aside aria-label="Hızlı İletişim Kanalları" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-2 sm:gap-3">
-  <div class="flex items-center gap-space-xs group">
-    <span class="hidden sm:inline-flex items-center px-space-md py-1.5 rounded-full bg-surface-container-lowest/95 backdrop-blur-md shadow-lg text-on-surface font-label-md text-label-md font-bold transition-all duration-300 opacity-90 group-hover:opacity-100 group-hover:scale-105 pointer-events-none border border-surface-container-high">Instagram'da Takip Edin</span>
-    <a aria-label="Instagram ile İletişime Geç" class="w-12 h-12 rounded-full flex items-center justify-center shadow-xl transition-all duration-300 hover:scale-110 active:scale-95 text-white bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]" href="https://www.instagram.com/wlanguageacademy/" rel="noopener noreferrer" target="_blank">
-      <svg class="w-6 h-6 fill-current drop-shadow-sm" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
-    </a>
-  </div>
-  <div class="flex items-center gap-space-xs group">
-    <span class="hidden sm:inline-flex items-center px-space-md py-1.5 rounded-full bg-surface-container-lowest/95 backdrop-blur-md shadow-xl text-on-surface font-label-md text-label-md font-bold transition-all duration-300 opacity-90 group-hover:opacity-100 group-hover:scale-105 pointer-events-none border border-surface-container-high"><span class="w-2 h-2 rounded-full bg-[#25D366] mr-2 animate-ping"></span>WhatsApp ile İletişime Geç</span>
-    <a aria-label="WhatsApp ile İletişime Geç" class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 bg-[#25D366] text-white" href="https://wa.me/905444737693" rel="noopener noreferrer" target="_blank">
-      <span class="absolute inset-0 rounded-full animate-ping opacity-30 pointer-events-none bg-[#25D366]"></span>
-      <svg class="w-8 h-8 fill-current drop-shadow-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.34C9.36 7.34 9.09 7.4 8.87 7.65C8.64 7.89 8 8.49 8 9.72C8 10.95 8.89 12.14 9.02 12.3C9.14 12.47 10.77 14.97 13.25 16.05C13.84 16.31 14.3 16.46 14.66 16.57C15.26 16.76 15.79 16.74 16.22 16.67C16.7 16.6 17.7 16.07 17.91 15.49C18.12 14.9 18.12 14.4 18.06 14.3C18 14.2 17.84 14.13 17.6 14.02C17.36 13.9 16.17 13.31 15.95 13.23C15.73 13.15 15.57 13.11 15.4 13.35C15.24 13.6 14.76 14.16 14.61 14.33C14.47 14.5 14.32 14.52 14.08 14.4C13.84 14.28 12.87 13.96 11.72 12.93C10.82 12.13 10.22 11.14 10.1 10.93C9.97 10.73 10.08 10.61 10.2 10.49C10.31 10.38 10.45 10.2 10.57 10.06C10.69 9.92 10.73 9.82 10.81 9.66C10.89 9.5 10.85 9.35 10.79 9.23C10.73 9.11 10.24 7.92 10.04 7.43C9.84 6.95 9.64 7.02 9.49 7.02C9.35 7.01 9.53 7.34 9.53 7.34Z"></path></svg>
-    </a>
-  </div>
-</aside>
+<a class="wa-float" href="https://wa.me/905444737693" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın"><svg class="ic ic-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zm8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg></a>
 </body>
 </html>
