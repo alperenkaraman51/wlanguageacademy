@@ -245,6 +245,7 @@ function layout(meta, body) {
   <link rel="stylesheet" href="assets/pro/pro.css">
   <script src="assets/js/site-config.js" defer></script>
   <script src="assets/js/countdown.js" defer></script>
+  <script src="assets/js/reviews.js" defer></script>
   <script src="assets/pro/pro.js" defer></script>
 </head>
 <body>

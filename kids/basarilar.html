@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="../assets/css/styles.css">
   <script src="../assets/js/site-config.js" defer></script>
   <script src="../assets/js/countdown.js" defer></script>
+  <script src="../assets/js/reviews.js" defer></script>
   <script src="../assets/js/main.js" defer></script>
   <script>
     (function(){
@@ -489,7 +490,7 @@
 </div>
 </div>
 <!-- Testimonials Grid -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="testimonials-grid">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="testimonials-grid" data-reviews-kids-page>
 <!-- Card 1 (YLE) -->
 <div class="testimonial-card yle bg-surface-container-lowest p-6 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
 <div>
@@ -707,21 +708,21 @@
 </div>
 <!-- Form Right Container -->
 <div class="lg:col-span-7 bg-surface-container-lowest p-6 md:p-8 rounded-lg shadow-md">
-<form class="space-y-4" id="feedback-form" onsubmit="event.preventDefault(); submitFeedback();">
+<form class="space-y-4" id="feedback-form" data-review-form data-rating="5">
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 <div>
 <label class="block text-label-md font-label-md text-on-surface mb-1.5">Veli Adı Soyadı *</label>
-<input class="w-full px-4 py-3 rounded-full bg-surface-container-low text-on-surface placeholder:text-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all text-body-md font-body-md" placeholder="Örn: Av. Selin Arslan" required="" type="text"/>
+<input class="w-full px-4 py-3 rounded-full bg-surface-container-low text-on-surface placeholder:text-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all text-body-md font-body-md" name="ad_soyad" placeholder="Örn: Av. Selin Arslan" required="" type="text"/>
 </div>
 <div>
 <label class="block text-label-md font-label-md text-on-surface mb-1.5">Öğrenci Adı &amp; Yaş Grubu *</label>
-<input class="w-full px-4 py-3 rounded-full bg-surface-container-low text-on-surface placeholder:text-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all text-body-md font-body-md" placeholder="Örn: Efe Arslan (5. Sınıf / Flyers)" required="" type="text"/>
+<input class="w-full px-4 py-3 rounded-full bg-surface-container-low text-on-surface placeholder:text-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all text-body-md font-body-md" name="program" placeholder="Örn: Efe Arslan (5. Sınıf / Flyers)" required="" type="text"/>
 </div>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 <div>
 <label class="block text-label-md font-label-md text-on-surface mb-1.5">Öğrencinin Okulu (İsteğe Bağlı)</label>
-<input class="w-full px-4 py-3 rounded-full bg-surface-container-low text-on-surface placeholder:text-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all text-body-md font-body-md" placeholder="Örn: Emine Örnek Koleji" type="text"/>
+<input class="w-full px-4 py-3 rounded-full bg-surface-container-low text-on-surface placeholder:text-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all text-body-md font-body-md" name="okul" placeholder="Örn: Emine Örnek Koleji" type="text"/>
 </div>
 <div>
 <label class="block text-label-md font-label-md text-on-surface mb-1.5">Değerlendirme Puanı</label>
@@ -737,7 +738,7 @@
 </div>
 <div>
 <label class="block text-label-md font-label-md text-on-surface mb-1.5">Deneyiminiz &amp; Yorumunuz *</label>
-<textarea class="w-full px-4 py-3 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all text-body-md font-body-md resize-none" placeholder="W Language Academy eğitim metodolojisi, öğretmen ilgisi ve çocuğunuzdaki konuşma gelişimi hakkında neler söylersiniz?" required="" rows="4"></textarea>
+<textarea class="w-full px-4 py-3 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all text-body-md font-body-md resize-none" name="yorum" placeholder="W Language Academy eğitim metodolojisi, öğretmen ilgisi ve çocuğunuzdaki konuşma gelişimi hakkında neler söylersiniz?" required="" rows="4"></textarea>
 </div>
 <div class="flex items-center justify-between pt-2">
 <label class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant cursor-pointer">
@@ -749,9 +750,9 @@
 <span class="material-symbols-outlined text-[18px]">send</span>
 </button>
 </div>
-<div class="hidden p-4 rounded-lg bg-surface-container-high text-primary font-body-sm text-body-sm mt-3 flex items-center gap-2" id="form-success-msg">
+<div class="hidden p-4 rounded-lg bg-surface-container-high text-primary font-body-sm text-body-sm mt-3 flex items-center gap-2" id="form-success-msg" data-review-msg data-kids-msg data-base-cls="hidden p-4 rounded-lg bg-surface-container-high text-primary font-body-sm text-body-sm mt-3 flex items-center gap-2">
 <span class="material-symbols-outlined text-[20px]">check_circle</span>
-              Teşekkür ederiz! Değerli görüşünüz editör onayının ardından sayfada yerini alacaktır.
+              <span data-msg-text>Teşekkür ederiz! Değerli görüşünüz wlanguageacademy@gmail.com adresine onaya gönderildi.</span>
             </div>
 </form>
 </div>
@@ -924,6 +925,7 @@
   let currentRating = 5;
   function setRating(rating) {
     currentRating = rating;
+    const fbForm = document.getElementById("feedback-form"); if (fbForm) fbForm.setAttribute("data-rating", String(rating));
     const stars = document.querySelectorAll('#star-rating .star-btn span');
     const label = document.getElementById('rating-label');
     stars.forEach((star, index) => {

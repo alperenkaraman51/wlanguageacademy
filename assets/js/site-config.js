@@ -31,9 +31,19 @@ window.W_CONFIG = {
   // Örnek alternatifler: '"Playfair Display", Georgia, serif' | '"Cormorant Garamond", Georgia, serif' | '"Montserrat", sans-serif' | '"Outfit", sans-serif'
   sloganFont: '"Playfair Display", Georgia, serif',
 
-  // Formlar (ön kayıt + deneyim paylaşımı) bu adrese e-posta olarak iletilir.
+  // Formlar (ön kayıt) bu adrese e-posta olarak iletilir.
   // FormSubmit ilk gönderimde wlanguageacademy@gmail.com adresine bir onay e-postası yollar;
   // o e-postadaki "Activate" butonuna bir kez tıklamak yeterlidir.
   formEndpoint: "https://formsubmit.co/ajax/wlanguageacademy@gmail.com",
+
+  // Deneyim / Yorum E-posta Onay & Otomatik Yayınlama Servisi (Google Apps Script Web App URL)
+  // _src/google-apps-script-onay.gs kurulduğunda oluşan "https://script.google.com/macros/s/.../exec"
+  // adresini buraya yapıştırın. Gelen her yorum wlanguageacademy@gmail.com adresine "Onayla / Reddet"
+  // butonlu mail olarak düşer; maildeki "Onayla" butonuna basıldığı anda sitede otomatik yayınlanır!
+  reviewsApiUrl: "",
+
+  // İsteğe bağlı manuel onaylı yorum listesi (reviewsApiUrl dışından eklemek isterseniz)
+  approvedReviews: [],
+
   whatsapp: "905444737693"
 };
