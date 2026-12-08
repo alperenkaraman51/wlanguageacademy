@@ -76,7 +76,7 @@
     var row = document.createElement('div');
     row.className = 'flex items-center gap-space-sm pt-space-sm';
     var av = document.createElement('div');
-    av.className = 'w-10 h-10 rounded-full bg-primary-fixed text-primary font-bold flex items-center justify-center shadow-sm';
+    av.className = 'w-10 h-10 shrink-0 rounded-full bg-primary-fixed text-primary font-bold flex items-center justify-center shadow-sm';
     av.textContent = (r.avatar || 'WA').slice(0, 2);
     var info = document.createElement('div');
     var h4 = document.createElement('h4');
