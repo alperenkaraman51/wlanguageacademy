@@ -1,25 +1,3 @@
-/**
- * ============================================================================
- * W LANGUAGE ACADEMY — E-POSTA ONAYLI DENEYİM / YORUM YAYINLAMA SERVİSİ
- * ============================================================================
- * Bu kod wlanguageacademy@gmail.com Google hesabında ücretsiz çalışır:
- *  1) Sitedeki "Deneyimimi Gönder" formundan gelen yorumu Google E-Tablo'ya kaydeder.
- *  2) wlanguageacademy@gmail.com adresine "✅ Onayla ve Sitede Yayınla" butonlu mail atar.
- *  3) Maildeki "Onayla" butonuna tıklandığı anda yorum wlanguageacademy.com'da yayınlanır!
- *
- * KURULUM (Sadece 1 kez, ~60 saniye):
- *  1. wlanguageacademy@gmail.com hesabıyla https://script.google.com adresini açın.
- *  2. "Yeni Proje" butonuna tıklayın, içindeki kodu silip bu dosyanın tamamını yapıştırın.
- *  3. Üst menüden işlev olarak "kurulumTesti" seçip "Çalıştır"a basın ve izinleri onaylayın.
- *  4. Sağ üstten "Dağıt" (Deploy) -> "Yeni dağıtım" (New deployment) seçin:
- *     - Tür: "Web uygulaması" (Web app)
- *     - Şunun olarak çalıştır (Execute as): "Ben (wlanguageacademy@gmail.com)"
- *     - Erişimi olanlar (Who has access): "Herkes" (Anyone)
- *     - "Dağıt" butonuna basın ve verilen ".../exec" Web Uygulaması URL'sini kopyalayın.
- *  5. Kopyaladığınız URL'yi assets/js/site-config.js içindeki reviewsApiUrl alanına yapıştırın.
- * ============================================================================
- */
-
 var ADMIN_EMAIL = 'wlanguageacademy@gmail.com';
 var SITE_URL = 'https://wlanguageacademy.com';
 
@@ -31,12 +9,12 @@ function getSheet_() {
     try { ss = SpreadsheetApp.openById(id); } catch (err) { ss = null; }
   }
   if (!ss) {
-    ss = SpreadsheetApp.create('W Language Academy — Deneyim Onay Paneli');
+    ss = SpreadsheetApp.create('W Language Academy - Deneyim Onay Paneli');
     props.setProperty('REVIEWS_SHEET_ID', ss.getId());
   }
   var sh = ss.getSheets()[0];
   if (sh.getLastRow() === 0) {
-    sh.appendRow(['ID', 'Tarih', 'Durum', 'Ad Soyad', 'Baş Harfler', 'Avatar', 'Katılımcı', 'Program', 'Puan', 'Yorum', 'Token']);
+    sh.appendRow(['ID', 'Tarih', 'Durum', 'Ad Soyad', 'Bas Harfler', 'Avatar', 'Katilimci', 'Program', 'Puan', 'Yorum', 'Token']);
     sh.getRange(1, 1, 1, 11).setFontWeight('bold').setBackground('#5B2A86').setFontColor('#FFFFFF');
     sh.setFrozenRows(1);
   }
@@ -69,7 +47,7 @@ function jsonOut_(obj) {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-function htmlPage_(title, badgeColor, heading, bodyHtml) {
+function htmlPage_(title, badgeColor, bodyHtml) {
   var html = '<!doctype html><html lang="tr"><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<title>' + esc_(title) + '</title>' +
@@ -85,9 +63,6 @@ function htmlPage_(title, badgeColor, heading, bodyHtml) {
   return HtmlService.createHtmlOutput(html).setTitle(title);
 }
 
-/**
- * Sitedeki formdan yeni deneyim geldiğinde çalışır (POST)
- */
 function doPost(e) {
   try {
     var raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
@@ -102,7 +77,7 @@ function doPost(e) {
     if (isNaN(starsNum) || starsNum < 1 || starsNum > 5) starsNum = 5;
 
     if (!fullName || !comment) {
-      return jsonOut_({ ok: false, error: 'Ad soyad ve yorum alanları zorunludur.' });
+      return jsonOut_({ ok: false, error: 'Ad soyad ve yorum zorunludur.' });
     }
 
     var sh = getSheet_();
@@ -136,8 +111,7 @@ function doPost(e) {
             '<a href="' + approveUrl + '" style="display:inline-block;background:#1E8C68;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:14px 26px;border-radius:12px;margin:4px">✅ Onayla ve Sitede Yayınla</a> ' +
             '<a href="' + rejectUrl + '" style="display:inline-block;background:#FCE8EC;color:#B42343;text-decoration:none;font-weight:700;font-size:14px;padding:14px 20px;border-radius:12px;margin:4px">❌ Reddet</a>' +
           '</div>' +
-          '<p style="font-size:12.5px;color:#8A83A0;text-align:center;margin:16px 0 0">Onayla butonuna bastığınız anda yorum <b>wlanguageacademy.com</b> üzerinde otomatik olarak yayına girer.<br>' +
-          '<a href="' + sh.getParent().getUrl() + '" style="color:#5B2A86">Tüm yorumları Google E-Tablo panelinde görüntüle</a></p>' +
+          '<p style="font-size:12.5px;color:#8A83A0;text-align:center;margin:16px 0 0">Onayla butonuna bastığınız anda yorum <b>wlanguageacademy.com</b> üzerinde otomatik olarak yayına girer.</p>' +
         '</div>' +
       '</div>';
 
@@ -153,11 +127,6 @@ function doPost(e) {
   }
 }
 
-/**
- * 1) ?action=list -> Onaylanmış yorumları siteye JSON olarak döner
- * 2) ?action=approve&id=...&token=... -> E-postadaki onay butonunu işler
- * 3) ?action=reject&id=...&token=...  -> E-postadaki ret / kaldırma butonunu işler
- */
 function doGet(e) {
   var p = (e && e.parameter) ? e.parameter : {};
   var action = p.action || 'list';
@@ -179,7 +148,6 @@ function doGet(e) {
           return htmlPage_(
             'Yorum Onaylandı — W Language Academy',
             '#1E8C68',
-            'Yorum Yayına Alındı!',
             '<span class="pill">✅ YAYINDA</span>' +
             '<h1>Deneyim Yorumu Onaylandı!</h1>' +
             '<p><b>' + esc_(rows[i][4]) + '</b> (' + esc_(rows[i][6]) + (rows[i][7] ? ' · ' + esc_(rows[i][7]) : '') + ') yorumu artık <b>wlanguageacademy.com</b> üzerinde yayında.</p>' +
@@ -193,7 +161,6 @@ function doGet(e) {
           return htmlPage_(
             'Yorum Gizlendi — W Language Academy',
             '#C23D5E',
-            'Yorum Reddedildi / Gizlendi',
             '<span class="pill">GİZLENDİ</span>' +
             '<h1>Yorum Sitede Yayınlanmayacak</h1>' +
             '<p>Bu yorum reddedildi veya yayından kaldırıldı. Yanlışlıkla bastıysanız aşağıdan tekrar onaylayabilirsiniz.</p>' +
@@ -205,11 +172,10 @@ function doGet(e) {
         }
       }
     }
-    return htmlPage_('Geçersiz Bağlantı', '#C23D5E', 'Bağlantı Bulunamadı',
-      '<span class="pill">HATA</span><h1>Geçersiz veya Süresi Dolmuş Bağlantı</h1><p>Yorum kaydı bulunamadı.</p>');
+    return htmlPage_('Geçersiz Bağlantı', '#C23D5E',
+      '<span class="pill">HATA</span><h1>Geçersiz Bağlantı</h1><p>Yorum kaydı bulunamadı.</p>');
   }
 
-  // Varsayılan: Onaylanmış yorumları listele (en yeni en üstte)
   var approved = [];
   for (var r = rows.length - 1; r >= 1; r--) {
     if (String(rows[r][2]).toUpperCase() === 'ONAYLANDI') {
@@ -228,17 +194,12 @@ function doGet(e) {
   return jsonOut_({ ok: true, reviews: approved });
 }
 
-/**
- * Kurulum sırasında 1 kez çalıştırıp Gmail & E-Tablo izinlerini onaylamak içindir.
- */
 function kurulumTesti() {
   var sh = getSheet_();
   MailApp.sendEmail({
     to: ADMIN_EMAIL,
     subject: '✅ W Language Academy — Deneyim Onay Sistemi Hazır!',
-    htmlBody: '<p>Merhaba,</p><p>W Language Academy deneyim onay sistemi başarıyla kuruldu.</p>' +
-      '<p>Yorum yönetim tablonuz: <a href="' + sh.getParent().getUrl() + '">Google E-Tablo\'yu Aç</a></p>' +
-      '<p>Şimdi sağ üstten <b>Dağıt → Yeni dağıtım → Web uygulaması (Erişim: Herkes)</b> adımıyla oluşan URL\'yi site ayarlarına ekleyebilirsiniz.</p>'
+    htmlBody: '<p>W Language Academy deneyim onay sistemi başarıyla kuruldu.</p>' +
+      '<p>Yorum yönetim tablonuz: <a href="' + sh.getParent().getUrl() + '">Google E-Tablo\'yu Aç</a></p>'
   });
-  Logger.log('Kurulum tamam! Tablo URL: ' + sh.getParent().getUrl());
 }

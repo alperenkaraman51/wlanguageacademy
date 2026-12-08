@@ -40,7 +40,7 @@ window.W_CONFIG = {
   // _src/google-apps-script-onay.gs kurulduğunda oluşan "https://script.google.com/macros/s/.../exec"
   // adresini buraya yapıştırın. Gelen her yorum wlanguageacademy@gmail.com adresine "Onayla / Reddet"
   // butonlu mail olarak düşer; maildeki "Onayla" butonuna basıldığı anda sitede otomatik yayınlanır!
-  reviewsApiUrl: "",
+  reviewsApiUrl: "https://script.google.com/macros/s/AKfycbzoBAOeTb7Bszl0BTW7rSOo-9EN3Q19KaI2KFzYS9kHbIt_ZT-b8buXoN6zlDeJCvQl/exec",
 
   // İsteğe bağlı manuel onaylı yorum listesi (reviewsApiUrl dışından eklemek isterseniz)
   approvedReviews: [],
