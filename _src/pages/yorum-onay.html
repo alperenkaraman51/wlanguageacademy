@@ -1,0 +1,167 @@
+<!--{"title":"Yorum Onay Paneli | W Language Academy","desc":"W Language Academy e-posta üzerinden deneyim ve yorum onaylama ekranı.","nav":"basarilar","kids":"basarilar.html","noindex":true}-->
+
+<section class="section">
+  <div class="container" style="max-width:640px">
+    <div class="form-card center" id="approval-card">
+      <div id="ap-loading">
+        <span class="eyebrow">[[i:hourglass]] İşlem Yapılıyor</span>
+        <h1 class="h2" style="font-size:26px">Yorum Durumu Güncelleniyor…</h1>
+        <p class="muted" style="margin-top:8px">Lütfen birkaç saniye bekleyin.</p>
+      </div>
+
+      <div id="ap-result" hidden>
+        <span class="eyebrow" id="ap-badge">[[i:check]] Tamamlandı</span>
+        <h1 class="h2" id="ap-title" style="font-size:28px;margin-top:4px">Deneyim Yorumu Onaylandı!</h1>
+        <p class="muted" id="ap-desc" style="margin-top:10px"></p>
+        <div id="ap-preview" class="quote-card" style="text-align:left;margin-top:18px" hidden></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px">
+          <a class="btn btn-primary btn-sm" href="basarilar.html">Başarılar Sayfasında Gör [[i:arrow-right]]</a>
+          <button class="btn btn-outline btn-sm" type="button" id="ap-toggle-btn"></button>
+        </div>
+      </div>
+
+      <div id="ap-manual" hidden style="text-align:left">
+        <div class="center">
+          <span class="eyebrow">[[i:shield]] Çoklu Hesap Hatasız Onay Ekranı</span>
+          <h1 class="h2" style="font-size:26px">E-postadaki Onay Bağlantısını Çalıştır</h1>
+          <p class="muted" style="margin-top:8px">Telefonunuzda birden fazla Google hesabı açık olduğu için Google Drive hatası aldıysanız, e-postadaki onay bağlantısını (veya hata veren sayfanın adres çubuğundaki linki) aşağıya yapıştırıp onaylayabilirsiniz:</p>
+        </div>
+        <div class="field" style="margin-top:18px">
+          <label for="ap-link-input">Onay Bağlantısı</label>
+          <input id="ap-link-input" type="url" placeholder="https://script.google.com/macros/...">
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
+          <button class="btn btn-primary" type="button" id="ap-run-approve" style="flex:1">✅ Onayla ve Sitede Yayınla</button>
+          <button class="btn btn-outline" type="button" id="ap-run-reject">❌ Yayından Kaldır</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  function runApproval(action, id, token) {
+    var api = (window.W_CONFIG && window.W_CONFIG.reviewsApiUrl) || '';
+    var loading = document.getElementById('ap-loading');
+    var result = document.getElementById('ap-result');
+    var manual = document.getElementById('ap-manual');
+    var titleEl = document.getElementById('ap-title');
+    var descEl = document.getElementById('ap-desc');
+    var badgeEl = document.getElementById('ap-badge');
+    var previewEl = document.getElementById('ap-preview');
+    var toggleBtn = document.getElementById('ap-toggle-btn');
+
+    manual.hidden = true;
+    result.hidden = true;
+    loading.hidden = false;
+
+    var sep = api.indexOf('?') === -1 ? '?' : '&';
+    var targetUrl = api + sep + 'action=' + encodeURIComponent(action) +
+      '&id=' + encodeURIComponent(id) + '&token=' + encodeURIComponent(token) + '&format=json';
+
+    // credentials: 'omit' ile Google çerezleri gönderilmez; /u/2/ çoklu hesap hatası kesin olarak önlenir
+    fetch(targetUrl, { method: 'GET', mode: 'no-cors', credentials: 'omit', cache: 'no-store' })
+      .then(function () {
+        try { sessionStorage.removeItem('w_approved_reviews_v1'); } catch (e) {}
+        return fetch(api + sep + 'action=list&_t=' + Date.now(), { method: 'GET', mode: 'cors', credentials: 'omit' })
+          .then(function (r) { return r.json(); })
+          .catch(function () { return null; });
+      })
+      .then(function (data) {
+        loading.hidden = true;
+        result.hidden = false;
+        var matched = null;
+        if (data && Array.isArray(data.reviews)) {
+          for (var i = 0; i < data.reviews.length; i++) {
+            if (data.reviews[i].id === id) { matched = data.reviews[i]; break; }
+          }
+        }
+
+        if (action === 'approve') {
+          if (data && !matched) {
+            badgeEl.textContent = '⚠️ Bağlantı Kontrolü';
+            titleEl.textContent = 'Yorum Kaydı Bulunamadı';
+            descEl.textContent = 'Onay bağlantısı eksik veya geçersiz olabilir. Lütfen e-postadaki bağlantıyı kontrol edin.';
+            previewEl.hidden = true;
+            toggleBtn.hidden = true;
+            return;
+          }
+          badgeEl.textContent = '✅ YAYINDA';
+          titleEl.textContent = 'Deneyim Yorumu Onaylandı!';
+          descEl.textContent = 'Yorum wlanguageacademy.com üzerinde otomatik olarak yayına alındı.';
+          if (matched) {
+            previewEl.hidden = false;
+            previewEl.textContent = '';
+            var bq = document.createElement('blockquote');
+            bq.style.margin = '0 0 10px';
+            bq.textContent = '“' + matched.comment + '”';
+            var sm = document.createElement('small');
+            sm.className = 'muted';
+            sm.textContent = matched.initials + ' · ' + (matched.program || matched.role || '');
+            previewEl.appendChild(bq);
+            previewEl.appendChild(sm);
+          } else {
+            previewEl.hidden = true;
+          }
+          toggleBtn.hidden = false;
+          toggleBtn.textContent = 'Yayından Kaldır';
+          toggleBtn.onclick = function () { runApproval('reject', id, token); };
+        } else {
+          badgeEl.textContent = 'GİZLENDİ';
+          titleEl.textContent = 'Yorum Yayından Kaldırıldı';
+          descEl.textContent = 'Bu yorum sitede gösterilmeyecek. İsterseniz tekrar onaylayabilirsiniz.';
+          previewEl.hidden = true;
+          toggleBtn.hidden = false;
+          toggleBtn.textContent = 'Tekrar Onayla ve Yayınla';
+          toggleBtn.onclick = function () { runApproval('approve', id, token); };
+        }
+      })
+      .catch(function () {
+        loading.hidden = true;
+        result.hidden = false;
+        badgeEl.textContent = '⚠️ Bağlantı Hatası';
+        titleEl.textContent = 'Sunucuya Ulaşılamadı';
+        descEl.textContent = 'Lütfen internet bağlantınızı kontrol edip sayfayı yenileyin.';
+        toggleBtn.hidden = true;
+      });
+  }
+
+  function parseParams(raw) {
+    try {
+      var qIndex = raw.indexOf('?');
+      if (qIndex === -1) return null;
+      var sp = new URLSearchParams(raw.slice(qIndex + 1));
+      var id = sp.get('id');
+      var token = sp.get('token');
+      if (!id || !token) return null;
+      return { action: sp.get('action') || 'approve', id: id, token: token };
+    } catch (e) { return null; }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var sp = new URLSearchParams(window.location.search);
+    var id = sp.get('id');
+    var token = sp.get('token');
+    var action = sp.get('action') || 'approve';
+
+    if (id && token) {
+      runApproval(action, id, token);
+    } else {
+      document.getElementById('ap-loading').hidden = true;
+      document.getElementById('ap-manual').hidden = false;
+      var input = document.getElementById('ap-link-input');
+      document.getElementById('ap-run-approve').addEventListener('click', function () {
+        var p = parseParams(input.value.trim());
+        if (!p) { alert('Lütfen e-postadaki onay bağlantısının tamamını yapıştırın.'); return; }
+        runApproval('approve', p.id, p.token);
+      });
+      document.getElementById('ap-run-reject').addEventListener('click', function () {
+        var p = parseParams(input.value.trim());
+        if (!p) { alert('Lütfen e-postadaki bağlantının tamamını yapıştırın.'); return; }
+        runApproval('reject', p.id, p.token);
+      });
+    }
+  });
+})();
+</script>

@@ -176,7 +176,7 @@
     } catch (e) {}
 
     var sep = api.indexOf('?') === -1 ? '?' : '&';
-    fetch(api + sep + 'action=list', { method: 'GET', mode: 'cors' })
+    fetch(api + sep + 'action=list', { method: 'GET', mode: 'cors', credentials: 'omit' })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (j && j.ok && Array.isArray(j.reviews)) {
@@ -235,6 +235,7 @@
       return fetch(api, {
         method: 'POST',
         mode: 'cors',
+        credentials: 'omit',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       })

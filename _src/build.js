@@ -227,7 +227,7 @@ function layout(meta, body) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title}</title>
-  <meta name="description" content="${meta.desc}">
+  <meta name="description" content="${meta.desc}">${meta.noindex ? '\n  <meta name="robots" content="noindex, nofollow">' : ''}
   <link rel="canonical" href="${url}">
   <link rel="icon" type="image/png" href="assets/pro/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/pro/img/logo-pro.png">
@@ -245,7 +245,7 @@ function layout(meta, body) {
   <link rel="stylesheet" href="assets/pro/pro.css?v=3">
   <script src="assets/js/site-config.js?v=3" defer></script>
   <script src="assets/js/countdown.js?v=3" defer></script>
-  <script src="assets/js/reviews.js?v=3" defer></script>
+  <script src="assets/js/reviews.js?v=4" defer></script>
   <script src="assets/pro/pro.js?v=3" defer></script>
 </head>
 <body>

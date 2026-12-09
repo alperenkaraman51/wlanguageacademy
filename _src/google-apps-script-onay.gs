@@ -88,9 +88,8 @@ function doPost(e) {
 
     sh.appendRow([id, nowStr, 'BEKLIYOR', fullName, init.display, init.avatar, role, program, starsNum, comment, token]);
 
-    var webAppUrl = ScriptApp.getService().getUrl();
-    var approveUrl = webAppUrl + '?action=approve&id=' + encodeURIComponent(id) + '&token=' + encodeURIComponent(token);
-    var rejectUrl = webAppUrl + '?action=reject&id=' + encodeURIComponent(id) + '&token=' + encodeURIComponent(token);
+    var approveUrl = SITE_URL + '/yorum-onay.html?action=approve&id=' + encodeURIComponent(id) + '&token=' + encodeURIComponent(token);
+    var rejectUrl = SITE_URL + '/yorum-onay.html?action=reject&id=' + encodeURIComponent(id) + '&token=' + encodeURIComponent(token);
     var starStr = '★★★★★'.slice(0, starsNum) + '☆☆☆☆☆'.slice(0, 5 - starsNum);
 
     var emailHtml =
@@ -140,8 +139,10 @@ function doGet(e) {
       if (String(rows[i][0]) === targetId && String(rows[i][10]) === token && token.length > 10) {
         var newStatus = (action === 'approve') ? 'ONAYLANDI' : 'REDDEDILDI';
         sh.getRange(i + 1, 3).setValue(newStatus);
-        var webAppUrl = ScriptApp.getService().getUrl();
-        var toggleUrl = webAppUrl + '?action=' + (action === 'approve' ? 'reject' : 'approve') +
+        if (p.format === 'json') {
+          return jsonOut_({ ok: true, status: newStatus, id: targetId });
+        }
+        var toggleUrl = SITE_URL + '/yorum-onay.html?action=' + (action === 'approve' ? 'reject' : 'approve') +
           '&id=' + encodeURIComponent(targetId) + '&token=' + encodeURIComponent(token);
 
         if (action === 'approve') {
