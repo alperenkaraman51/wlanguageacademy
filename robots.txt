@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /yorum-onay.html
+
+Sitemap: https://wlanguageacademy.com/sitemap.xml

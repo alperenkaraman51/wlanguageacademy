@@ -218,26 +218,65 @@ const SHARE_BOX = (id, light) => `<div class="share-box${light ? ' light' : ''}"
         </div>`;
 
 /* ---------------- Sayfa derleme ---------------- */
+const GOOGLE_SITE_VERIFICATION = ''; // Google Search Console meta doğrulama kodu geldiğinde buraya yazılır
+
+const ORG_LD_JSON = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': ['EducationalOrganization', 'LocalBusiness'],
+  '@id': SITE + '#organization',
+  name: 'W Language Academy',
+  alternateName: 'W Language Academy Bursa',
+  url: SITE,
+  logo: SITE + 'assets/pro/img/logo-pro.png',
+  image: SITE + 'assets/pro/img/hero-student.jpg',
+  description: 'Bursa Nilüfer Bayraktepe Sokak\'ta Cambridge English hazırlık ve sınav merkezi; çocuklar, gençler ve yetişkinler için İngilizce ve Fransızca (YDS · DELF-DALF) dil eğitimi.',
+  telephone: '+905444737693',
+  email: 'wlanguageacademy@gmail.com',
+  foundingDate: '2023',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Üçevler Mah., Bayraktepe Sk. Arslan İş Merkezi No:2 Kat:5 Daire:19',
+    addressLocality: 'Nilüfer',
+    addressRegion: 'Bursa',
+    postalCode: '16120',
+    addressCountry: 'TR'
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 40.211108,
+    longitude: 28.9501713
+  },
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '19:30' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday'], opens: '09:00', closes: '18:30' }
+  ],
+  sameAs: ['https://www.instagram.com/wlanguageacademy/']
+});
+
 function layout(meta, body) {
   const title = meta.title;
   const url = SITE + (meta.file === 'index.html' ? '' : meta.file);
+  const verTag = GOOGLE_SITE_VERIFICATION ? `\n  <meta name="google-site-verification" content="${GOOGLE_SITE_VERIFICATION}">` : '';
+  const ldTag = meta.noindex ? '' : `\n  <script type="application/ld+json">${ORG_LD_JSON}</script>`;
   return `<!DOCTYPE html>
 <html lang="tr" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title}</title>
-  <meta name="description" content="${meta.desc}">${meta.noindex ? '\n  <meta name="robots" content="noindex, nofollow">' : ''}
+  <meta name="description" content="${meta.desc}">${meta.noindex ? '\n  <meta name="robots" content="noindex, nofollow">' : '\n  <meta name="robots" content="index, follow">'}${verTag}
   <link rel="canonical" href="${url}">
   <link rel="icon" type="image/png" href="assets/pro/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/pro/img/logo-pro.png">
   <meta name="theme-color" content="#5B2A86">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="W Language Academy">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${meta.desc}">
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${SITE}assets/pro/img/${meta.ogImage || 'hero-student.jpg'}">
+  <meta name="twitter:card" content="summary_large_image">${ldTag}
   <script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -270,6 +309,10 @@ function render(src) {
     .replace(/\[\[i:([\w-]+)(?:\s+([\w-]+))?\]\]/g, (m, n, c) => icon(n, c));
 }
 
+const sitemapEntries = [];
+const today = new Date().toISOString().slice(0, 10);
+const PRIORITY = { 'index.html': '1.0', 'programlar.html': '0.9', 'iletisim.html': '0.9', 'hakkimizda.html': '0.8', 'nasil-calisiyoruz.html': '0.8', 'basarilar.html': '0.8', 'duyurular.html': '0.8', 'deneyim-paylas.html': '0.7' };
+
 for (const f of fs.readdirSync(PAGES).filter(f => f.endsWith('.html'))) {
   const raw = fs.readFileSync(path.join(PAGES, f), 'utf8');
   const m = raw.match(/^<!--(\{[\s\S]*?\})-->\s*/);
@@ -279,4 +322,25 @@ for (const f of fs.readdirSync(PAGES).filter(f => f.endsWith('.html'))) {
   const html = layout(meta, render(raw.slice(m[0].length)));
   fs.writeFileSync(path.join(ROOT, f), html, 'utf8');
   console.log('built', f, html.length);
+  if (!meta.noindex) {
+    sitemapEntries.push({
+      loc: SITE + (f === 'index.html' ? '' : f),
+      priority: PRIORITY[f] || '0.7',
+      freq: (f === 'index.html' || f === 'duyurular.html' || f === 'basarilar.html') ? 'weekly' : 'monthly'
+    });
+  }
 }
+
+for (const kf of fs.readdirSync(path.join(ROOT, 'kids')).filter(f => f.endsWith('.html'))) {
+  sitemapEntries.push({
+    loc: SITE + 'kids/' + (kf === 'index.html' ? '' : kf),
+    priority: kf === 'index.html' ? '0.7' : '0.6',
+    freq: 'monthly'
+  });
+}
+
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  sitemapEntries.map(e => `  <url>\n    <loc>${e.loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${e.freq}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`).join('\n') +
+  `\n</urlset>\n`;
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemapXml, 'utf8');
+console.log('built sitemap.xml with', sitemapEntries.length, 'URLs');
