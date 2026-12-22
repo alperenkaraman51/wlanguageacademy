@@ -1,0 +1,20 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  base: '/portal/',
+  plugins: [react()],
+  build: {
+    outDir: 'dist/portal',
+    emptyOutDir: true
+  },
+  server: {
+    port: 5173,
+    proxy: {
+      '/portal/api': {
+        target: 'http://127.0.0.1:8787',
+        changeOrigin: true
+      }
+    }
+  }
+});

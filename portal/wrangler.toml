@@ -1,0 +1,37 @@
+name = "wla-portal-dev"
+main = "worker/index.ts"
+compatibility_date = "2025-03-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "none"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "wla_portal_db_dev"
+database_id = "00000000-0000-0000-0000-000000000001"
+migrations_dir = "migrations"
+
+[vars]
+APP_ENV = "development"
+INITIAL_ADMIN_EMAIL = "wlanguageacademy@gmail.com"
+SITE_ORIGIN = "http://localhost:8787"
+
+[env.production]
+name = "wla-portal-prod"
+routes = [
+  { pattern = "wlanguageacademy.com/portal*", zone_name = "wlanguageacademy.com" }
+]
+
+[env.production.vars]
+APP_ENV = "production"
+INITIAL_ADMIN_EMAIL = "wlanguageacademy@gmail.com"
+SITE_ORIGIN = "https://wlanguageacademy.com"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "wla_portal_db_prod"
+database_id = "REPLACE_ON_PROVISION"
+migrations_dir = "migrations"

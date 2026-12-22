@@ -2,3 +2,9 @@ stitch_kaynak/
 stitch_kaynak
 *.ps1
 asset_mapping.json
+portal/node_modules/
+portal/dist/
+portal/.wrangler/
+portal/.dev.vars
+.env
+.env.*
