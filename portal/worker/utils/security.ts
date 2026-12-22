@@ -86,7 +86,11 @@ export async function ensureInitialAdmin(env: EnvBindings): Promise<void> {
   const existing = await env.DB.prepare("SELECT id FROM users WHERE role = 'ADMIN' LIMIT 1").first();
   if (existing) return;
   const email = (env.INITIAL_ADMIN_EMAIL || 'wlanguageacademy@gmail.com').trim().toLowerCase();
-  const initialPass = env.INITIAL_ADMIN_PASSWORD || 'Wla2026!Admin';
+  // Sabit parola yalnızca yerel geliştirmede geçerlidir. Production'da secret tanımlanana
+  // kadar hiçbir admin hesabı açılmaz: wrangler secret put INITIAL_ADMIN_PASSWORD --env production
+  const initialPass =
+    env.INITIAL_ADMIN_PASSWORD || (env.APP_ENV === 'development' ? 'Wla2026!Admin' : '');
+  if (initialPass.length < 10) return;
   const pwHash = await hashPassword(initialPass);
   const id = randomId('usr');
   await env.DB.prepare(

@@ -21,6 +21,8 @@ SITE_ORIGIN = "http://localhost:8787"
 
 [env.production]
 name = "wla-portal-prod"
+workers_dev = false
+preview_urls = false
 routes = [
   { pattern = "wlanguageacademy.com/portal*", zone_name = "wlanguageacademy.com" }
 ]
@@ -33,5 +35,5 @@ SITE_ORIGIN = "https://wlanguageacademy.com"
 [[env.production.d1_databases]]
 binding = "DB"
 database_name = "wla_portal_db_prod"
-database_id = "REPLACE_ON_PROVISION"
+database_id = "df23c0db-f5a2-4e0c-9ed9-31d51249cedd"
 migrations_dir = "migrations"
