@@ -113,25 +113,3 @@ img, svg, video, canvas, audio, iframe, embed, object {
 .touch-card {
   -webkit-tap-highlight-color: transparent;
 }
-
-/* Kids Ön Kayıt / Randevu Formları: Mavi varsayılan odak çerçevesi yerine yeşil odak & onay kutusu */
-#on-kayit input:focus,
-#on-kayit select:focus,
-#on-kayit textarea:focus,
-#seviye-tespit input:focus,
-#seviye-tespit select:focus,
-#seviye-tespit textarea:focus,
-#seviye-tespiti input:focus,
-#seviye-tespiti select:focus,
-#seviye-tespiti textarea:focus {
-  border-color: #16A34A !important;
-  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.25) !important;
-  outline: none !important;
-}
-
-#on-kayit input[type="checkbox"]:checked,
-#seviye-tespit input[type="checkbox"]:checked,
-#seviye-tespiti input[type="checkbox"]:checked {
-  background-color: #16A34A !important;
-  border-color: #16A34A !important;
-}
