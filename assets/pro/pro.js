@@ -96,14 +96,122 @@
     box.appendChild(f);
   });
 
-  /* ---- Sertifikalar ---- */
+  /* ---- Sertifikalar (Filtreli Galeri + Tam Ekran Büyütme Lightbox) ---- */
+  var lbEl = null, lbItems = [], lbIndex = 0;
+  function ensureCertLightbox() {
+    if (lbEl) return lbEl;
+    lbEl = document.createElement('div');
+    lbEl.className = 'wla-cert-lb';
+    lbEl.setAttribute('role', 'dialog');
+    lbEl.setAttribute('aria-modal', 'true');
+    lbEl.innerHTML =
+      '<div class="wla-cert-lb-top">' +
+        '<span class="wla-cert-lb-cnt" data-lb-cnt></span>' +
+        '<button type="button" class="wla-cert-lb-close" aria-label="Kapat" data-lb-close>&times;</button>' +
+      '</div>' +
+      '<div class="wla-cert-lb-stage">' +
+        '<button type="button" class="wla-cert-lb-nav wla-cert-lb-prev" aria-label="Önceki sertifika" data-lb-prev>&#8249;</button>' +
+        '<img src="" alt="" data-lb-img>' +
+        '<button type="button" class="wla-cert-lb-nav wla-cert-lb-next" aria-label="Sonraki sertifika" data-lb-next>&#8250;</button>' +
+      '</div>' +
+      '<div class="wla-cert-lb-cap"><strong data-lb-title></strong><span data-lb-sub></span></div>';
+    document.body.appendChild(lbEl);
+
+    function closeLb() {
+      lbEl.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+    function stepLb(dir) {
+      if (!lbItems.length) return;
+      lbIndex = (lbIndex + dir + lbItems.length) % lbItems.length;
+      renderLbItem();
+    }
+    lbEl.addEventListener('click', function (e) {
+      if (e.target === lbEl || e.target.classList.contains('wla-cert-lb-stage') || e.target.hasAttribute('data-lb-close')) closeLb();
+    });
+    $('[data-lb-prev]', lbEl).addEventListener('click', function (e) { e.stopPropagation(); stepLb(-1); });
+    $('[data-lb-next]', lbEl).addEventListener('click', function (e) { e.stopPropagation(); stepLb(1); });
+    document.addEventListener('keydown', function (e) {
+      if (!lbEl || !lbEl.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeLb();
+      else if (e.key === 'ArrowLeft') stepLb(-1);
+      else if (e.key === 'ArrowRight') stepLb(1);
+    });
+    return lbEl;
+  }
+  function renderLbItem() {
+    var item = lbItems[lbIndex];
+    if (!item || !lbEl) return;
+    var img = $('[data-lb-img]', lbEl);
+    img.src = item.src;
+    img.alt = (item.student ? item.student + ' — ' : '') + (item.title || 'Sertifika');
+    $('[data-lb-cnt]', lbEl).textContent = (lbIndex + 1) + ' / ' + lbItems.length;
+    $('[data-lb-title]', lbEl).textContent = item.student || item.title || '';
+    $('[data-lb-sub]', lbEl).textContent = [item.title, item.note].filter(Boolean).join(' · ');
+  }
+  function openCertLightbox(items, idx) {
+    ensureCertLightbox();
+    lbItems = items;
+    lbIndex = idx;
+    renderLbItem();
+    lbEl.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+
   $$('[data-certs]').forEach(function (grid) {
-    var list = CFG.certificates || [];
-    if (!list.length) return;
-    grid.innerHTML = list.map(function (c) {
-      return '<figure class="cert" style="margin:0"><div class="cert-img"><img loading="lazy" src="' + c.src + '" alt="' + (c.title || 'Sertifika') + '"></div>' +
-        '<figcaption class="cert-cap">' + (c.title || '') + (c.note ? '<small>' + c.note + '</small>' : '') + '</figcaption></figure>';
-    }).join('');
+    var allList = CFG.certificates || [];
+    if (!allList.length) return;
+    var limit = parseInt(grid.getAttribute('data-certs-limit') || '0', 10);
+    var noFilter = grid.hasAttribute('data-certs-nofilter');
+    var activeCat = 'all';
+
+    if (!noFilter && (CFG.certificateCategories || []).length) {
+      var filterBar = document.createElement('div');
+      filterBar.className = 'cert-filters';
+      filterBar.setAttribute('role', 'tablist');
+      filterBar.setAttribute('aria-label', 'Sertifika seviyesi filtreleri');
+      (CFG.certificateCategories || []).forEach(function (cat) {
+        var count = cat.id === 'all' ? allList.length : allList.filter(function (c) { return c.cat === cat.id; }).length;
+        if (!count) return;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cert-filter-btn' + (cat.id === activeCat ? ' is-active' : '');
+        btn.setAttribute('data-cat', cat.id);
+        btn.innerHTML = cat.label + ' <span class="cnt">' + count + '</span>';
+        btn.addEventListener('click', function () {
+          activeCat = cat.id;
+          $$('.cert-filter-btn', filterBar).forEach(function (b) {
+            b.classList.toggle('is-active', b.getAttribute('data-cat') === activeCat);
+          });
+          paintGrid();
+        });
+        filterBar.appendChild(btn);
+      });
+      grid.parentNode.insertBefore(filterBar, grid);
+    }
+
+    function paintGrid() {
+      var filtered = activeCat === 'all' ? allList : allList.filter(function (c) { return c.cat === activeCat; });
+      if (limit > 0) filtered = filtered.slice(0, limit);
+      grid.innerHTML = filtered.map(function (c, idx) {
+        var thumb = c.thumb || c.src;
+        var heading = c.student || c.title || '';
+        var examLine = c.student && c.title ? '<span class="cert-exam">' + c.title + '</span>' : '';
+        var badgeHtml = c.badge ? '<span class="cert-badge">' + c.badge + '</span>' : '';
+        return '<figure class="cert" style="margin:0" tabindex="0" role="button" aria-label="' + heading + ' sertifikasını büyüt" data-cert-idx="' + idx + '">' +
+          '<div class="cert-img"><img loading="lazy" decoding="async" src="' + thumb + '" alt="' + heading + ' — ' + (c.title || 'Cambridge Sertifikası') + '"><span class="cert-zoom-hint">Büyüt 🔍</span></div>' +
+          '<figcaption class="cert-cap">' + badgeHtml + '<div>' + heading + '</div>' + examLine + (c.note ? '<small>' + c.note + '</small>' : '') + '</figcaption></figure>';
+      }).join('');
+
+      $$('[data-cert-idx]', grid).forEach(function (card) {
+        var idx = parseInt(card.getAttribute('data-cert-idx'), 10);
+        card.addEventListener('click', function () { openCertLightbox(filtered, idx); });
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCertLightbox(filtered, idx); }
+        });
+      });
+    }
+    paintGrid();
   });
 
   /* ---- Paylaşım linki ---- */
