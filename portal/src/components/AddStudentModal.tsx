@@ -33,6 +33,7 @@ export function AddStudentModal({ open, onClose, onCreated }: AddStudentModalPro
     school_grade: '',
     student_phone: '',
     first_enrollment_date: new Date().toISOString().slice(0, 10),
+    enrollment_end_date: '',
     current_period_id: '',
     language: 'İngilizce',
     current_level: '',
@@ -191,8 +192,12 @@ export function AddStudentModal({ open, onClose, onCreated }: AddStudentModalPro
                 </select>
               </div>
               <div>
-                <label className="label">Kuruma İlk Kayıt Tarihi</label>
+                <label className="label">Kayıt Başlangıç Tarihi</label>
                 <input type="date" className="input" value={form.first_enrollment_date} onChange={(e) => setField('first_enrollment_date', e.target.value)} />
+              </div>
+              <div>
+                <label className="label">Kayıt Bitiş Tarihi</label>
+                <input type="date" className="input" value={form.enrollment_end_date} onChange={(e) => setField('enrollment_end_date', e.target.value)} />
               </div>
 
               <div>

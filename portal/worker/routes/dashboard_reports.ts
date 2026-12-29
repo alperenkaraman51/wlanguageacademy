@@ -196,7 +196,7 @@ dashboardReportRoutes.get('/reports', async (c) => {
     };
     title = filterMap[type].title;
     const list = await fetchStudentsWhere(filterMap[type].sql);
-    columns = ['Öğrenci No', 'Ad Soyad', 'Kayıt Türü', 'Durum', 'Program', 'Sınıf', 'Veli / Telefon', 'Kayıt Tarihi', 'Kalan Borç'];
+    columns = ['Öğrenci No', 'ÖĞRENCİ ADI SOYADI', 'KAYIT BAŞLANGIÇ', 'KAYIT BİTİŞ', 'Kayıt Türü', 'Durum', 'Program / Sınıf', 'Veli / Telefon', 'Kalan Borç'];
     let debtSum = 0;
     rows = list.map((s) => {
       const rem = Math.max(0, Number(s.total_oblig || 0) - Number(s.total_paid || 0));
@@ -204,12 +204,12 @@ dashboardReportRoutes.get('/reports', async (c) => {
       return [
         String(s.student_no),
         `${s.first_name} ${s.last_name}`,
+        formatDateTR(s.first_enrollment_date as string),
+        formatDateTR(s.enrollment_end_date as string),
         REGISTRATION_TYPES[s.registration_type as keyof typeof REGISTRATION_TYPES] || String(s.registration_type),
         STUDENT_STATUSES[s.status as keyof typeof STUDENT_STATUSES] || String(s.status),
-        String(s.program_name || '-'),
-        String(s.class_name || '-'),
+        [s.program_name, s.class_name].filter(Boolean).join(' / ') || '-',
         [s.parent_name, s.parent_phone].filter(Boolean).join(' / ') || '-',
-        formatDateTR(s.first_enrollment_date as string),
         formatTRY(rem)
       ];
     });

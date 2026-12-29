@@ -79,24 +79,17 @@ export function AdminStudentsPage() {
 
   const exportExcel = () => {
     const rows = students.map((s) => ({
-      'Öğrenci No': s.student_no,
-      'Ad Soyad': s.full_name,
-      'Kayıt Türü': REGISTRATION_TYPES[s.registration_type as keyof typeof REGISTRATION_TYPES] || s.registration_type,
-      'Durum': STUDENT_STATUSES[s.status as keyof typeof STUDENT_STATUSES] || s.status,
-      'Program': s.program_name || '-',
-      'Seviye': s.current_level || '-',
-      'Sınıf': s.class_name || '-',
-      'Veli': s.parent_name || '-',
-      'Veli Telefon': s.parent_phone || '-',
-      'İlk Kayıt Tarihi': formatDateTR(s.first_enrollment_date),
-      'Toplam Tutar': s.total_obligation_kurus / 100,
-      'Ödenen': s.paid_total_kurus / 100,
-      'Kalan Borç': s.remaining_debt_kurus / 100
+      'ÖĞRENCİ ADI SOYADI': s.full_name,
+      'KAYIT BAŞLANGIÇ': s.first_enrollment_date ? formatDateTR(s.first_enrollment_date) : '',
+      'KAYIT BİTİŞ': s.enrollment_end_date ? formatDateTR(s.enrollment_end_date) : ''
     }));
-    const ws = XLSX.utils.json_to_sheet(rows);
+    const ws = XLSX.utils.json_to_sheet(rows, {
+      header: ['ÖĞRENCİ ADI SOYADI', 'KAYIT BAŞLANGIÇ', 'KAYIT BİTİŞ']
+    });
+    ws['!cols'] = [{ wch: 30 }, { wch: 20 }, { wch: 20 }];
     const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'Ogrenciler');
-    XLSX.writeFile(wb, `WLA_Ogrenci_Listesi_${new Date().toISOString().slice(0, 10)}.xlsx`);
+    XLSX.utils.book_append_sheet(wb, ws, 'ÖĞRENCİLER');
+    XLSX.writeFile(wb, `OGRENCILER_${new Date().toISOString().slice(0, 10)}.xlsx`);
   };
 
   const statusBadge = (st: string) => {
@@ -306,7 +299,7 @@ export function AdminStudentsPage() {
                 <th className="px-3.5 py-3">Öğrenci</th>
                 <th className="px-3.5 py-3">Veli / Telefon</th>
                 <th className="px-3.5 py-3">Program / Seviye / Sınıf</th>
-                <th className="px-3.5 py-3">İlk Kayıt / Dönem</th>
+                <th className="px-3.5 py-3">Kayıt Başlangıç / Bitiş</th>
                 <th className="px-3.5 py-3">Ödeme / Kalan Borç</th>
                 <th className="px-3.5 py-3">Durum</th>
                 <th className="no-print px-3.5 py-3 text-right">Detay</th>
@@ -376,8 +369,14 @@ export function AdminStudentsPage() {
                         </div>
                       </td>
                       <td className="px-3.5 py-3 text-xs text-slate-600">
-                        <div>{formatDateTR(s.first_enrollment_date)}</div>
-                        <div className="text-slate-400">{s.period_name || '-'}</div>
+                        <div>
+                          <span className="text-slate-400">Başlangıç:</span>{' '}
+                          <strong className="text-slate-800">{formatDateTR(s.first_enrollment_date)}</strong>
+                        </div>
+                        <div>
+                          <span className="text-slate-400">Bitiş:</span>{' '}
+                          <strong className="text-slate-700">{formatDateTR(s.enrollment_end_date)}</strong>
+                        </div>
                       </td>
                       <td className="px-3.5 py-3">
                         <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] ${pb.cls}`}>{pb.label}</span>

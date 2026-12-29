@@ -41,7 +41,7 @@ parentPortalRoutes.get('/overview', async (c) => {
   const { results: children } = await c.env.DB.prepare(
     `SELECT s.id, s.student_no, s.first_name, s.last_name, s.tc_no, s.birth_date,
             s.school_name, s.school_grade, s.language, s.current_level, s.status,
-            s.first_enrollment_date, s.current_program_id, s.current_class_id,
+            s.first_enrollment_date, s.enrollment_end_date, s.current_program_id, s.current_class_id,
             pr.name AS program_name, pr.schedule_info AS program_schedule,
             cl.name AS class_name, cl.schedule_text AS class_schedule, cl.room_name,
             ap.name AS period_name, psr.relation_type

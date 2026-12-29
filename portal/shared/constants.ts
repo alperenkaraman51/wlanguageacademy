@@ -102,7 +102,29 @@ export function formatDateTR(iso: string | null | undefined): string {
   return `${dd}.${mm}.${d.getUTCFullYear()}`;
 }
 
-/** "GG.AA.YYYY", "GG/AA/YYYY", "YYYY-MM-DD" veya Excel seri gün numarası -> "YYYY-MM-DD" */
+/** Türkçe büyük/küçük harf duyarlı küçük harfe çevirme (İ->i, I->ı) */
+export function trLower(s: string | null | undefined): string {
+  return String(s || '').toLocaleLowerCase('tr-TR').trim().replace(/\s+/g, ' ');
+}
+
+/** "YAĞMUR ECE ZENGİN" -> { first_name: "YAĞMUR ECE", last_name: "ZENGİN" } */
+export function splitFullNameTR(raw: string | null | undefined): { first_name: string; last_name: string } {
+  const clean = String(raw || '').trim().replace(/\s+/g, ' ');
+  if (!clean) return { first_name: '', last_name: '' };
+  const parts = clean.split(' ');
+  if (parts.length === 1) return { first_name: parts[0], last_name: '-' };
+  const last = parts.pop() || '';
+  return { first_name: parts.join(' '), last_name: last };
+}
+
+const EN_MONTHS: Record<string, string> = {
+  jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',
+  jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12',
+  oca: '01', şub: '02', sub: '02', nis: '04', mayıs: '05', haz: '06',
+  tem: '07', ağu: '08', agu: '08', eyl: '09', eki: '10', kas: '11', ara: '12'
+};
+
+/** "GG.AA.YYYY", "GG/AA/YYYY", "YYYY-MM-DD", "15-Jun-26" veya Excel seri gün numarası -> "YYYY-MM-DD" */
 export function normalizeDateISO(raw: unknown): string | null {
   if (raw === null || raw === undefined || raw === '') return null;
   if (typeof raw === 'number' && raw > 10000 && raw < 90000) {
@@ -113,10 +135,37 @@ export function normalizeDateISO(raw: unknown): string | null {
   }
   const s = String(raw).trim();
   if (!s) return null;
+  if (/^\d{5}$/.test(s)) {
+    const num = Number(s);
+    if (num > 10000 && num < 90000) {
+      const d = new Date(Math.floor(num - 25569) * 86400 * 1000);
+      return d.toISOString().slice(0, 10);
+    }
+  }
   const iso = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
   if (iso) return `${iso[1]}-${iso[2].padStart(2, '0')}-${iso[3].padStart(2, '0')}`;
   const tr = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
   if (tr) return `${tr[3]}-${tr[2].padStart(2, '0')}-${tr[1].padStart(2, '0')}`;
+  // "15-Jun-26" veya "18-Dec-2027"
+  const monMatch = s.match(/^(\d{1,2})[\s./-]+([A-Za-zÇĞİÖŞÜçğıöşü]{3,})[\s./-]+(\d{2,4})$/);
+  if (monMatch) {
+    const mm = EN_MONTHS[monMatch[2].toLowerCase().slice(0, 3)];
+    if (mm) {
+      const yr = monMatch[3].length === 2 ? `20${monMatch[3]}` : monMatch[3];
+      return `${yr}-${mm}-${monMatch[1].padStart(2, '0')}`;
+    }
+  }
+  // Excel ABD kısa tarih "1/18/26" veya Türk kısa tarih "18.01.26"
+  const shortYr = s.match(/^(\d{1,2})([./-])(\d{1,2})\2(\d{2})$/);
+  if (shortYr) {
+    const a = Number(shortYr[1]);
+    const b = Number(shortYr[3]);
+    const yr = `20${shortYr[4]}`;
+    if (shortYr[2] === '/' && b > 12 && a <= 12) {
+      return `${yr}-${String(a).padStart(2, '0')}-${String(b).padStart(2, '0')}`;
+    }
+    return `${yr}-${String(b).padStart(2, '0')}-${String(a).padStart(2, '0')}`;
+  }
   return null;
 }
 

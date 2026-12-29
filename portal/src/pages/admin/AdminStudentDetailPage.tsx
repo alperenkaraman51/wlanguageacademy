@@ -212,6 +212,7 @@ export function AdminStudentDetailPage() {
         school_grade: s.school_grade || '',
         student_phone: s.student_phone || '',
         first_enrollment_date: s.first_enrollment_date || '',
+        enrollment_end_date: s.enrollment_end_date || '',
         current_period_id: s.current_period_id || '',
         language: s.language || 'İngilizce',
         current_level: s.current_level || '',
@@ -585,8 +586,9 @@ export function AdminStudentDetailPage() {
             <p className="mt-1 text-xs text-slate-500">
               Program: <strong className="text-slate-700">{s.program_name || 'Atanmadı'}</strong> · Seviye:{' '}
               <strong className="text-slate-700">{s.current_level || '-'}</strong> · Sınıf:{' '}
-              <strong className="text-slate-700">{s.class_name || 'Atanmadı'}</strong> · İlk Kayıt:{' '}
-              <strong className="text-slate-700">{formatDateTR(s.first_enrollment_date)}</strong>
+              <strong className="text-slate-700">{s.class_name || 'Atanmadı'}</strong> · Kayıt Başlangıç:{' '}
+              <strong className="text-slate-700">{formatDateTR(s.first_enrollment_date)}</strong> · Kayıt Bitiş:{' '}
+              <strong className="text-slate-700">{formatDateTR(s.enrollment_end_date)}</strong>
             </p>
           </div>
         </div>
@@ -668,8 +670,12 @@ export function AdminStudentDetailPage() {
               </select>
             </div>
             <div>
-              <label className="label">Kuruma İlk Kayıt Tarihi</label>
+              <label className="label">Kayıt Başlangıç Tarihi</label>
               <input type="date" className="input" value={form.first_enrollment_date || ''} onChange={(e) => setForm({ ...form, first_enrollment_date: e.target.value })} />
+            </div>
+            <div>
+              <label className="label">Kayıt Bitiş Tarihi</label>
+              <input type="date" className="input" value={form.enrollment_end_date || ''} onChange={(e) => setForm({ ...form, enrollment_end_date: e.target.value })} />
             </div>
             <div>
               <label className="label">Anne Adı</label>

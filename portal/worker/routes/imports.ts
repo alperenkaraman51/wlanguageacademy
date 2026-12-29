@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import * as XLSX from 'xlsx';
-import { normalizeDateISO, normalizePhone, tlToKurus, validateTcNoFormat } from '../../shared/constants';
+import { normalizeDateISO, normalizePhone, splitFullNameTR, tlToKurus, trLower, validateTcNoFormat } from '../../shared/constants';
 import { AppContext } from '../types';
 import { base64ToUint8, randomId, sha256Hex } from '../utils/crypto';
 import { requireAdmin, requireAuth, writeAuditLog } from '../utils/security';
@@ -10,16 +10,18 @@ export const importRoutes = new Hono<AppContext>();
 importRoutes.use('*', requireAuth, requireAdmin);
 
 export const IMPORT_FIELDS = [
-  { key: 'student_tc', label: 'Öğrenci T.C. Kimlik No', aliases: ['öğrenci tc', 'öğrenci t.c. kimlik no', 'ogrenci tc', 'tc', 't.c.', 'tc kimlik no'] },
+  { key: 'full_name', label: 'ÖĞRENCİ ADI SOYADI', aliases: ['öğrenci adı soyadı', 'ogrenci adi soyadi', 'öğrenci ad soyad', 'ogrenci ad soyad', 'ad soyad', 'adı soyadı', 'isim soyisim'] },
+  { key: 'enrollment_date', label: 'KAYIT BAŞLANGIÇ', aliases: ['kayıt başlangıç', 'kayit baslangic', 'kayıt başlangıç tarihi', 'kuruma kayıt tarihi', 'kayıt tarihi', 'kayit tarihi', 'ilk kayıt tarihi', 'başlangıç tarihi'] },
+  { key: 'enrollment_end_date', label: 'KAYIT BİTİŞ', aliases: ['kayıt bitiş', 'kayit bitis', 'kayıt bitiş tarihi', 'bitiş tarihi', 'bitis tarihi'] },
   { key: 'first_name', label: 'Öğrenci Adı', aliases: ['öğrenci adı', 'ogrenci adi', 'ad', 'adı', 'isim'] },
   { key: 'last_name', label: 'Öğrenci Soyadı', aliases: ['öğrenci soyadı', 'ogrenci soyadi', 'soyad', 'soyadı'] },
+  { key: 'student_tc', label: 'Öğrenci T.C. Kimlik No', aliases: ['öğrenci tc', 'öğrenci t.c. kimlik no', 'ogrenci tc', 'tc', 't.c.', 'tc kimlik no'] },
   { key: 'birth_date', label: 'Doğum Tarihi', aliases: ['doğum tarihi', 'dogum tarihi', 'd.tarihi'] },
   { key: 'mother_name', label: 'Anne Adı', aliases: ['anne adı', 'anne adi', 'anne'] },
   { key: 'father_name', label: 'Baba Adı', aliases: ['baba adı', 'baba adi', 'baba'] },
   { key: 'school_name', label: 'Okul', aliases: ['okul', 'öğrenim gördüğü okul', 'okulu'] },
   { key: 'level', label: 'Eğitim Seviyesi', aliases: ['eğitim seviyesi', 'egitim seviyesi', 'seviye', 'kur'] },
   { key: 'program_name', label: 'Eğitim Programı', aliases: ['eğitim programı', 'egitim programi', 'program'] },
-  { key: 'enrollment_date', label: 'Kuruma Kayıt Tarihi', aliases: ['kuruma kayıt tarihi', 'kayıt tarihi', 'kayit tarihi', 'ilk kayıt tarihi'] },
   { key: 'status', label: 'Öğrenci Durumu', aliases: ['öğrenci durumu', 'ogrenci durumu', 'durum'] },
   { key: 'parent_first_name', label: 'Veli Adı', aliases: ['veli adı', 'veli adi', 'veli ad soyad'] },
   { key: 'parent_last_name', label: 'Veli Soyadı', aliases: ['veli soyadı', 'veli soyadi'] },
@@ -39,11 +41,10 @@ export const IMPORT_FIELDS = [
 
 function autoMapColumns(headers: string[]): Record<string, string> {
   const mapping: Record<string, string> = {};
-  const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, ' ');
   for (const field of IMPORT_FIELDS) {
     const found = headers.find((h) => {
-      const nh = norm(h);
-      return nh === norm(field.label) || field.aliases.some((a) => nh === a);
+      const nh = trLower(h);
+      return nh === trLower(field.label) || field.aliases.some((a) => nh === trLower(a));
     });
     if (found) mapping[field.key] = found;
   }
@@ -51,7 +52,7 @@ function autoMapColumns(headers: string[]): Record<string, string> {
 }
 
 function mapStatusInput(raw: string | undefined): 'ACTIVE' | 'PRE_REG' | 'FROZEN' | 'GRADUATED' | 'LEFT' | 'PASSIVE' {
-  const s = (raw || '').trim().toLowerCase();
+  const s = trLower(raw || '');
   if (s.includes('ön') || s.includes('on kay')) return 'PRE_REG';
   if (s.includes('dondur')) return 'FROZEN';
   if (s.includes('mezun')) return 'GRADUATED';
@@ -60,32 +61,23 @@ function mapStatusInput(raw: string | undefined): 'ACTIVE' | 'PRE_REG' | 'FROZEN
   return 'ACTIVE';
 }
 
-// 1. ÖRNEK EXCEL ŞABLONU İNDİRME (.xlsx)
+// 1. STANDART EXCEL ŞABLONU İNDİRME (.xlsx — ÖĞRENCİ ADI SOYADI | KAYIT BAŞLANGIÇ | KAYIT BİTİŞ)
 importRoutes.get('/template', async () => {
-  const headers = IMPORT_FIELDS.map((f) => f.label);
-  const sample1 = [
-    '', 'Zeynep', 'Yılmaz', '14.05.2015', 'Ayşe', 'Mehmet', 'Nilüfer İlkokulu',
-    'A1 Movers', 'Young Learners', '15.09.2025', 'Aktif', 'Ayşe', 'Yılmaz',
-    '05321112233', 'ayse.ornek@eposta.com', '', '48000', '4500', '10', '2000',
-    '10000', '25000', '', 'YL-Movers-A', 'Mevcut öğrenci örnek satırı (TC boş bırakılabilir)'
-  ];
-  const sample2 = [
-    '', 'Kerem', 'Kaya', '22.11.2010', 'Selin', 'Burak', 'Bursa Anadolu Lisesi',
-    'B2', 'Teen & Exam', '01.10.2025', 'Aktif', 'Burak', 'Kaya',
-    '05334445566', '', '', '52000', '5000', '0', '0',
-    '12000', '20000', '', 'TEEN-B2-1', 'Veli e-postası/hesabı olmadan kayıt örneği'
-  ];
+  const headers = ['ÖĞRENCİ ADI SOYADI', 'KAYIT BAŞLANGIÇ', 'KAYIT BİTİŞ'];
+  const sample1 = ['ASYA ŞİŞMAN', '18.01.2026', '18.12.2027'];
+  const sample2 = ['EYMEN COŞKUN', '21.02.2026', '15.06.2027'];
+  const sample3 = ['YAĞMUR ECE ZENGİN', '15.06.2026', '15.05.2027'];
 
-  const ws = XLSX.utils.aoa_to_sheet([headers, sample1, sample2]);
-  ws['!cols'] = headers.map((h) => ({ wch: Math.max(18, h.length + 4) }));
+  const ws = XLSX.utils.aoa_to_sheet([headers, sample1, sample2, sample3]);
+  ws['!cols'] = [{ wch: 30 }, { wch: 20 }, { wch: 20 }];
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, 'Ogrenci_Aktarim');
+  XLSX.utils.book_append_sheet(wb, ws, 'ÖĞRENCİLER');
   const buf = XLSX.write(wb, { type: 'array', bookType: 'xlsx' }) as ArrayBuffer;
 
   return new Response(buf, {
     headers: {
       'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      'Content-Disposition': 'attachment; filename="W_Language_Academy_Ogrenci_Aktarim_Sablonu.xlsx"'
+      'Content-Disposition': 'attachment; filename="OGRENCILER_Sablon.xlsx"'
     }
   });
 });
@@ -103,14 +95,29 @@ importRoutes.post('/preview', async (c) => {
     const bytes = base64ToUint8(String(body.file_base64));
     const wb = XLSX.read(bytes, { type: 'array', raw: true });
     const firstSheet = wb.Sheets[wb.SheetNames[0]];
-    const aoa = XLSX.utils.sheet_to_json<unknown[]>(firstSheet, { header: 1, defval: '' });
+    const aoa = XLSX.utils.sheet_to_json<unknown[]>(firstSheet, { header: 1, defval: '', raw: true });
     if (aoa.length < 2) {
       return c.json({ ok: false, error: 'Dosyada başlık satırı dışında veri satırı bulunamadı.' }, 400);
+    }
+    // Excel'de kardeş öğrenciler için dikey birleştirilmiş (merged) tarih hücrelerini alt satırlara yay
+    const merges = (firstSheet['!merges'] || []) as Array<{ s: { r: number; c: number }; e: { r: number; c: number } }>;
+    for (const m of merges) {
+      const topVal = aoa[m.s.r]?.[m.s.c] ?? '';
+      if (topVal === '' || topVal === null || topVal === undefined) continue;
+      for (let r = m.s.r; r <= m.e.r; r++) {
+        if (!aoa[r]) aoa[r] = [];
+        for (let col = m.s.c; col <= m.e.c; col++) {
+          if (aoa[r][col] === '' || aoa[r][col] === undefined || aoa[r][col] === null) {
+            aoa[r][col] = topVal;
+          }
+        }
+      }
     }
     headers = (aoa[0] as unknown[]).map((h, idx) => String(h || `Sütun ${idx + 1}`).trim());
     for (let r = 1; r < aoa.length; r++) {
       const rowArr = aoa[r] as unknown[];
       if (!rowArr || rowArr.every((v) => String(v ?? '').trim() === '')) continue;
+      // Öğrenci adı/soyadı sütunları tamamen boşsa ve sadece birleştirilmiş tarih hücresi kalmışsa satırı atla
       const obj: Record<string, unknown> = {};
       headers.forEach((h, idx) => {
         obj[h] = rowArr[idx] ?? '';
@@ -138,7 +145,7 @@ importRoutes.post('/preview', async (c) => {
   // Mevcut öğrencileri ve program/sınıf sözlüklerini çek (mükerrer ve eşleşme kontrolü için)
   const [existingStudentsRes, programsRes, classesRes] = await Promise.all([
     c.env.DB.prepare(
-      `SELECT s.id, s.student_no, s.tc_no_hash, lower(s.first_name) AS fn, lower(s.last_name) AS ln, s.birth_date,
+      `SELECT s.id, s.student_no, s.tc_no_hash, s.first_name, s.last_name, s.birth_date, s.first_enrollment_date,
               (SELECT p.phone FROM parent_student_relationships psr JOIN parents p ON p.id = psr.parent_id WHERE psr.student_id = s.id LIMIT 1) AS p_phone
        FROM students s WHERE s.deleted_at IS NULL`
     ).all<Record<string, unknown>>(),
@@ -147,12 +154,17 @@ importRoutes.post('/preview', async (c) => {
   ]);
 
   const existingByTcHash = new Map<string, string>();
-  const existingFuzzy = existingStudentsRes.results;
+  const existingFuzzy: Array<Record<string, unknown> & { fn: string; ln: string }> = existingStudentsRes.results.map((es) => ({
+    ...es,
+    fn: trLower(es.first_name as string),
+    ln: trLower(es.last_name as string)
+  }));
   for (const es of existingFuzzy) {
     if (es.tc_no_hash) existingByTcHash.set(String(es.tc_no_hash), `${es.student_no}`);
   }
 
   const seenTcInFile = new Map<string, number>();
+  const seenNameInFile = new Map<string, number>();
   const previewRows: Array<Record<string, unknown>> = [];
   let validCount = 0;
   let errorCount = 0;
@@ -170,8 +182,25 @@ importRoutes.post('/preview', async (c) => {
     let rowStatus: 'VALID' | 'ERROR' | 'DUPLICATE' = 'VALID';
     let duplicateKind: 'NONE' | 'EXACT_TC' | 'POSSIBLE_MATCH' = 'NONE';
 
-    const firstName = String(pick('first_name') ?? '').trim();
-    const lastName = String(pick('last_name') ?? '').trim();
+    const fullNameRaw = String(pick('full_name') ?? '').trim().replace(/\s+/g, ' ');
+    let firstName = String(pick('first_name') ?? '').trim().replace(/\s+/g, ' ');
+    let lastName = String(pick('last_name') ?? '').trim().replace(/\s+/g, ' ');
+
+    if (!firstName && !lastName && fullNameRaw) {
+      const split = splitFullNameTR(fullNameRaw);
+      firstName = split.first_name;
+      lastName = split.last_name;
+    } else if (firstName && !lastName && firstName.includes(' ')) {
+      const split = splitFullNameTR(firstName);
+      firstName = split.first_name;
+      lastName = split.last_name;
+    }
+
+    // Birleştirilmiş tarih hücresinden ötürü ad/soyad tamamen boş kalmış satırları sessizce atla
+    if (!firstName && !lastName && !fullNameRaw && !String(pick('student_tc') ?? '').trim()) {
+      continue;
+    }
+
     if (!firstName) issues.push('Öğrenci adı eksik.');
     if (!lastName) issues.push('Öğrenci soyadı eksik.');
 
@@ -187,7 +216,17 @@ importRoutes.post('/preview', async (c) => {
     if (String(pick('birth_date') ?? '').trim() && !birthDate) {
       issues.push('Doğum tarihi GG.AA.YYYY formatında olmalıdır.');
     }
-    const enrollDate = normalizeDateISO(pick('enrollment_date')) || new Date().toISOString().slice(0, 10);
+    const enrollDateRaw = pick('enrollment_date');
+    const enrollDate = normalizeDateISO(enrollDateRaw);
+    if (String(enrollDateRaw ?? '').trim() && !enrollDate) {
+      issues.push('Kayıt başlangıç tarihi GG.AA.YYYY formatında olmalıdır.');
+    }
+    const enrollEndRaw = pick('enrollment_end_date');
+    const enrollEndDate = normalizeDateISO(enrollEndRaw);
+    if (String(enrollEndRaw ?? '').trim() && !enrollEndDate) {
+      issues.push('Kayıt bitiş tarihi GG.AA.YYYY formatında olmalıdır.');
+    }
+
     const parentFirst = String(pick('parent_first_name') ?? '').trim();
     const parentLast = String(pick('parent_last_name') ?? '').trim();
     const parentFullName = [parentFirst, parentLast].filter(Boolean).join(' ').trim();
@@ -195,16 +234,16 @@ importRoutes.post('/preview', async (c) => {
     const parentEmail = String(pick('parent_email') ?? '').trim().toLowerCase() || null;
 
     // Program ve sınıf eşleştirme
-    const progText = String(pick('program_name') ?? '').trim().toLowerCase();
+    const progText = trLower(String(pick('program_name') ?? ''));
     const matchedProg = progText
       ? programsRes.results.find(
-          (p) => p.name.toLowerCase().includes(progText) || progText.includes(p.name.toLowerCase().split('(')[0].trim()) || p.code.toLowerCase() === progText
+          (p) => trLower(p.name).includes(progText) || progText.includes(trLower(p.name).split('(')[0].trim()) || trLower(p.code) === progText
         )
       : undefined;
 
-    const classText = String(pick('class_name') ?? '').trim().toLowerCase();
+    const classText = trLower(String(pick('class_name') ?? ''));
     const matchedClass = classText
-      ? classesRes.results.find((cl) => cl.name.toLowerCase() === classText || cl.code.toLowerCase() === classText)
+      ? classesRes.results.find((cl) => trLower(cl.name) === classText || trLower(cl.code) === classText)
       : undefined;
 
     if (issues.length > 0) {
@@ -226,20 +265,23 @@ importRoutes.post('/preview', async (c) => {
         seenTcInFile.set(h, rowNo);
       }
     } else {
-      // TC yoksa isim + soyisim + (doğum tarihi veya veli telefonu) üzerinden olası mükerrer kontrolü
-      const fnL = firstName.toLowerCase();
-      const lnL = lastName.toLowerCase();
-      const possible = existingFuzzy.find(
-        (es) =>
-          es.fn === fnL &&
-          es.ln === lnL &&
-          ((birthDate && es.birth_date === birthDate) || (parentPhone && es.p_phone === parentPhone))
-      );
+      // TC yoksa Türkçe ad + soyad üzerinden mükerrer kontrolü
+      const fnL = trLower(firstName);
+      const lnL = trLower(lastName);
+      const nameKey = `${fnL}|${lnL}`;
+      const possible = existingFuzzy.find((es) => es.fn === fnL && es.ln === lnL);
       if (possible) {
         rowStatus = 'DUPLICATE';
         duplicateKind = 'POSSIBLE_MATCH';
-        issues.push(`Olası mükerrer öğrenci tespit edildi (${possible.student_no}). Otomatik birleştirilmez; inceleyip onaylayabilir veya atlayabilirsiniz.`);
+        issues.push(`Aynı isimde öğrenci sistemde kayıtlı (${possible.student_no}). İnceleyip onaylayabilir veya atlayabilirsiniz.`);
         duplicateCount++;
+      } else if (seenNameInFile.has(nameKey)) {
+        rowStatus = 'DUPLICATE';
+        duplicateKind = 'POSSIBLE_MATCH';
+        issues.push(`Dosya içinde ${seenNameInFile.get(nameKey)}. satır ile aynı öğrenci adı soyadı.`);
+        duplicateCount++;
+      } else {
+        seenNameInFile.set(nameKey, rowNo);
       }
     }
 
@@ -258,6 +300,7 @@ importRoutes.post('/preview', async (c) => {
       program_label: matchedProg?.name || (String(pick('program_name') ?? '').trim() || null),
       language: matchedProg?.language || (progText.includes('fran') || progText.includes('delf') || progText.includes('yds') ? 'Fransızca' : 'İngilizce'),
       enrollment_date: enrollDate,
+      enrollment_end_date: enrollEndDate,
       status: mapStatusInput(String(pick('status') ?? '')),
       parent_full_name: parentFullName || null,
       parent_phone: parentPhone,
@@ -393,17 +436,19 @@ importRoutes.post('/:batchId/commit', async (c) => {
 
     const studentId = randomId('stu');
     const studentNo = `${yearPrefix}${String(runningSeq++).padStart(4, '0')}`;
-    const enrollDate = normalizeDateISO(n.enrollment_date) || new Date().toISOString().slice(0, 10);
+    const enrollDate = normalizeDateISO(n.enrollment_date);
+    const enrollEndDate = normalizeDateISO(n.enrollment_end_date);
+    const effectiveDate = enrollDate || new Date().toISOString().slice(0, 10);
     const rowStmts: D1PreparedStatement[] = [];
 
     rowStmts.push(
       c.env.DB.prepare(
         `INSERT INTO students (
           id, student_no, tc_no, tc_no_hash, first_name, last_name, mother_name, father_name,
-          birth_date, school_name, first_enrollment_date, current_period_id, language,
+          birth_date, school_name, first_enrollment_date, enrollment_end_date, current_period_id, language,
           current_level, current_program_id, current_class_id, registration_type, status,
           notes, import_batch_id, created_by
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'EXISTING', ?, ?, ?, ?)`
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'EXISTING', ?, ?, ?, ?)`
       ).bind(
         studentId,
         studentNo,
@@ -416,6 +461,7 @@ importRoutes.post('/:batchId/commit', async (c) => {
         normalizeDateISO(n.birth_date),
         n.school_name || null,
         enrollDate,
+        enrollEndDate,
         currentPeriod,
         n.language || 'İngilizce',
         n.level || null,
@@ -431,7 +477,7 @@ importRoutes.post('/:batchId/commit', async (c) => {
     if (n.class_id) {
       rowStmts.push(
         c.env.DB.prepare(`INSERT OR IGNORE INTO class_students (id, class_id, student_id, joined_at, is_active) VALUES (?, ?, ?, ?, 1)`)
-          .bind(randomId('cls_st'), n.class_id, studentId, enrollDate)
+          .bind(randomId('cls_st'), n.class_id, studentId, effectiveDate)
       );
     }
 
@@ -521,7 +567,7 @@ importRoutes.post('/:batchId/commit', async (c) => {
           disc,
           net,
           Math.min(net, down),
-          enrollDate,
+          effectiveDate,
           batchId,
           actor.id
         )
@@ -532,7 +578,7 @@ importRoutes.post('/:batchId/commit', async (c) => {
         netTotalKurus: net,
         downPaymentKurus: Math.min(net, down),
         installmentCount: 1,
-        firstDueDate: enrollDate,
+        firstDueDate: effectiveDate,
         initialPaidKurus: paid
       });
       rowStmts.push(...instStmts);
@@ -545,7 +591,7 @@ importRoutes.post('/:batchId/commit', async (c) => {
               id, receipt_no, student_id, payment_plan_id, payment_date, amount_kurus,
               payment_method, is_historical, record_status, description, import_batch_id, recorded_by
             ) VALUES (?, ?, ?, ?, ?, ?, 'OTHER', 1, 'VALID', 'Excel toplu aktarım geçmiş tahsilatı', ?, ?)`
-          ).bind(createdPaymentId, `THS-IMP-${Date.now().toString().slice(-5)}-${runningSeq}`, studentId, createdPlanId, enrollDate, paid, batchId, actor.id)
+          ).bind(createdPaymentId, `THS-IMP-${Date.now().toString().slice(-5)}-${runningSeq}`, studentId, createdPlanId, effectiveDate, paid, batchId, actor.id)
         );
       }
     } else if (remDebt > 0) {
@@ -554,7 +600,7 @@ importRoutes.post('/:batchId/commit', async (c) => {
         c.env.DB.prepare(
           `INSERT INTO opening_balances (id, student_id, period_label, amount_kurus, paid_kurus, effective_date, description, import_batch_id, created_by)
            VALUES (?, ?, 'Devreden Borç (Excel Aktarım)', ?, 0, ?, 'Excel aktarımından devreden mevcut borç bakiyesi', ?, ?)`
-        ).bind(createdOpeningId, studentId, remDebt, enrollDate, batchId, actor.id)
+        ).bind(createdOpeningId, studentId, remDebt, effectiveDate, batchId, actor.id)
       );
     }
 

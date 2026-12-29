@@ -129,7 +129,7 @@ studentRoutes.get('/', async (c) => {
   const sql = `
     SELECT
       s.id, s.student_no, s.tc_no, s.first_name, s.last_name, s.birth_date,
-      s.school_name, s.school_grade, s.student_phone, s.first_enrollment_date,
+      s.school_name, s.school_grade, s.student_phone, s.first_enrollment_date, s.enrollment_end_date,
       s.language, s.current_level, s.current_program_id, s.current_class_id,
       s.registration_type, s.status, s.created_at,
       pr.name AS program_name,
@@ -179,6 +179,7 @@ studentRoutes.get('/', async (c) => {
         school_grade: r.school_grade,
         student_phone: r.student_phone,
         first_enrollment_date: r.first_enrollment_date,
+        enrollment_end_date: r.enrollment_end_date,
         language: r.language,
         current_level: r.current_level,
         current_program_id: r.current_program_id,
@@ -266,7 +267,9 @@ studentRoutes.post('/', async (c) => {
     ? body.status
     : 'ACTIVE';
 
-  const firstEnrollDate = normalizeDateISO(body.first_enrollment_date) || new Date().toISOString().slice(0, 10);
+  const firstEnrollDate = normalizeDateISO(body.first_enrollment_date);
+  const enrollEndDate = normalizeDateISO(body.enrollment_end_date);
+  const effectiveEnrollDate = firstEnrollDate || new Date().toISOString().slice(0, 10);
   const birthDate = normalizeDateISO(body.birth_date);
   const stmts: D1PreparedStatement[] = [];
 
@@ -275,9 +278,9 @@ studentRoutes.post('/', async (c) => {
       `INSERT INTO students (
         id, student_no, tc_no, tc_no_hash, first_name, last_name, mother_name, father_name,
         birth_place, birth_date, gender, school_name, school_grade, student_phone,
-        first_enrollment_date, current_period_id, language, current_level,
+        first_enrollment_date, enrollment_end_date, current_period_id, language, current_level,
         current_program_id, current_class_id, registration_type, status, notes, created_by
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     ).bind(
       studentId,
       studentNo,
@@ -294,6 +297,7 @@ studentRoutes.post('/', async (c) => {
       body.school_grade?.trim() || null,
       normalizePhone(body.student_phone),
       firstEnrollDate,
+      enrollEndDate,
       currentPeriod,
       body.language || 'İngilizce',
       body.current_level?.trim() || null,
@@ -312,7 +316,7 @@ studentRoutes.post('/', async (c) => {
       c.env.DB.prepare(
         `INSERT OR IGNORE INTO class_students (id, class_id, student_id, joined_at, is_active)
          VALUES (?, ?, ?, ?, 1)`
-      ).bind(randomId('cls_st'), body.current_class_id, studentId, firstEnrollDate)
+      ).bind(randomId('cls_st'), body.current_class_id, studentId, effectiveEnrollDate)
     );
   }
 
@@ -330,7 +334,7 @@ studentRoutes.post('/', async (c) => {
         body.current_class_id || null,
         body.current_level?.trim() || null,
         regType,
-        firstEnrollDate,
+        effectiveEnrollDate,
         status,
         actor.id
       )
@@ -445,7 +449,7 @@ studentRoutes.post('/', async (c) => {
           hr.class_name || null,
           hr.title.trim(),
           hr.details || null,
-          normalizeDateISO(hr.event_date) || firstEnrollDate,
+          normalizeDateISO(hr.event_date) || effectiveEnrollDate,
           actor.id
         )
       );
@@ -464,7 +468,7 @@ studentRoutes.post('/', async (c) => {
         studentId,
         body.opening_balance_period || 'Önceki Dönemden Devreden',
         openingKurus,
-        normalizeDateISO(body.opening_balance_date) || firstEnrollDate,
+        normalizeDateISO(body.opening_balance_date) || effectiveEnrollDate,
         body.opening_balance_note?.trim() || 'Mevcut öğrenci açılış / devreden borç bakiyesi',
         actor.id
       )
@@ -557,7 +561,7 @@ studentRoutes.post('/', async (c) => {
           `THS-GEC-${Date.now().toString().slice(-6)}`,
           studentId,
           planId,
-          normalizeDateISO(body.historical_paid_date) || firstEnrollDate,
+          normalizeDateISO(body.historical_paid_date) || effectiveEnrollDate,
           histPaid,
           body.historical_paid_method || 'CASH',
           body.historical_paid_note?.trim() || 'Mevcut öğrenci geçmiş tahsilat kaydı',
@@ -776,7 +780,7 @@ studentRoutes.put('/:id', async (c) => {
     `UPDATE students SET
       tc_no = ?, tc_no_hash = ?, first_name = ?, last_name = ?, mother_name = ?, father_name = ?,
       birth_place = ?, birth_date = ?, gender = ?, school_name = ?, school_grade = ?,
-      student_phone = ?, first_enrollment_date = ?, current_period_id = ?, language = ?,
+      student_phone = ?, first_enrollment_date = ?, enrollment_end_date = ?, current_period_id = ?, language = ?,
       current_level = ?, current_program_id = ?, current_class_id = ?,
       registration_type = ?, status = ?, notes = ?, updated_at = datetime('now')
      WHERE id = ?`
@@ -795,6 +799,7 @@ studentRoutes.put('/:id', async (c) => {
       body.school_grade !== undefined ? body.school_grade || null : existing.school_grade,
       body.student_phone !== undefined ? normalizePhone(body.student_phone) : existing.student_phone,
       body.first_enrollment_date !== undefined ? normalizeDateISO(body.first_enrollment_date) : existing.first_enrollment_date,
+      body.enrollment_end_date !== undefined ? normalizeDateISO(body.enrollment_end_date) : existing.enrollment_end_date,
       body.current_period_id !== undefined ? body.current_period_id || null : existing.current_period_id,
       body.language ?? existing.language,
       body.current_level !== undefined ? body.current_level || null : existing.current_level,

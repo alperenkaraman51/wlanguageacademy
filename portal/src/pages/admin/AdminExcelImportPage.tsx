@@ -1,19 +1,24 @@
-import { AlertCircle, CheckCircle2, Download, FileSpreadsheet, RotateCcw, Upload } from 'lucide-react';
+import { AlertCircle, CheckCircle2, ChevronDown, Download, FileSpreadsheet, RotateCcw, Upload } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { formatDateTR, formatTRY } from '../../../shared/constants';
 import { apiFetch, fileToBase64 } from '../../lib/api';
 
-const IMPORT_FIELD_LIST = [
+const PRIMARY_IMPORT_FIELDS = [
+  { key: 'full_name', label: 'ÖĞRENCİ ADI SOYADI *' },
+  { key: 'enrollment_date', label: 'KAYIT BAŞLANGIÇ' },
+  { key: 'enrollment_end_date', label: 'KAYIT BİTİŞ' }
+];
+
+const EXTRA_IMPORT_FIELDS = [
+  { key: 'first_name', label: 'Öğrenci Adı (Ayrı Sütun)' },
+  { key: 'last_name', label: 'Öğrenci Soyadı (Ayrı Sütun)' },
   { key: 'student_tc', label: 'Öğrenci T.C. Kimlik No' },
-  { key: 'first_name', label: 'Öğrenci Adı *' },
-  { key: 'last_name', label: 'Öğrenci Soyadı *' },
   { key: 'birth_date', label: 'Doğum Tarihi' },
   { key: 'mother_name', label: 'Anne Adı' },
   { key: 'father_name', label: 'Baba Adı' },
   { key: 'school_name', label: 'Okul' },
   { key: 'level', label: 'Eğitim Seviyesi' },
   { key: 'program_name', label: 'Eğitim Programı' },
-  { key: 'enrollment_date', label: 'Kuruma Kayıt Tarihi' },
   { key: 'status', label: 'Öğrenci Durumu' },
   { key: 'parent_first_name', label: 'Veli Adı' },
   { key: 'parent_last_name', label: 'Veli Soyadı' },
@@ -34,6 +39,7 @@ const IMPORT_FIELD_LIST = [
 export function AdminExcelImportPage() {
   const [preview, setPreview] = useState<any>(null);
   const [mapping, setMapping] = useState<Record<string, string>>({});
+  const [showExtraMapping, setShowExtraMapping] = useState(false);
   const [rows, setRows] = useState<any[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -67,7 +73,7 @@ export function AdminExcelImportPage() {
       setRows(
         (res.rows || []).map((r: any) => ({
           ...r,
-          action: r.row_status === 'VALID' ? 'IMPORT' : r.duplicate_kind === 'POSSIBLE_MATCH' ? 'SKIP' : 'SKIP'
+          action: r.row_status === 'VALID' ? 'IMPORT' : 'SKIP'
         }))
       );
     } catch (err: any) {
@@ -160,11 +166,11 @@ export function AdminExcelImportPage() {
         <div>
           <h1 className="font-head text-2xl font-bold text-slate-900">Excel ve CSV ile Toplu Öğrenci Aktarımı</h1>
           <p className="text-sm text-slate-500">
-            Mevcut öğrencilerinizi, veli bilgilerini ve ücret/tahsilat geçmişini ön izleme ve mükerrer kontrolüyle güvenle aktarın.
+            Standart format: <strong>ÖĞRENCİ ADI SOYADI · KAYIT BAŞLANGIÇ · KAYIT BİTİŞ</strong> (birleştirilmiş kardeş tarih hücreleri otomatik tanınır).
           </p>
         </div>
         <a href="/portal/api/imports/template" className="btn-secondary text-xs">
-          <Download className="h-4 w-4 text-emerald-600" /> Örnek Excel Şablonunu İndir (.xlsx)
+          <Download className="h-4 w-4 text-emerald-600" /> Standart Excel Şablonunu İndir (.xlsx)
         </a>
       </div>
 
@@ -195,7 +201,7 @@ export function AdminExcelImportPage() {
           <FileSpreadsheet className="mx-auto h-12 w-12 text-brand-600" />
           <h2 className="mt-3 font-head text-lg font-bold text-slate-900">Excel (.xlsx) veya CSV Dosyanızı Yükleyin</h2>
           <p className="mt-1 text-xs text-slate-500 max-w-lg mx-auto">
-            Dosyanız yüklendiğinde veritabanına hemen yazılmaz; önce sütun eşleştirme, eksik/hatalı alan kontrolü ve mükerrer öğrenci analizi (dry-run ön izleme) gösterilir.
+            <strong>ÖĞRENCİ ADI SOYADI</strong>, <strong>KAYIT BAŞLANGIÇ</strong> ve <strong>KAYIT BİTİŞ</strong> sütunları otomatik eşleştirilir; aktarım öncesinde ön izleme ve mükerrer kontrolü gösterilir.
           </p>
           <label className="btn-primary mt-5 cursor-pointer">
             <Upload className="h-4 w-4" /> {busy ? 'Analiz Ediliyor…' : 'Dosya Seç (.xlsx / .csv)'}
@@ -211,18 +217,19 @@ export function AdminExcelImportPage() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="font-head text-base font-bold text-slate-900">1. Otomatik Sütun Eşleştirme ({preview.filename})</h2>
-                <p className="text-xs text-slate-500">Dosyanızdaki başlıkları istediğiniz sistem alanıyla değiştirebilirsiniz.</p>
+                <p className="text-xs text-slate-500">Standart 3 sütun otomatik tanındı. Gerekirse sütun eşleştirmesini değiştirebilirsiniz.</p>
               </div>
               <button type="button" onClick={reRunMapping} disabled={busy} className="btn-secondary text-xs">
                 Eşleştirmeyi Yeniden Uygula
               </button>
             </div>
-            <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
-              {IMPORT_FIELD_LIST.map((f) => (
+
+            <div className="grid gap-3 sm:grid-cols-3">
+              {PRIMARY_IMPORT_FIELDS.map((f) => (
                 <div key={f.key}>
                   <label className="label text-[11px]">{f.label}</label>
                   <select
-                    className="input py-1.5 text-xs"
+                    className="input py-1.5 text-xs font-semibold"
                     value={mapping[f.key] || ''}
                     onChange={(e) => setMapping((m) => ({ ...m, [f.key]: e.target.value }))}
                   >
@@ -233,6 +240,36 @@ export function AdminExcelImportPage() {
                   </select>
                 </div>
               ))}
+            </div>
+
+            <div>
+              <button
+                type="button"
+                onClick={() => setShowExtraMapping((v) => !v)}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:underline"
+              >
+                <ChevronDown className={`h-3.5 w-3.5 transition-transform ${showExtraMapping ? 'rotate-180' : ''}`} />
+                {showExtraMapping ? 'Ek / Detay Sütun Eşleştirmelerini Gizle' : 'İsteğe Bağlı Ek Sütunları Göster (T.C., Program, Veli, Ücret vb.)'}
+              </button>
+              {showExtraMapping && (
+                <div className="mt-3 grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                  {EXTRA_IMPORT_FIELDS.map((f) => (
+                    <div key={f.key}>
+                      <label className="label text-[11px]">{f.label}</label>
+                      <select
+                        className="input py-1.5 text-xs"
+                        value={mapping[f.key] || ''}
+                        onChange={(e) => setMapping((m) => ({ ...m, [f.key]: e.target.value }))}
+                      >
+                        <option value="">-- Eşleştirilmedi --</option>
+                        {(preview.headers || []).map((h: string) => (
+                          <option key={h} value={h}>{h}</option>
+                        ))}
+                      </select>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
@@ -265,12 +302,11 @@ export function AdminExcelImportPage() {
                   <tr>
                     <th className="p-2.5">Satır</th>
                     <th className="p-2.5">Durum / Kontrol</th>
-                    <th className="p-2.5">Ad *</th>
-                    <th className="p-2.5">Soyad *</th>
-                    <th className="p-2.5">T.C. No</th>
-                    <th className="p-2.5">Program / Seviye</th>
-                    <th className="p-2.5">Veli / Tel</th>
-                    <th className="p-2.5">Ücret / Ödenen</th>
+                    <th className="p-2.5">Öğrenci Adı *</th>
+                    <th className="p-2.5">Öğrenci Soyadı *</th>
+                    <th className="p-2.5">Kayıt Başlangıç</th>
+                    <th className="p-2.5">Kayıt Bitiş</th>
+                    <th className="p-2.5">Ek Bilgi</th>
                     <th className="p-2.5">İşlem</th>
                   </tr>
                 </thead>
@@ -296,7 +332,7 @@ export function AdminExcelImportPage() {
                       </td>
                       <td className="p-2.5">
                         <input
-                          className="input py-1 px-2 text-xs w-28"
+                          className="input py-1 px-2 text-xs w-32"
                           value={r.normalized.first_name || ''}
                           onChange={(e) => updateRowField(idx, 'first_name', e.target.value)}
                         />
@@ -310,22 +346,22 @@ export function AdminExcelImportPage() {
                       </td>
                       <td className="p-2.5">
                         <input
-                          className="input py-1 px-2 text-xs w-28"
-                          value={r.normalized.student_tc || ''}
-                          onChange={(e) => updateRowField(idx, 'student_tc', e.target.value)}
+                          type="date"
+                          className="input py-1 px-2 text-xs w-36"
+                          value={r.normalized.enrollment_date || ''}
+                          onChange={(e) => updateRowField(idx, 'enrollment_date', e.target.value)}
                         />
                       </td>
                       <td className="p-2.5">
-                        <div>{r.normalized.program_label || '-'}</div>
-                        <div className="text-slate-400">{r.normalized.level || '-'}</div>
+                        <input
+                          type="date"
+                          className="input py-1 px-2 text-xs w-36"
+                          value={r.normalized.enrollment_end_date || ''}
+                          onChange={(e) => updateRowField(idx, 'enrollment_end_date', e.target.value)}
+                        />
                       </td>
-                      <td className="p-2.5">
-                        <div>{r.normalized.parent_full_name || '-'}</div>
-                        <div className="text-slate-400">{r.normalized.parent_phone || '-'}</div>
-                      </td>
-                      <td className="p-2.5">
-                        <div>Ücret: {formatTRY(r.normalized.tuition_kurus)}</div>
-                        <div className="text-emerald-700">Ödenen: {formatTRY(r.normalized.paid_kurus)}</div>
+                      <td className="p-2.5 text-slate-500">
+                        {r.normalized.program_label || r.normalized.parent_full_name || (r.normalized.tuition_kurus ? formatTRY(r.normalized.tuition_kurus) : '-')}
                       </td>
                       <td className="p-2.5">
                         <select
