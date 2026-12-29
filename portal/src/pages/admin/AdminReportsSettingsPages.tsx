@@ -1,6 +1,7 @@
 import { BarChart3, CheckCircle2, FileSpreadsheet, FileText, KeyRound, Printer, Save, ShieldCheck, UserPlus } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { formatDateTR } from '../../../shared/constants';
+import { PasswordInput } from '../../components/PasswordInput';
 import { apiFetch } from '../../lib/api';
 
 const REPORT_TYPES = [
@@ -253,21 +254,19 @@ export function AdminSettingsPage() {
           </h2>
           <div>
             <label className="label">Mevcut Parola</label>
-            <input
-              type="password"
+            <PasswordInput
               required
-              className="input"
+              autoComplete="current-password"
               value={pwForm.currentPassword}
               onChange={(e) => setPwForm({ ...pwForm, currentPassword: e.target.value })}
             />
           </div>
           <div>
             <label className="label">Yeni Parola (En az 8 karakter)</label>
-            <input
-              type="password"
+            <PasswordInput
               required
               minLength={8}
-              className="input"
+              autoComplete="new-password"
               value={pwForm.newPassword}
               onChange={(e) => setPwForm({ ...pwForm, newPassword: e.target.value })}
             />
@@ -312,7 +311,7 @@ export function AdminSettingsPage() {
             </div>
             <div>
               <label className="label">Parola (En az 8 karakter) *</label>
-              <input type="password" minLength={8} className="input" required value={newAdmin.password} onChange={(e) => setNewAdmin({ ...newAdmin, password: e.target.value })} />
+              <PasswordInput minLength={8} required autoComplete="new-password" value={newAdmin.password} onChange={(e) => setNewAdmin({ ...newAdmin, password: e.target.value })} />
             </div>
           </div>
           <button type="submit" className="btn-accent text-xs">Yönetici Hesabı Oluştur</button>

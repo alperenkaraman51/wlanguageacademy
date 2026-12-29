@@ -1,6 +1,7 @@
 import { AlertCircle, CheckCircle2, KeyRound, Lock, LogIn } from 'lucide-react';
 import React, { useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { PasswordInput } from '../components/PasswordInput';
 import { useAuth } from '../context/AuthContext';
 import { apiFetch } from '../lib/api';
 
@@ -100,12 +101,11 @@ export function LoginPage() {
               <form onSubmit={handleAcceptInvite} className="space-y-4">
                 <div>
                   <label className="label" htmlFor="np1">Yeni Parolanız (En az 8 karakter)</label>
-                  <input
+                  <PasswordInput
                     id="np1"
-                    type="password"
                     required
                     minLength={8}
-                    className="input"
+                    autoComplete="new-password"
                     value={newPass}
                     onChange={(e) => setNewPass(e.target.value)}
                     placeholder="••••••••"
@@ -113,12 +113,11 @@ export function LoginPage() {
                 </div>
                 <div>
                   <label className="label" htmlFor="np2">Yeni Parola (Tekrar)</label>
-                  <input
+                  <PasswordInput
                     id="np2"
-                    type="password"
                     required
                     minLength={8}
-                    className="input"
+                    autoComplete="new-password"
                     value={newPass2}
                     onChange={(e) => setNewPass2(e.target.value)}
                     placeholder="••••••••"
@@ -147,12 +146,10 @@ export function LoginPage() {
               </div>
               <div>
                 <label className="label" htmlFor="login-password">Parola</label>
-                <input
+                <PasswordInput
                   id="login-password"
-                  type="password"
                   required
                   autoComplete="current-password"
-                  className="input"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
